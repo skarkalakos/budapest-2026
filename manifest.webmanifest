@@ -1,0 +1,26 @@
+{
+  "name": "Βουδαπέστη 2026 — Ταξιδιωτικός Οδηγός",
+  "short_name": "Βουδαπέστη '26",
+  "description": "Πενθήμερος χριστουγεννιάτικος mobile οδηγός για τη Βουδαπέστη (16–20 Δεκεμβρίου 2026) με χάρτη, κρατήσεις, καιρό, μετατροπέα HUF και offline λειτουργία.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1320",
+  "theme_color": "#10233C",
+  "lang": "el",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

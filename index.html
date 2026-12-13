@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Βουδαπέστη 2026 • Ταξιδιωτικός Οδηγός (16–20 Δεκ)</title>
+  <meta name="description" content="Mobile PWA ταξιδιωτικός οδηγός για Βουδαπέστη 16–20 Δεκεμβρίου 2026: 5ήμερο πρόγραμμα περπατήματος, διαδραστικός χάρτης, κρατήσεις, ζωντανός καιρός, μετατροπέας HUF και offline λειτουργία." />
+  <meta name="theme-color" content="#10233C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Βουδαπέστη '26" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="app-topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <img class="brand-icon" src="icons/icon-192.png" alt="Βουδαπέστη 2026" />
+      <div class="brand-text">
+        <h1>Βουδαπέστη ’26</h1>
+        <div class="brand-sub" id="topbar-sub">16–20 Δεκ · Σωτήρης &amp; Μαριλένα</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="status-chip" id="net-chip">Online</span>
+      <button type="button" class="icon-btn" id="theme-toggle" aria-label="Εναλλαγή θέματος" title="Φωτεινό / Σκοτεινό θέμα">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-main">
+  <!-- TAB 1: ΠΡΟΓΡΑΜΜΑ -->
+  <section id="tab-itinerary" class="tab-panel active" aria-label="Πρόγραμμα"></section>
+
+  <!-- TAB 2: ΧΑΡΤΗΣ -->
+  <section id="tab-map" class="tab-panel" aria-label="Χάρτης"></section>
+
+  <!-- TAB 3: ΟΔΗΓΟΣ -->
+  <section id="tab-guide" class="tab-panel" aria-label="Οδηγός"></section>
+
+  <!-- TAB 4: ΚΡΑΤΗΣΕΙΣ -->
+  <section id="tab-bookings" class="tab-panel" aria-label="Κρατήσεις"></section>
+
+  <!-- TAB 5: ΕΡΓΑΛΕΙΑ -->
+  <section id="tab-tools" class="tab-panel" aria-label="Εργαλεία"></section>
+</main>
+
+<nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-tab active" data-tab="itinerary">
+      <span class="nav-ico">🗓️</span>
+      <span>Πρόγραμμα</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="map">
+      <span class="nav-ico">🗺️</span>
+      <span>Χάρτης</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="guide">
+      <span class="nav-ico">🍷</span>
+      <span>Οδηγός</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="bookings">
+      <span class="nav-ico">✈️</span>
+      <span>Κρατήσεις</span>
+    </button>
+    <button type="button" class="nav-tab" data-tab="tools">
+      <span class="nav-ico">💱</span>
+      <span>Εργαλεία</span>
+    </button>
+  </div>
+</nav>
+
+<!-- VENUE DETAIL BOTTOM SHEET -->
+<div class="sheet-backdrop" id="venue-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div id="sheet-content"></div>
+  </div>
+</div>
+
+<!-- PHOTO LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή φωτογραφίας">
+  <div class="lightbox-bar">
+    <span id="lightbox-counter" style="font-size:13px;font-weight:700;opacity:0.85;"></span>
+    <button type="button" class="icon-btn" id="lightbox-close" aria-label="Κλείσιμο">✕</button>
+  </div>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  <div>
+    <p id="lightbox-caption" style="text-align:center;font-size:14px;margin:0 0 12px;color:#e2e8f0;"></p>
+    <div class="lightbox-bar">
+      <button type="button" class="btn-outline" id="lightbox-prev" style="flex:1;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">‹ Προηγούμενη</button>
+      <button type="button" class="btn-outline" id="lightbox-next" style="flex:1;background:rgba(255,255,255,0.12);color:#fff;border-color:rgba(255,255,255,0.2);">Επόμενη ›</button>
+    </div>
+  </div>
+</div>
+
+<!-- TAXI ADDRESS MODAL -->
+<div class="lightbox" id="taxi-modal" role="dialog" aria-modal="true" aria-label="Κάρτα διεύθυνσης για ταξί">
+  <div class="lightbox-bar">
+    <span style="font-weight:700;">🚕 Κάρτα Ταξί (Δείξτε στον οδηγό)</span>
+    <button type="button" class="icon-btn" id="taxi-close" aria-label="Κλείσιμο">✕</button>
+  </div>
+  <div class="taxi-card">
+    <p style="margin:0 0 6px;font-size:14px;color:#516276;font-weight:600;">Kérem, vigyen a következő címre:</p>
+    <h2>Mamaison VIBE Hotel Downtown Budapest</h2>
+    <div class="taxi-address">Mérleg utca 4, 1051 Budapest</div>
+    <p style="margin:0;font-size:13px;color:#516276;">V. kerület · Széchenyi István tér / Lánchíd</p>
+  </div>
+  <div></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

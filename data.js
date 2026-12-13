@@ -1,0 +1,1689 @@
+// Budapest 2026 (16–20 December) — Verified Dataset
+// Public-safe: contains NO personal PNRs, itinerary codes, policy numbers, card digits, or surnames.
+
+export const TRIP_META = {
+  title: 'Βουδαπέστη 2026',
+  datesLabel: '16 – 20 Δεκεμβρίου 2026',
+  travelers: 'Σωτήρης & Μαριλένα',
+  startDate: '2026-12-16',
+  endDate: '2026-12-20',
+  totalKm: '40,0',
+  totalSteps: '~56.000',
+  sunrise: '07:26',
+  sunset: '15:53',
+  lightsOn: '16:00',
+  defaultRateHufPerEur: 395,
+  rhythmSummary:
+    'Πολύ περπάτημα χωρίς μουσεία, χωρίς καθιστό πρωινό ή μεσημεριανό: σύντομες στάσεις 20–30′ για specialty καφέ/φούρνο, 1–2 στάσεις 30–40′ για craft μπίρα, κρασί & μεζεδάκια, και ένα αργό, ξεχωριστό βραδινό δείπνο (21:00–21:30).'
+};
+
+export const HOTEL = {
+  id: 'hotel',
+  name: 'Mamaison VIBE Hotel Downtown Budapest',
+  shortName: 'Mamaison VIBE',
+  address: 'Mérleg utca 4, 1051 Budapest',
+  rating: '4,8★',
+  checkIn: '15:00',
+  checkOut: '12:00',
+  lat: 47.49953,
+  lng: 19.04855,
+  mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi30qsrHdQUcRbxdt9aincTA',
+  walkDistances: [
+    { place: 'Αλυσιδωτή Γέφυρα', time: '2′' },
+    { place: 'Βασιλική Αγ. Στεφάνου', time: '4′' },
+    { place: 'Πλατεία Vörösmarty', time: '5′' },
+    { place: 'Στάση 100E (Deák tér)', time: '8–10′' },
+    { place: 'Ουγγρικό Κοινοβούλιο', time: '10–12′' }
+  ]
+};
+
+export const VENUES = {
+  hotel: {
+    id: 'hotel',
+    name: 'Mamaison VIBE Hotel Downtown Budapest',
+    shortName: 'Mamaison VIBE Hotel',
+    category: 'hotel',
+    dayIds: ['day1', 'day2', 'day3', 'day4', 'day5'],
+    rating: '4,8★',
+    reviews: 'Επαληθευμένο',
+    hours: 'Check-in 15:00 · Check-out 12:00',
+    priceHint: 'Mérleg utca 4, 1051',
+    shortDesc: 'Η βάση διαμονής σας στο 5ο Διαμέρισμα (Lipótváros), 2′ από τον Δούναβη.',
+    insiderTip: 'Κρατήστε αποσκευές στη ρεσεψιόν αν φτάσετε πριν τις 15:00 την Τετάρτη και μετά τις 12:00 την Κυριακή. Οι τοπικοί φόροι πληρώνονται επιτόπου σε EUR.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi30qsrHdQUcRbxdt9aincTA',
+    lat: 47.49953,
+    lng: 19.04855,
+    image: 'images/01-chain-bridge.jpg'
+  },
+  'deak-100e': {
+    id: 'deak-100e',
+    name: 'Deák Ferenc tér (Στάση 100E)',
+    shortName: 'Deák tér 100E',
+    category: 'transit',
+    dayIds: ['day1', 'day5'],
+    rating: '100E Express',
+    reviews: 'Ανά 5–10′',
+    hours: '24ωρη λειτουργία',
+    priceHint: '2.500 HUF (~6,30 €)',
+    shortDesc: 'Τέρμα & αφετηρία του Airport Express 100E για το Αεροδρόμιο BUD, 8–10′ πεζή από το ξενοδοχείο.',
+    insiderTip: 'Πληρώνετε ανέπαφα με κάρτα/κινητό πάνω στο πορτοκαλί Pay&GO μηχάνημα μέσα στο λεωφορείο ή από το BudapestGO.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Deak+Ferenc+ter+100E+Bus+Stop+Budapest',
+    lat: 47.49795,
+    lng: 19.05455
+  },
+  'espresso-embassy': {
+    id: 'espresso-embassy',
+    name: 'espresso embassy',
+    shortName: 'Espresso Embassy',
+    category: 'coffee',
+    dayIds: ['day1', 'day5'],
+    rating: '4,8★',
+    reviews: '5,1K',
+    hours: '07:30–17:00 (Κυρ 08:30–17:00)',
+    priceHint: '3–4 €',
+    shortDesc: 'Στα Top 100 specialty coffee shops, 4′ από το ξενοδοχείο, με κόκκους Casino Mocca και φρέσκα κρουασάν.',
+    insiderTip: 'Ιδανική πρώτη στάση 30′ την Τετάρτη μόλις αφήσετε βαλίτσες στο ξενοδοχείο.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJGyzE_xTcQUcRlvjbtChDLtU',
+    lat: 47.50215,
+    lng: 19.05130
+  },
+  vorosmarty: {
+    id: 'vorosmarty',
+    name: 'Vörösmarty tér (Classic Xmas)',
+    shortName: 'Vörösmarty tér',
+    category: 'market',
+    dayIds: ['day1'],
+    rating: '4,6★',
+    reviews: '35K+',
+    hours: '11:00–21:00 (Παρ–Σαβ έως 22:00)',
+    priceHint: 'Street food 4–9 €',
+    shortDesc: 'Η ιστορικότερη χριστουγεννιάτικη αγορά της Βουδαπέστης με χειροποίητα δώρα και σκεπαστή αυλή φαγητού.',
+    insiderTip: 'Δοκιμάστε ψητό λουκάνικο Kolbász ή καμινάδα Kürtőskalács στο χέρι. Πληρωμή ανέπαφα σε HUF.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJAS7-h0DcQUcRtE0m-gVejPw',
+    lat: 47.49668,
+    lng: 19.05077,
+    image: 'images/03-fashion-street.jpg'
+  },
+  'fashion-street': {
+    id: 'fashion-street',
+    name: 'Fashion Street (Deák Ferenc u.)',
+    shortName: 'Fashion Street',
+    category: 'market',
+    dayIds: ['day1'],
+    rating: '4,7★',
+    reviews: 'Πεζόδρομος',
+    hours: 'Φωταγώγηση από 16:00',
+    priceHint: 'Δωρεάν βόλτα',
+    shortDesc: 'Εντυπωσιακός στολισμένος πεζόδρομος με φωτεινούς πολυελαίους που ενώνει τη Deák tér με τη Vörösmarty.',
+    insiderTip: 'Καλύτερες νυχτερινές λήψεις μετά τις 16:00 που ανάβουν όλα τα φώτα.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Fashion+Street+Deak+Ferenc+utca+Budapest',
+    lat: 47.49710,
+    lng: 19.05220,
+    image: 'images/03-fashion-street.jpg'
+  },
+  'vaci-utca': {
+    id: 'vaci-utca',
+    name: 'Váci utca',
+    shortName: 'Váci utca',
+    category: 'sight',
+    dayIds: ['day1', 'day4'],
+    rating: '4,6★',
+    reviews: 'Πεζόδρομος',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Βόλτα & καταστήματα',
+    shortDesc: 'Ο διασημότερος πεζόδρομος του κέντρου από τη Vörösmarty tér έως την Κεντρική Αγορά.',
+    insiderTip: 'Αποφύγετε τα τουριστικά εστιατόρια πάνω στην Váci — κρατήστε τη μόνο για τη χριστουγεννιάτικη βόλτα.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vaci+utca+Budapest',
+    lat: 47.49450,
+    lng: 19.05270
+  },
+  'advent-bazilika': {
+    id: 'advent-bazilika',
+    name: 'Βασιλική Αγίου Στεφάνου (Advent Bazilika)',
+    shortName: 'Advent Bazilika',
+    category: 'market',
+    dayIds: ['day1', 'day4', 'day5'],
+    rating: '4,8★',
+    reviews: '75K+',
+    hours: '11:00–22:00 (Παρ–Σαβ έως 23:00)',
+    priceHint: '3D Show δωρεάν · Πάγκοι 4–8 €',
+    shortDesc: 'Βραβευμένη ως κορυφαία χριστουγεννιάτικη αγορά της Ευρώπης, 4′ από το ξενοδοχείο, με 3D Light Show κάθε 30′ από τις 17:30.',
+    insiderTip: 'Ύψος 96 μ. (ίδιο με το Κοινοβούλιο). Σταθείτε μπροστά στην πρόσοψη στις 17:30 για το 3D projection show.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ982jOl7BQUcRy7x_rqz8Qt0',
+    lat: 47.50089,
+    lng: 19.05399,
+    image: 'images/02-advent-bazilika.jpg'
+  },
+  divino: {
+    id: 'divino',
+    name: 'DiVino Wine Bar',
+    shortName: 'DiVino Bazilika',
+    category: 'drink',
+    dayIds: ['day1'],
+    rating: '4,5★',
+    reviews: '2,2K',
+    hours: 'Έως 00:00',
+    priceHint: 'Ποτήρι κρασί 4–7 €',
+    shortDesc: 'Κομψό wine bar ακριβώς απέναντι από τη φωτισμένη Βασιλική, με κρασιά από νέους Ούγγρους οινοποιούς.',
+    insiderTip: 'Ιδανική στάση 30′ για 1–2 ποτήρια Tokaji ή κόκκινο Villány αμέσως μετά το 3D show.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQ-FoyGrcQUcRgLmbVnWHEOo',
+    lat: 47.50015,
+    lng: 19.05330
+  },
+  'chain-bridge': {
+    id: 'chain-bridge',
+    name: 'Αλυσιδωτή Γέφυρα Széchenyi',
+    shortName: 'Γέφυρα Αλυσίδων',
+    category: 'sight',
+    dayIds: ['day1', 'day2'],
+    rating: '4,8★',
+    reviews: '85K+',
+    hours: '24ωρη πεζή διάβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Η εμβληματική γέφυρα του 1849 που ένωσε τη Βούδα με την Πέστη — μόλις 2′ από το ξενοδοχείο σας.',
+    insiderTip: 'Τα πέτρινα λιοντάρια στην είσοδο δεν φαίνεται να έχουν γλώσσες από κάτω — βρίσκονται βαθιά στο στόμα τους.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Szechenyi+Chain+Bridge+Budapest',
+    lat: 47.49897,
+    lng: 19.04365,
+    image: 'images/01-chain-bridge.jpg'
+  },
+  vigado: {
+    id: 'vigado',
+    name: 'Vigadó tér (Αποβάθρα Κρουαζιέρας)',
+    shortName: 'Vigadó tér',
+    category: 'sight',
+    dayIds: ['day1'],
+    rating: '4,7★',
+    reviews: '12K+',
+    hours: 'Βραδινές αναχωρήσεις ~18:30–19:30',
+    priceHint: 'Κρουαζιέρα 12–25 €',
+    shortDesc: 'Αφετηρία για 1 ώρα βραδινή κρουαζιέρα στον Δούναβη κάτω από τις 6 φωτισμένες γέφυρες & το Κοινοβούλιο.',
+    insiderTip: 'Προτιμήστε σκάφος με θερμαινόμενη καμπίνα + ανοιχτό επάνω κατάστρωμα (έχει ~0°C στο ποτάμι).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vigado+ter+Budapest',
+    lat: 47.49540,
+    lng: 19.04820,
+    image: 'images/06-parliament.jpg'
+  },
+  borkonyha: {
+    id: 'borkonyha',
+    name: 'Borkonyha Winekitchen',
+    shortName: 'Borkonyha',
+    category: 'dinner',
+    dayIds: ['day1'],
+    rating: '4,6★',
+    reviews: '2,7K',
+    hours: 'Τετ 18:00–00:00',
+    priceHint: '1★ Michelin Wine-Bistro',
+    shortDesc: 'Χαλαρό 1★ Michelin bistro, 5′ από το ξενοδοχείο, με σύγχρονη ουγγρική κουζίνα και 200+ ουγγρικά κρασιά.',
+    insiderTip: 'Ιδανική κράτηση Τετάρτη 21:00–21:30. Πολλά κρασιά διαθέσιμα σε ποτήρι χωρίς στημένη αυστηρότητα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4x9AsGrcQUcRNcTpm2xilYo',
+    lat: 47.50010,
+    lng: 19.05220,
+    image: 'images/16-modern-restaurant.jpg'
+  },
+  textura: {
+    id: 'textura',
+    name: 'Textúra Étterem',
+    shortName: 'Textúra',
+    category: 'dinner-alt',
+    dayIds: ['day1'],
+    rating: '4,7★',
+    reviews: '1,8K',
+    hours: 'Έως 00:00',
+    priceHint: 'Fine-Bistro (Αδελφάκι Borkonyha)',
+    shortDesc: 'Παιχνιδιάρικη σύγχρονη ουγγρική γαστρονομία ακριβώς δίπλα στο Borkonyha, με δυνατή κάβα και κοκτέιλ.',
+    insiderTip: 'Εξαιρετική εναλλακτική αν το Borkonyha δεν έχει τραπέζι για Τετάρτη 21:00–21:30.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJG_qC3xjdQUcR-aswBiPOKVo',
+    lat: 47.50035,
+    lng: 19.05245,
+    image: 'images/16-modern-restaurant.jpg'
+  },
+  artizan: {
+    id: 'artizan',
+    name: 'Artizán Bakery',
+    shortName: 'Artizán Bakery',
+    category: 'coffee',
+    dayIds: ['day2'],
+    rating: '4,8★',
+    reviews: '4,0K',
+    hours: '07:00–18:00',
+    priceHint: '4–8 €',
+    shortDesc: 'Κορυφαίος artisan φούρνος 7′ από το ξενοδοχείο με προζυμένια σάντουιτς, φρέσκα σφολιατοειδή & specialty καφέ.',
+    insiderTip: 'Πολύ δημοφιλές στους ντόπιους — περάστε 09:00 για γρήγορο καφέ και ζεστό σνακ πριν περάσετε τη γέφυρα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtTRfnxTcQUcRKjBHniM97tU',
+    lat: 47.50428,
+    lng: 19.05285
+  },
+  pekmuhely: {
+    id: 'pekmuhely',
+    name: 'Pékműhely',
+    shortName: 'Pékműhely (Βούδα)',
+    category: 'coffee',
+    dayIds: ['day2'],
+    rating: '4,7★',
+    reviews: '1,3K',
+    hours: '07:00–19:00',
+    priceHint: '3–6 €',
+    shortDesc: 'Αυθεντικός μικρός φούρνος στη Βούδα, ιδανικός για brioche, ψωμάκια και καφέ αμέσως μετά τη Γέφυρα Αλυσίδων.',
+    insiderTip: 'Καλύτερο για take-away σάντουιτς ή γρήγορη στάση στη βάση της Βούδας.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJZZJRmh7cQUcRjJpPB6ypiWI',
+    lat: 47.50710,
+    lng: 19.03575
+  },
+  'buda-castle': {
+    id: 'buda-castle',
+    name: 'Κάστρο της Βούδας & Σοκάκια Tárnok/Úri',
+    shortName: 'Κάστρο Βούδας',
+    category: 'sight',
+    dayIds: ['day2'],
+    rating: '4,7★',
+    reviews: '90K+',
+    hours: 'Αυλές 24ωρες',
+    priceHint: 'Περίπατος δωρεάν · Sikló ~13 €',
+    shortDesc: '800 χρόνια βασιλικής ιστορίας, Βεράντα Σαβοΐας με θέα στην Πέστη, Σιντριβάνι Ματθία & μεσαιωνικά σοκάκια.',
+    insiderTip: 'Δεν μπαίνουμε στα μουσεία του παλατιού· ανεβείτε από τους κήπους Várkert Bazár (δωρεάν) ή το τελεφερίκ Sikló.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDw826jzcQUcRdiUBqV86zj0',
+    lat: 47.49621,
+    lng: 19.03957,
+    image: 'images/01-chain-bridge.jpg'
+  },
+  'matthias-church': {
+    id: 'matthias-church',
+    name: 'Εκκλησία του Ματθία',
+    shortName: 'Ναός Ματθία',
+    category: 'sight',
+    dayIds: ['day2'],
+    rating: '4,8★',
+    reviews: '30K+',
+    hours: '09:00–17:00',
+    priceHint: 'Εξωτερικά δωρεάν (είσοδος ~8 €)',
+    shortDesc: 'Ναός του 1255 με την πολύχρωμη κεραμοσκεπή Zsolnay, όπου στέφθηκε η αυτοκράτειρα Σίσσυ.',
+    insiderTip: 'Απολαύστε τη στέγη και την πλατεία απ’ έξω στον δρόμο προς τον Προμαχώνα.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Matthias+Church+Budapest',
+    lat: 47.50195,
+    lng: 19.03425,
+    image: 'images/04-fishermans-bastion.jpg'
+  },
+  'fishermans-bastion': {
+    id: 'fishermans-bastion',
+    name: 'Προμαχώνας των Ψαράδων',
+    shortName: 'Προμαχώνας Ψαράδων',
+    category: 'sight',
+    dayIds: ['day2'],
+    rating: '4,8★',
+    reviews: '130K+',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Κάτω βεράντες δωρεάν (άνω ~3,50 €)',
+    shortDesc: 'Οι 7 λευκοί παραμυθένιοι πύργοι (7 Μαγυάροι φύλαρχοι) με το κορυφαίο πανοραμικό κάδρο του Κοινοβουλίου.',
+    insiderTip: 'Πέμπτη είναι η πιο ψυχρή μέρα (3–4°C) — φορέστε ισοθερμικό, σκούφο και γάντια στον λόφο.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJnam0fyLcQUcRRl4jRKg8Ji8',
+    lat: 47.50218,
+    lng: 19.03478,
+    image: 'images/04-fishermans-bastion.jpg'
+  },
+  'buda-retesvar': {
+    id: 'buda-retesvar',
+    name: 'Buda Rétesvár-strudel',
+    shortName: 'Buda Rétesvár',
+    category: 'coffee',
+    dayIds: ['day2'],
+    rating: '4,6★',
+    reviews: 'Επαληθευμένο',
+    hours: '08:00–20:00',
+    priceHint: '3–5 €',
+    shortDesc: 'Αυθεντικό παραδοσιακό ουγγρικό στρούντελ (μήλο, κεράσι, παπαρουνόσπορος) & ζεστός καφές στη Βούδα.',
+    insiderTip: 'Ζητήστε φρεσκοψημένο στρούντελ για γρήγορη στάση 25′ μετά τον Προμαχώνα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJc9QwXCLcQUcRmloaS3QTNHs',
+    lat: 47.49830,
+    lng: 19.03190
+  },
+  'four-minutes': {
+    id: 'four-minutes',
+    name: '4minutes cafe',
+    shortName: '4minutes cafe',
+    category: 'coffee',
+    dayIds: ['day2'],
+    rating: '4,8★',
+    reviews: 'Υψηλή βαθμολογία',
+    hours: '08:30–17:00',
+    priceHint: '3–4 €',
+    shortDesc: 'Εξαιρετικό specialty coffee spot στη Βούδα, ήρεμο και φιλικό, για διάλειμμα καφέ μετά τη βόλτα του Κάστρου.',
+    insiderTip: 'Εναλλακτική στάση 25–30′ στη Βούδα αν θέλετε καθαρό specialty espresso.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ27RFc33dQUcRI94y-GxQlno',
+    lat: 47.50375,
+    lng: 19.03835
+  },
+  'philosophers-garden': {
+    id: 'philosophers-garden',
+    name: 'Κήπος των Φιλοσόφων (Λόφος Gellért)',
+    shortName: 'Κήπος Φιλοσόφων',
+    category: 'sight',
+    dayIds: ['day2'],
+    rating: '4,7★',
+    reviews: '12K+',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Ήσυχο πανοραμικό πάρκο στη βόρεια πλαγιά του Gellért Hill με θέα στο Κάστρο Βούδας και όλες τις γέφυρες.',
+    insiderTip: 'Περπατήστε από το Κάστρο μέσα από το πάρκο Tabán πριν κατεβείτε για μπίρα και λουτρά.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Garden+of+Philosophers+Gellert+Hill+Budapest',
+    lat: 47.48865,
+    lng: 19.04145,
+    image: 'images/05-gellert-liberty.jpg'
+  },
+  'keg-sormuvhaz': {
+    id: 'keg-sormuvhaz',
+    name: 'KEG sörművház',
+    shortName: 'KEG sörművház',
+    category: 'drink',
+    dayIds: ['day2'],
+    rating: '4,7★',
+    reviews: '3,4K',
+    hours: 'Πεμ 12:00–00:00',
+    priceHint: '3–5 € / μπίρα',
+    shortDesc: 'Αυθεντικό craft beer cellar ντόπιων δίπλα στη Γέφυρα Ελευθερίας (πλευρά Βούδας), με 32 κάνουλες και bar bites.',
+    insiderTip: 'Ιδανική στάση 30–40′ στις 15:00 για 1–2 ουγγρικές craft μπίρες & τσιμπολόγημα πριν τα Λουτρά Rudas.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJhY15C1vdQUcRQoBb3Uk9Mpc',
+    lat: 47.48470,
+    lng: 19.05225
+  },
+  'rudas-baths': {
+    id: 'rudas-baths',
+    name: 'Ιαματικά Λουτρά Rudas',
+    shortName: 'Λουτρά Rudas',
+    category: 'bath',
+    dayIds: ['day2'],
+    rating: '4,4★',
+    reviews: '18K+',
+    hours: 'Πεμ 06:00–20:00 (μικτό 11:00–20:00)',
+    priceHint: '~26–32 € (tickets.rudasfurdo.hu)',
+    shortDesc: 'Οθωμανικό χαμάμ του 1550 με οκταγωνική πισίνα και πανοραμική rooftop πισίνα στους 36°C πάνω από τον Δούναβη.',
+    insiderTip: 'Την Πέμπτη το ιστορικό τουρκικό τμήμα είναι μικτό για ζευγάρια 11:00–20:00! Πάρτε μαγιό, σαγιονάρες & πετσέτα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJvwc6eUjcQUcRevigwh1jDOM',
+    lat: 47.48905,
+    lng: 19.04785,
+    image: 'images/05-gellert-liberty.jpg'
+  },
+  deryne: {
+    id: 'deryne',
+    name: 'Déryné',
+    shortName: 'Déryné (Βούδα)',
+    category: 'dinner',
+    dayIds: ['day2'],
+    rating: '4,6★',
+    reviews: '6,2K',
+    hours: 'Πεμ 08:00–23:30',
+    priceHint: 'Glam Brasserie · Ζωντανό πιάνο',
+    shortDesc: 'Εμβληματική, ατμοσφαιρική brasserie της Βούδας με δικό της φούρνο, γαλλική-ουγγρική κουζίνα, κοκτέιλ και ζωντανό πιάνο.',
+    insiderTip: 'Κράτηση Πέμπτη 21:00. Επιστροφή στο ξενοδοχείο με Bolt/ταξί (~5′) ή 20′ περπάτημα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJM1KEgCTcQUcRnr7f9tjnbmo',
+    lat: 47.49690,
+    lng: 19.03240,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  kollazs: {
+    id: 'kollazs',
+    name: 'KOLLÁZS - Brasserie & Bar',
+    shortName: 'KOLLÁZS (Four Seasons)',
+    category: 'dinner-alt',
+    dayIds: ['day2', 'day4'],
+    rating: '4,6★',
+    reviews: '2,1K',
+    hours: 'Πεμ έως 00:00 · Σαβ έως 01:00',
+    priceHint: 'Fine Brasserie (2′ από ξενοδοχείο)',
+    shortDesc: 'Μέσα στο επιβλητικό Four Seasons Gresham Palace (2′ από το ξενοδοχείο σας) με κορυφαία κάβα, κοκτέιλ και σύγχρονο μπιστρό.',
+    insiderTip: 'Τέλεια εναλλακτική τόσο για Πέμπτη (21:00) όσο και για αργό Σάββατο (έως 01:00), κυριολεκτικά δίπλα στο ξενοδοχείο.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJb0CYKj7cQUcRuFOKulvJNuQ',
+    lat: 47.49980,
+    lng: 19.04765,
+    image: 'images/16-modern-restaurant.jpg'
+  },
+  'madal-alkotmany': {
+    id: 'madal-alkotmany',
+    name: 'Madal Cafe (Alkotmány u.)',
+    shortName: 'Madal Cafe',
+    category: 'coffee',
+    dayIds: ['day3'],
+    rating: '4,5★',
+    reviews: '2,0K+',
+    hours: '07:30–19:30',
+    priceHint: '3,50 €',
+    shortDesc: 'Ήρεμο specialty coffee bar δίπλα στο Κοινοβούλιο για γρήγορο πρωινό flat white ή filter coffee.',
+    insiderTip: 'Εξαιρετική αφετηρία 30′ την Παρασκευή στις 09:00 πριν κατεβείτε στα Παπούτσια του Δούναβη.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlZaxhhHcQUcRsFMYuY9rhFY',
+    lat: 47.50795,
+    lng: 19.04965
+  },
+  'aran-bakery': {
+    id: 'aran-bakery',
+    name: 'arán bakery budapest',
+    shortName: 'Arán Bakery',
+    category: 'coffee',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '3,5K',
+    hours: '07:30–19:00',
+    priceHint: '4–7 €',
+    shortDesc: 'Δημοφιλής sourdough φούρνος ιρλανδο-ουγγρικής φιλοσοφίας με αλμυρά brioche, cruel buns & καφέ.',
+    insiderTip: 'Υπέροχα χειροποίητα κρουασάν & σάντουιτς για πρωινό στο πόδι.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJu_XpyZ_dQUcRQIsZP18fU4A',
+    lat: 47.49795,
+    lng: 19.06435
+  },
+  'shoes-danube': {
+    id: 'shoes-danube',
+    name: 'Παπούτσια στον Δούναβη',
+    shortName: 'Παπούτσια Δούναβη',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,7★',
+    reviews: '70K+',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Το συγκινητικό υπαίθριο μνημείο με τα 60 σιδερένια παπούτσια στην όχθη του Δούναβη (300 μ. νότια του Κοινοβουλίου).',
+    insiderTip: 'Περάστε πρωί 09:35 με ησυχία πριν προχωρήσετε στην πλατεία Kossuth.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Shoes+on+the+Danube+Bank+Budapest',
+    lat: 47.50388,
+    lng: 19.04478,
+    image: 'images/06-parliament.jpg'
+  },
+  parliament: {
+    id: 'parliament',
+    name: 'Ουγγρικό Κοινοβούλιο',
+    shortName: 'Κοινοβούλιο',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '150K+',
+    hours: 'Ξεναγήσεις 08:00–16:00',
+    priceHint: 'Εξωτερικά δωρεάν · Μέσα ~17 € ΕΕ',
+    shortDesc: '691 δωμάτια, 40 κιλά χρυσού, μήκος 268 μ., ύψος 96 μ. Το μόνο εσωτερικό αξιοθέατο που αξίζει προκράτηση (jegymester.hu).',
+    insiderTip: 'Αν θέλετε εσωτερική ξενάγηση 45′ (Χρυσή Σκάλα, Θόλος & Ιερό Στέμμα), κλείστε εισιτήριο online μέρες πριν.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPaPURhDcQUcRbg-P_7giITQ',
+    lat: 47.50712,
+    lng: 19.04567,
+    image: 'images/06-parliament.jpg'
+  },
+  andrassy: {
+    id: 'andrassy',
+    name: 'Λεωφόρος Andrássy',
+    shortName: 'Λ. Andrássy',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: 'UNESCO',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν περίπατος',
+    shortDesc: 'Η αρχοντική λεωφόρος-μνημείο UNESCO από την Όπερα μέχρι την Πλατεία Ηρώων με χριστουγεννιάτικα δέντρα.',
+    insiderTip: 'Κάτω από τη λεωφόρο τρέχει το ιστορικό Μετρό M1 (1896) με ξύλινα βαγόνια αντίκες.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Andrassy+Avenue+Budapest',
+    lat: 47.50265,
+    lng: 19.05835,
+    image: 'images/14-heroes-square.jpg'
+  },
+  opera: {
+    id: 'opera',
+    name: 'Κρατική Όπερα Ουγγαρίας',
+    shortName: 'Κρατική Όπερα',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '25K+',
+    hours: 'Καθημερινά',
+    priceHint: 'Εξωτερικά/φουαγιέ · Μετρό M1 δίπλα',
+    shortDesc: 'Νεοαναγεννησιακό στολίδι του 1884 πάνω στη Λεωφόρο Andrássy, με σταθμό του ιστορικού Μετρό M1 ακριβώς μπροστά.',
+    insiderTip: 'Αν κουραστείτε στον μεγάλο περίπατο, πάρτε το M1 από Opera έως Hősök tere (4 στάσεις, ~6′).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hungarian+State+Opera+Budapest',
+    lat: 47.50275,
+    lng: 19.05825,
+    image: 'images/14-heroes-square.jpg'
+  },
+  'heroes-square': {
+    id: 'heroes-square',
+    name: 'Πλατεία Ηρώων (Hősök tere)',
+    shortName: 'Πλατεία Ηρώων',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,7★',
+    reviews: '75K+',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Επιβλητικό Μνημείο Χιλιετίας στην πύλη του Πάρκου της Πόλης (Városliget).',
+    insiderTip: 'Ενώνει τη Λεωφόρο Andrássy με το Κάστρο Vajdahunyad και το μεγάλο παγοδρόμιο.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Heroes%27+Square+Budapest',
+    lat: 47.51495,
+    lng: 19.07785,
+    image: 'images/14-heroes-square.jpg'
+  },
+  vajdahunyad: {
+    id: 'vajdahunyad',
+    name: 'Κάστρο Vajdahunyad & Παγοδρόμιο',
+    shortName: 'Vajdahunyad & Παγοδρόμιο',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,7★',
+    reviews: '65K+',
+    hours: 'Πάρκο 24ωρο · Πάγκοι ημέρας',
+    priceHint: 'Περίπατος δωρεάν',
+    shortDesc: 'Παραμυθένιο κάστρο που ενώνει 4 αρχιτεκτονικούς ρυθμούς μπροστά στο μεγαλύτερο υπαίθριο παγοδρόμιο της Ευρώπης (1870).',
+    insiderTip: 'Στάση 30′ (13:15–13:50) στους πάγκους του πάρκου για ζεστό κρασί ή μπίρα & μεζεδάκι.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vajdahunyad+Castle+Budapest',
+    lat: 47.51555,
+    lng: 19.08230,
+    image: 'images/07-vajdahunyad.jpg'
+  },
+  'szechenyi-baths': {
+    id: 'szechenyi-baths',
+    name: 'Ιαματικά Λουτρά Széchenyi',
+    shortName: 'Λουτρά Széchenyi',
+    category: 'bath',
+    dayIds: ['day3'],
+    rating: '4,4★',
+    reviews: '65K+',
+    hours: '07:00–20:00',
+    priceHint: '~30–35 € (+4 € καμπίνα)',
+    shortDesc: 'Νεομπαρόκ παλάτι του 1913 με 3 εξωτερικές πισίνες (30–38°C) στον ατμό του δειλινού και 15 εσωτερικές.',
+    insiderTip: 'Κλείστε online για γρήγορη είσοδο με cabin. Αν προτιμάτε να μην κάνετε 2ο λουτρό, επιστρέψτε κέντρο για κρασί στο Drop Shop.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Szechenyi+Thermal+Bath+Budapest',
+    lat: 47.51865,
+    lng: 19.08238,
+    image: 'images/08-szechenyi.jpg'
+  },
+  'drop-shop': {
+    id: 'drop-shop',
+    name: 'Drop Shop Wine Bar',
+    shortName: 'Drop Shop',
+    category: 'drink',
+    dayIds: ['day3'],
+    rating: '4,5★',
+    reviews: '1,2K',
+    hours: '11:00–23:00',
+    priceHint: 'Ποτήρι & πλατό ~10–18 €',
+    shortDesc: 'Κομψό, ποιοτικό wine bar ντόπιων κοντά στο Κοινοβούλιο με σπάνιες ετικέτες σε ποτήρι και πλατό τυριών/αλλαντικών.',
+    insiderTip: 'Ιδανική 30′ στάση την Παρασκευή απόγευμα αν παραλείψετε τα Λουτρά Széchenyi.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJz-aCnw_cQUcRGdbbMrkn8VI',
+    lat: 47.51120,
+    lng: 19.04845
+  },
+  'gozsdu-udvar': {
+    id: 'gozsdu-udvar',
+    name: 'Gozsdu Udvar',
+    shortName: 'Gozsdu Udvar',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,6★',
+    reviews: '28K+',
+    hours: 'Ζωηρή όλο το βράδυ',
+    priceHint: 'Δωρεάν βόλτα',
+    shortDesc: 'Φωταγωγημένη σειρά 7 εσωτερικών αυλών στην καρδιά του 7ου Διαμερίσματος, γεμάτη εορταστικά φώτα, bars & κόσμο.',
+    insiderTip: 'Περπατήστε τη στοά γύρω στις 19:00 στον δρόμο προς Kandalló / Mazel Tov.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gozsdu+Udvar+Budapest',
+    lat: 47.49905,
+    lng: 19.05895,
+    image: 'images/09-gozsdu-udvar.jpg'
+  },
+  kandallo: {
+    id: 'kandallo',
+    name: 'Kandalló Craft Beer Pub',
+    shortName: 'Kandalló Pub',
+    category: 'drink',
+    dayIds: ['day3'],
+    rating: '4,6★',
+    reviews: '4,4K',
+    hours: 'Παρ 12:00–02:00',
+    priceHint: 'Craft μπίρες & bites 4–9 €',
+    shortDesc: 'Πολύ αγαπητή ουγγρική craft beer pub στο 7ο Διαμέρισμα με 16+ κάνουλες, μπέργκερ και τσιμπολόγημα.',
+    insiderTip: 'Σταθερά ανοιχτή & κορυφαία επιλογή (αντικατέστησε τα κλειστά craft στέκια) για 1–2 μπίρες πριν το Mazel Tov.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlYQ8y2jcQUcRcgZm8ouYW2Q',
+    lat: 47.50155,
+    lng: 19.06525
+  },
+  'bors-gastro': {
+    id: 'bors-gastro',
+    name: 'Bors Gastro Bar',
+    shortName: 'Bors Gastro Bar',
+    category: 'drink',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '7,1K',
+    hours: 'Έως 22:00',
+    priceHint: '4–6 € / μπαγκέτα',
+    shortDesc: 'Μικροσκοπικό, θρυλικό street-food στέκι στην Kazinczy u. για ζεστές gourmet μπαγκέτες στο χέρι & σούπες.',
+    insiderTip: 'Αν θέλετε κάτι γρήγορο στο χέρι δίπλα στο Szimpla Kert στις 19:30, το παίρνετε σε 5 λεπτά.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJW_xUr0LcQUcR-feyVQrPtCY',
+    lat: 47.49745,
+    lng: 19.06265
+  },
+  'szimpla-kert': {
+    id: 'szimpla-kert',
+    name: 'Szimpla Kert',
+    shortName: 'Szimpla Kert',
+    category: 'drink',
+    dayIds: ['day3'],
+    rating: '4,6★',
+    reviews: '48K+',
+    hours: '15:00–04:00',
+    priceHint: 'Ποτό / μπίρα 4–7 €',
+    shortDesc: 'Το πρώτο και πιο εμβληματικό ruin bar της Ευρώπης — τουριστικό μεν, αλλά μοναδικό θέαμα για 1 ποτό.',
+    insiderTip: 'Ιδανικό για 1 γρήγορη μπίρα (30′) στις 20:15 πριν το δείπνο της Παρασκευής στο Mazel Tov.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5Q3SoELcQUcRpB0x-9NCdyY',
+    lat: 47.49695,
+    lng: 19.06335
+  },
+  'mazel-tov': {
+    id: 'mazel-tov',
+    name: 'Mazel Tov',
+    shortName: 'Mazel Tov',
+    category: 'dinner',
+    dayIds: ['day3'],
+    rating: '4,6★',
+    reviews: '42,9K',
+    hours: 'Παρ 12:00–00:00 (Κλειστό Σάββατο!)',
+    priceHint: 'Σκεπαστή Ruin-Αυλή · Μεσογειακή/Μέση Ανατολή',
+    shortDesc: 'Μαγική σκεπαστή φωταγωγημένη αυλή με δέντρα στην Εβραϊκή Συνοικία — εξαιρετικά ψητά, μεζέδες, craft μπίρες & κοκτέιλ.',
+    insiderTip: '⚠️ Προσοχή: είναι ΚΛΕΙΣΤΟ το Σάββατο (Shabbat), γι’ αυτό κλείνετε Παρασκευή 18/12 στις 21:30!',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJkQtc62jcQUcR-LiTHtkcmfU',
+    lat: 47.50035,
+    lng: 19.06540,
+    image: 'images/09-gozsdu-udvar.jpg'
+  },
+  'norma-bakery': {
+    id: 'norma-bakery',
+    name: 'Nor/ma Bakery',
+    shortName: 'Nor/ma Bakery',
+    category: 'coffee',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '2,1K',
+    hours: 'Σαβ 08:00–18:00',
+    priceHint: '4–7 €',
+    shortDesc: 'Σκανδιναβικός φούρνος στη διαδρομή προς την Κεντρική Αγορά με φοβερά ρολά κάρδαμου/κανέλας, σάντουιτς & espresso.',
+    insiderTip: 'Δοκιμάστε το cardamom bun (kardemummabulle) με ένα flat white στις 09:00 το Σάββατο.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJF5LgxEvdQUcRKryo9iFY0-0',
+    lat: 47.49065,
+    lng: 19.05835
+  },
+  fekete: {
+    id: 'fekete',
+    name: 'Fekete',
+    shortName: 'Fekete Café',
+    category: 'coffee',
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '1,9K',
+    hours: '08:00–19:00',
+    priceHint: '3,50–6 €',
+    shortDesc: 'Minimal specialty café κρυμμένο μέσα σε όμορφη εσωτερική αυλή (Múzeum krt.), αγαπημένο στέκι ντόπιων.',
+    insiderTip: 'Ιδανική 30′ πρωινή επιλογή αν προτιμάτε εσωτερική αυλή αντί για σκανδιναβικό φούρνο.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-UU5E0PcQUcRP0iqvvmBTO8',
+    lat: 47.49325,
+    lng: 19.06045
+  },
+  'market-hall': {
+    id: 'market-hall',
+    name: 'Κεντρική Αγορά (Nagyvásárcsarnok)',
+    shortName: 'Κεντρική Αγορά',
+    category: 'market',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '95K+',
+    hours: 'Σαβ 06:00–16:00 (Κυρ Κλειστά)',
+    priceHint: 'Lángos 5–7 € · Πάπρικα 3–5 €',
+    shortDesc: 'Εντυπωσιακή στεγασμένη αγορά του 1897: ισόγειο για πάπρικα Szeged, σαλάμι Pick & Tokaji Aszú, 1ος όροφος για φρέσκο Lángos.',
+    insiderTip: 'Πηγαίνετε πρωί Σαββάτου (09:45–11:45) πριν τον συνωστισμό. Κλειστή την Κυριακή.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ98Kx4k_cQUcRzC66ex41jKA',
+    lat: 47.48703,
+    lng: 19.05852,
+    image: 'images/10-market-hall.jpg'
+  },
+  'liberty-bridge': {
+    id: 'liberty-bridge',
+    name: 'Γέφυρα Ελευθερίας',
+    shortName: 'Γέφυρα Ελευθερίας',
+    category: 'sight',
+    dayIds: ['day4'],
+    rating: '4,8★',
+    reviews: '30K+',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Η πράσινη Art Nouveau γέφυρα του 1896 δίπλα στην Κεντρική Αγορά, με το κίτρινο Τραμ 2 να διασχίζει τη βάση της.',
+    insiderTip: 'Περπατήστε μέχρι τη μέση για φωτογραφίες προς τον Λόφο Gellért και το Δούναβη.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Liberty+Bridge+Budapest',
+    lat: 47.48575,
+    lng: 19.05485,
+    image: 'images/05-gellert-liberty.jpg'
+  },
+  'belvarosi-disznotoros': {
+    id: 'belvarosi-disznotoros',
+    name: 'Belvárosi Disznótoros (Károlyi u.)',
+    shortName: 'Belvárosi Disznótoros',
+    category: 'drink',
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '2,0K',
+    hours: 'Σαβ 11:00–20:00',
+    priceHint: '6–10 €',
+    shortDesc: 'Αυθεντικό ουγγρικό όρθιο κρεοπωλείο-μεζεδοπωλείο ντόπιων: τραγανά ψητά, λουκάνικα, πίκλες & μπίρα στον πάγκο.',
+    insiderTip: 'Στάση 30′ στις 12:15! Διαλέγετε κομμάτια από τη βιτρίνα, ζυμωτό ψωμί και μουστάρδα — μηδέν τουριστική στημένη ταμπέλα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJaetu80TcQUcR2xc4_DnilN0',
+    lat: 47.49265,
+    lng: 19.05675
+  },
+  'parisi-passage': {
+    id: 'parisi-passage',
+    name: 'Párisi Passage Café',
+    shortName: 'Párisi Passage',
+    category: 'coffee',
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '3,5K+',
+    hours: '07:00–23:00',
+    priceHint: 'Καφές / Tokaji 6–12 €',
+    shortDesc: 'Νεογοτθική/Art Nouveau στοά του 1909 με κρυστάλλινο γυάλινο θόλο που κόβει την ανάσα.',
+    insiderTip: 'Πολύ πιο ήρεμη και ποιοτική εναλλακτική από το χάος του New York Café — απολαύστε 30′ ένα καφέ ή Tokaji.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwxcVFcTdQUcRbgQjKuCiuiI',
+    lat: 47.49295,
+    lng: 19.05450,
+    image: 'images/11-parisi-udvar.jpg'
+  },
+  'varoshaza-park': {
+    id: 'varoshaza-park',
+    name: 'Városháza Park',
+    shortName: 'Városháza Park',
+    category: 'market',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '4,2K+',
+    hours: 'Έως 10/1 · Παγοδρόμιο 1.200 τ.μ.',
+    priceHint: 'Δωρεάν βόλτα',
+    shortDesc: 'Χριστουγεννιάτικο πάρκο δίπλα στην Deák tér με 150+ πάγκους, παγωμένο διάδρομο πατινάζ & βραδινές προβολές στο Δημαρχείο.',
+    insiderTip: 'Πιο άνετη απογευματινή βόλτα με λιγότερο συνωστισμό από την Vörösmarty.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Varoshaza+Park+Budapest',
+    lat: 47.49645,
+    lng: 19.05495
+  },
+  kadarka: {
+    id: 'kadarka',
+    name: 'Kadarka Wine Bar',
+    shortName: 'Kadarka Wine Bar',
+    category: 'drink',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '1,8K+',
+    hours: '16:00–00:00',
+    priceHint: 'Ποτήρι κρασί 4–6 €',
+    shortDesc: 'Ζεστό, μη-τουριστικό wine bar με τεράστια λίστα ουγγρικών κρασιών σε ποτήρι, ωραία πλατό και φιλικό σέρβις.',
+    insiderTip: 'Υπέροχη απογευματινή στάση 30–40′ πριν το αποχαιρετιστήριο δείπνο του Σαββάτου.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJkaD3aGncQUcRoEcntPpnrW8',
+    lat: 47.50140,
+    lng: 19.06260
+  },
+  elesztohaz: {
+    id: 'elesztohaz',
+    name: 'Élesztő kézműves söröző',
+    shortName: 'Élesztőház Craft',
+    category: 'drink',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '6,0K',
+    hours: 'Σαβ 15:00–03:00',
+    priceHint: '3–5 € / μπίρα',
+    shortDesc: 'Το πιο αυθεντικό craft beer ruin bar της Βουδαπέστης (20+ κάνουλες ουγγρικών μικροζυθοποιιών) σε παλιά αυλή.',
+    insiderTip: 'Πολύ λιγότερο τουριστικό από το Szimpla — κορυφαίο για craft μπίρα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJdaeHQ_jcQUcRDfZf9n00S38',
+    lat: 47.48400,
+    lng: 19.06880
+  },
+  'high-note': {
+    id: 'high-note',
+    name: 'High Note SkyBar',
+    shortName: 'High Note SkyBar',
+    category: 'drink',
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '3,8K',
+    hours: '14:00–00:00',
+    priceHint: 'Κοκτέιλ 12–16 € (Κράτηση)',
+    shortDesc: 'Εντυπωσιακό rooftop bar δίπλα στον φωτισμένο τρούλο της Βασιλικής του Αγίου Στεφάνου.',
+    insiderTip: 'Χρειάζεται κράτηση — φανταστική επιλογή αν θέλετε ένα ξεχωριστό απογευματινό κοκτέιλ με θέα.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJaw_UwGrcQUcR8nlrRDVBFhE',
+    lat: 47.50025,
+    lng: 19.05315
+  },
+  'ket-szerecsen': {
+    id: 'ket-szerecsen',
+    name: 'Két Szerecsen',
+    shortName: 'Két Szerecsen',
+    category: 'dinner',
+    dayIds: ['day4'],
+    rating: '4,6★',
+    reviews: '5,8K',
+    hours: 'Σαβ έως 23:30',
+    priceHint: 'Αυθεντικό Bistro Ντόπιων',
+    shortDesc: 'Αγαπημένο παριζιάνικο-ουγγρικό bistro των ντόπιων κοντά στην Andrássy, με σταθερά εξαιρετική κουζίνα, κρασί & μπίρα.',
+    insiderTip: 'Ιδανικό για το αποχαιρετιστήριο Σάββατο 19/12 στις 21:00–21:30 — φιλόξενο, ποιοτικό, χωρίς τουριστικές υπερβολές.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJt4qHBGzcQUcRkD2LziS0IBs',
+    lat: 47.50345,
+    lng: 19.05875,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  kiosk: {
+    id: 'kiosk',
+    name: 'KIOSK Budapest',
+    shortName: 'KIOSK Budapest',
+    category: 'dinner-alt',
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '4,5K+',
+    hours: 'Σαβ έως 00:00',
+    priceHint: 'Ζωηρή Θολωτή Σάλα',
+    shortDesc: 'Εντυπωσιακή θολωτή σάλα 8′ από το ξενοδοχείο με σύγχρονη ουγγρική κουζίνα, κοκτέιλ και ζωηρή σαββατιάτικη ενέργεια.',
+    insiderTip: 'Εναλλακτική για Σάββατο βράδυ αν θέλετε πιο μοντέρνο, ζωηρό σκηνικό από bistro.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTRHN2mjbQUcR3gUo3zxHjdY',
+    lat: 47.49245,
+    lng: 19.05085,
+    image: 'images/16-modern-restaurant.jpg'
+  },
+  'central-grand-cafe': {
+    id: 'central-grand-cafe',
+    name: 'Centrál Grand Cafe & Bar',
+    shortName: 'Centrál Grand Cafe',
+    category: 'coffee',
+    dayIds: ['day5'],
+    rating: '4,8★',
+    reviews: '16,9K',
+    hours: 'Κυρ 09:00–22:00',
+    priceHint: 'Καφές & γλυκό 8–14 €',
+    shortDesc: 'Ιστορικό λογοτεχνικό καφέ από το 1887 με εξαιρετική ζαχαροπλαστική (Dobos / Esterházy), ζωντανή μουσική & ανθρώπινες ουρές.',
+    insiderTip: 'Τέλεια στάση 30–40′ την Κυριακή το πρωί στις 09:00 για το αποχαιρετιστήριο καφέ & γλυκό.',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJPWTeZUTcQUcRMXCSK_9QR0E',
+    lat: 47.49175,
+    lng: 19.05755
+  },
+  dunakorzo: {
+    id: 'dunakorzo',
+    name: 'Παραποτάμιος Πεζόδρομος Dunakorzó',
+    shortName: 'Dunakorzó',
+    category: 'sight',
+    dayIds: ['day5'],
+    rating: '4,8★',
+    reviews: 'Πεζόδρομος',
+    hours: '24ωρη πρόσβαση',
+    priceHint: 'Δωρεάν',
+    shortDesc: 'Ο παραλιακός πεζόδρομος της Πέστης με ανεμπόδιστη πρωινή θέα προς το Κάστρο της Βούδας και τη Γέφυρα Αλυσίδων.',
+    insiderTip: 'Περάστε από εκεί για ήρεμο αποχαιρετιστήριο περίπατο πριν το check-out των 12:00.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Danube+Promenade+Budapest',
+    lat: 47.49450,
+    lng: 19.04870,
+    image: 'images/01-chain-bridge.jpg'
+  },
+  'retro-langos': {
+    id: 'retro-langos',
+    name: 'Retro Lángos Budapest',
+    shortName: 'Retró Lángos',
+    category: 'market',
+    dayIds: ['day5'],
+    rating: '4,6★',
+    reviews: '22K',
+    hours: '11:00–22:00',
+    priceHint: '3–6 €',
+    shortDesc: 'Το πιο φημισμένο σημείο της πόλης για φρεσκοτηγανισμένο ουγγρικό Lángos (σκόρδο, ξινή κρέμα tejföl & τυρί), δίπλα στην αφετηρία του 100E.',
+    insiderTip: 'Τελευταία γρήγορη στάση 30′ στις 12:00 πριν περπατήσετε προς το λεωφορείο 100E (13:15).',
+    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIZUXVGvcQUcRmGhtnafDysU',
+    lat: 47.50230,
+    lng: 19.05545,
+    image: 'images/15-kurtos-forralt.jpg'
+  }
+};
+
+export const DINNERS = [
+  {
+    nightId: 'night1',
+    dayId: 'day1',
+    dayLabel: 'Τετάρτη 16/12',
+    title: 'Βραδινό #1 · Fine Wine-Bistro δίπλα στη Βασιλική',
+    idealTime: '21:00 – 21:30',
+    primaryId: 'borkonyha',
+    altIds: ['textura'],
+    note: '5′ περπάτημα από το ξενοδοχείο. Εξαιρετική σύγχρονη ουγγρική κουζίνα & 200+ κρασιά σε ποτήρι, χωρίς στημένη αυστηρότητα.'
+  },
+  {
+    nightId: 'night2',
+    dayId: 'day2',
+    dayLabel: 'Πέμπτη 17/12',
+    title: 'Βραδινό #2 · Glam Brasserie Βούδας με Πιάνο',
+    idealTime: '21:00',
+    primaryId: 'deryne',
+    altIds: ['kollazs'],
+    note: 'Ατμοσφαιρικό στέκι ντόπιων στη Βούδα (5′ Bolt από ξενοδοχείο) ή στο κομψό KOLLÁZS (2′ πεζή στο Four Seasons).'
+  },
+  {
+    nightId: 'night3',
+    dayId: 'day3',
+    dayLabel: 'Παρασκευή 18/12',
+    title: 'Βραδινό #3 · Φωταγωγημένη Ruin-Αυλή (7ο Διαμ.)',
+    idealTime: '21:30',
+    primaryId: 'mazel-tov',
+    altIds: [],
+    warning: 'Κλειστό το Σάββατο (Shabbat) — η Παρασκευή είναι η ιδανική βραδιά!',
+    note: 'Θερμαινόμενη πράσινη αυλή με χιλιάδες λαμπάκια, ψητά μεζεδάκια, craft μπίρες & κοκτέιλ.'
+  },
+  {
+    nightId: 'night4',
+    dayId: 'day4',
+    dayLabel: 'Σάββατο 19/12',
+    title: 'Βραδινό #4 · Αποχαιρετιστήριο Bistro στην Πέστη',
+    idealTime: '21:00 – 21:30',
+    primaryId: 'ket-szerecsen',
+    altIds: ['kiosk', 'kollazs'],
+    note: 'Αγαπημένο bistro ντόπιων (Két Szerecsen) ή πιο ζωηρό/αργό βράδυ σε KIOSK (έως 00:00) & KOLLÁZS (έως 01:00).'
+  }
+];
+
+export const WEATHER_DAYS = [
+  {
+    dayId: 'day1',
+    dateLabel: 'Τετ 16/12',
+    icon: '⛅',
+    maxC: 7,
+    minC: 1,
+    rangeText: '5° – 7°C / 0° – 2°C',
+    rainProb: '15–20%',
+    condition: 'Συννεφιά με ανοίγματα',
+    outfit: 'Ζεστό μπουφάν, κασκόλ & γάντια το βράδυ (κρουαζιέρα στον Δούναβη).'
+  },
+  {
+    dayId: 'day2',
+    dateLabel: 'Πεμ 17/12',
+    icon: '❄️',
+    maxC: 4,
+    minC: 1,
+    rangeText: '3° – 4°C / 1° – 2°C',
+    rainProb: '15–20%',
+    condition: 'Η πιο ψυχρή μέρα (Βούδα)',
+    outfit: 'Ισοθερμικό, σκούφος & γάντια για τον λόφο του Κάστρου & το Gellért.'
+  },
+  {
+    dayId: 'day3',
+    dateLabel: 'Παρ 18/12',
+    icon: '🌤️',
+    maxC: 9,
+    minC: 3,
+    rangeText: '7° – 9°C / 2° – 5°C',
+    rainProb: '10–20%',
+    condition: 'Άνοδος θερμοκρασίας & ήλιος',
+    outfit: 'Άνετο layering & ζεστό πανωφόρι για τη μεγάλη βόλτα Πέστης.'
+  },
+  {
+    dayId: 'day4',
+    dateLabel: 'Σαβ 19/12',
+    icon: '⛅',
+    maxC: 11,
+    minC: 5,
+    rangeText: '8° – 11°C / 4° – 6°C',
+    rainProb: '15–30%',
+    condition: 'Ήπιος καιρός',
+    outfit: 'Ελαφρύτερο layering & μικρή ομπρέλα στην τσάντα.'
+  },
+  {
+    dayId: 'day5',
+    dateLabel: 'Κυρ 20/12',
+    icon: '🌦️',
+    maxC: 12,
+    minC: 5,
+    rangeText: '8° – 12°C / 4° – 7°C',
+    rainProb: '35–45%',
+    condition: 'Πιθανή βροχή το μεσημέρι',
+    outfit: 'Αδιάβροχο μπουφάν & ομπρέλα.'
+  }
+];
+
+export const DAYS = [
+  {
+    id: 'day1',
+    dateIso: '2026-12-16',
+    shortLabel: 'Ημ. 1 · Τετ 16/12',
+    chipLabel: 'Η1 · Τετ 16',
+    title: 'Άφιξη, Αγορές & Κρουαζιέρα',
+    subtitle: 'Κέντρο Πέστης · Δούναβης · 1ο Αργό Δείπνο',
+    distanceKm: '~6,5 χλμ.',
+    stepsApprox: '~9.200 βήματα',
+    weatherSummary: '⛅ 5°–7°C / 0°–2°C',
+    routeUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Espresso+Embassy+Budapest%7CVorosmarty+ter+Budapest%7CFashion+Street+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CDiVino+Bazilika+Budapest%7CVigado+ter+Budapest%7CBorkonyha+Winekitchen+Budapest&travelmode=walking',
+    photos: [
+      { src: 'images/02-advent-bazilika.jpg', caption: 'Advent Bazilika — 3D Light Show ανά 30′ από 17:30' },
+      { src: 'images/03-fashion-street.jpg', caption: 'Fashion Street & Πλατεία Vörösmarty' },
+      { src: 'images/15-kurtos-forralt.jpg', caption: 'Kürtőskalács & ζεστό κρασί Forralt Bor' }
+    ],
+    stops: [
+      {
+        id: 'd1-s1',
+        time: '12:00 – 13:45',
+        duration: 'Μεταφορά',
+        category: 'transit',
+        title: 'Προσγείωση BUD & Παράδοση Αποσκευών',
+        description: 'Άφιξη με Aegean A3 876 (12:00 τοπική), λεωφορείο 100E έως Deák Ferenc tér (+8–10′ πεζή) ή Bolt (~30–35′) στο ξενοδοχείο.',
+        tip: 'Αφήνετε τις αποσκευές στη ρεσεψιόν του Mamaison VIBE αν δεν έχει γίνει ακόμα check-in (15:00).',
+        venues: ['deak-100e', 'hotel']
+      },
+      {
+        id: 'd1-s2',
+        time: '13:45 – 14:20',
+        duration: '30′ Καφές',
+        category: 'coffee',
+        title: 'Πρώτος Specialty Καφές & Σνακ',
+        description: 'Σύντομη στάση 30′ στο Espresso Embassy, μόλις 4′ από το ξενοδοχείο, για καφέ Casino Mocca & φρέσκο κρουασάν.',
+        tip: 'Αποφεύγουμε καθιστό μεσημεριανό — κρατάμε όρεξη για τα μεζεδάκια στις αγορές & το βραδινό.',
+        venues: ['espresso-embassy']
+      },
+      {
+        id: 'd1-s3',
+        time: '14:30 – 16:45',
+        duration: 'Check-in & Αγορές',
+        category: 'market',
+        title: 'Check-in & Περίπατος Vörösmarty / Fashion St. / Váci',
+        description: 'Παραλαβή δωματίου (15:00), ζεστό ντύσιμο σε στρώσεις & βόλτα στις πρώτες χριστουγεννιάτικες αγορές με μεζεδάκι στο χέρι (Kolbász, Kürtőskalács, Forralt bor).',
+        tip: 'Φώτα από τις 16:00! Σε όλους τους πάγκους πληρώνετε ανέπαφα επιλέγοντας πάντα HUF.',
+        venues: ['vorosmarty', 'fashion-street', 'vaci-utca']
+      },
+      {
+        id: 'd1-s4',
+        time: '17:00 – 18:15',
+        duration: '3D Show & 30′ Κρασί',
+        category: 'drink',
+        title: 'Advent Bazilika (3D Show) & DiVino Wine Bar',
+        description: 'Στις 17:30 παρακολουθείτε το 3D Light Show στην πρόσοψη της Βασιλικής Αγίου Στεφάνου και αμέσως μετά 30′ στάση για 1 ποτήρι ουγγρικό κρασί στο DiVino ακριβώς απέναντι.',
+        tip: 'Το σόου παίζει κάθε 30 λεπτά από τις 17:30.',
+        venues: ['advent-bazilika', 'divino']
+      },
+      {
+        id: 'd1-s5',
+        time: '18:30 – 20:00',
+        duration: '1ω Κρουαζιέρα',
+        category: 'sight',
+        title: 'Γέφυρα Αλυσίδων & Βραδινή Κρουαζιέρα Δούναβη',
+        description: 'Περίπατος στη φωτισμένη Αλυσιδωτή Γέφυρα και 1ωρη βραδινή κρουαζιέρα από το Vigadó tér κάτω από τις γέφυρες με χρυσό το Κοινοβούλιο.',
+        tip: 'Φορέστε κασκόλ & γάντια για το ανοιχτό επάνω κατάστρωμα (έχει ~0–1°C πάνω στο ποτάμι).',
+        venues: ['chain-bridge', 'vigado']
+      },
+      {
+        id: 'd1-s6',
+        time: '21:00 – 23:30',
+        duration: 'Αργό Δείπνο #1',
+        category: 'dinner',
+        title: 'Borkonyha Winekitchen ή Textúra Étterem',
+        description: 'Χαλαρό 1★ Michelin wine-bistro 5′ από το ξενοδοχείο με σύγχρονη ουγγρική κουζίνα & 200+ κρασιά.',
+        tip: 'Απαραίτητη κράτηση εκ των προτέρων για 21:00–21:30. Επιστροφή πεζή στο Mamaison VIBE σε 5′.',
+        venues: ['borkonyha', 'textura']
+      }
+    ]
+  },
+  {
+    id: 'day2',
+    dateIso: '2026-12-17',
+    shortLabel: 'Ημ. 2 · Πεμ 17/12',
+    chipLabel: 'Η2 · Πεμ 17',
+    title: 'Κάστρο Βούδας, Gellért & Λουτρά Rudas',
+    subtitle: 'Η πλευρά της Βούδας · Craft Μπίρα · 2ο Αργό Δείπνο',
+    distanceKm: '~9,5 χλμ.',
+    stepsApprox: '~13.300 βήματα',
+    weatherSummary: '❄️ 3°–4°C (Πιο ψυχρή)',
+    routeUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Artizan+Budapest%7CSzechenyi+Chain+Bridge+Budapest%7CBuda+Castle+Budapest%7CFisherman%27s+Bastion+Budapest%7CBuda+Retesvar+Budapest%7CGarden+of+Philosophers+Budapest%7CKEG+Sormuvhaz+Budapest%7CRudas+Baths+Budapest&travelmode=walking',
+    photos: [
+      { src: 'images/01-chain-bridge.jpg', caption: 'Αλυσιδωτή Γέφυρα & Κάστρο της Βούδας' },
+      { src: 'images/04-fishermans-bastion.jpg', caption: 'Προμαχώνας των Ψαράδων & Ναός Ματθία' },
+      { src: 'images/05-gellert-liberty.jpg', caption: 'Λόφος Gellért & Γέφυρα Ελευθερίας στο σούρουπο' }
+    ],
+    stops: [
+      {
+        id: 'd2-s1',
+        time: '09:00 – 09:30',
+        duration: '30′ Καφές/Φούρνος',
+        category: 'coffee',
+        title: 'Artizán Bakery ή Pékműhely (Βούδα)',
+        description: 'Γρήγορος specialty καφές & φρέσκο προζυμένιο σάντουιτς ή brioche στον φούρνο Artizán (7′ από ξενοδοχείο) ή περνώντας στη Βούδα στο Pékműhely.',
+        tip: 'Ντυθείτε με ισοθερμικό, σκούφο και γάντια — η Πέμπτη είναι η πιο κρύα μέρα.',
+        venues: ['artizan', 'pekmuhely']
+      },
+      {
+        id: 'd2-s2',
+        time: '09:45 – 12:30',
+        duration: 'Περίπατος Βούδας',
+        category: 'sight',
+        title: 'Γέφυρα Αλυσίδων, Κάστρο, Ναός Ματθία & Προμαχώνας',
+        description: 'Πέρασμα πεζή από τη Γέφυρα των Αλυσίδων, ανάβαση στο Κάστρο της Βούδας (από Várkert Bazár ή Sikló), σοκάκια Tárnok/Úri, στέγη Zsolnay του Ματθία & Προμαχώνας Ψαράδων.',
+        tip: 'Οι κάτω βεράντες του Προμαχώνα είναι δωρεάν και έχουν το καλύτερο κάδρο προς το Κοινοβούλιο.',
+        venues: ['chain-bridge', 'buda-castle', 'matthias-church', 'fishermans-bastion']
+      },
+      {
+        id: 'd2-s3',
+        time: '12:30 – 13:00',
+        duration: '25–30′ Στάση',
+        category: 'coffee',
+        title: 'Buda Rétesvár-strudel ή 4minutes cafe',
+        description: 'Παραδοσιακό ζεστό στρούντελ & καφές στο Buda Rétesvár-strudel (4,6★) ή εξαιρετικός specialty espresso στο 4minutes cafe (4,8★).',
+        tip: 'Επαληθευμένη ανοιχτή αντικατάσταση — χωρίς ουρές!',
+        venues: ['buda-retesvar', 'four-minutes']
+      },
+      {
+        id: 'd2-s4',
+        time: '13:15 – 14:45',
+        duration: 'Πανόραμα',
+        category: 'sight',
+        title: 'Κήπος των Φιλοσόφων (Λόφος Gellért)',
+        description: 'Περίπατος νότια μέσα από το πάρκο Tabán προς τον Κήπο των Φιλοσόφων για πανοραμική θέα σε όλες τις γέφυρες του Δούναβη.',
+        tip: 'Μετά τον περίπατο κατηφορίζετε προς την πλευρά της Γέφυρας Ελευθερίας.',
+        venues: ['philosophers-garden']
+      },
+      {
+        id: 'd2-s5',
+        time: '15:00 – 15:40',
+        duration: '30–40′ Craft Μπίρα',
+        category: 'drink',
+        title: 'KEG sörművház (32 Κάνουλες & Bar Bites)',
+        description: '1–2 craft μπίρες & μεζεδάκι στο KEG sörművház (4,7★, 3,4K κριτικές), αυθεντικό στέκι ντόπιων δίπλα στη Γέφυρα Ελευθερίας.',
+        tip: 'Δοκιμάστε ουγγρικές μικροζυθοποιίες (π.χ. Mad Scientist / Fehér Nyúl) με ζεστό bar snack.',
+        venues: ['keg-sormuvhaz']
+      },
+      {
+        id: 'd2-s6',
+        time: '16:00 – 18:30',
+        duration: 'Ιαματικά Λουτρά',
+        category: 'bath',
+        title: 'Λουτρά Rudas (Rooftop 36°C πάνω από τον Δούναβη)',
+        description: 'Χαλάρωση στο οθωμανικό χαμάμ (1550) & την αχνιστή πισίνα ταράτσας με θέα τη φωτισμένη Γέφυρα Ελισάβετ. Επιστροφή ξενοδοχείο (πεζή ή Τραμ 2).',
+        tip: 'Πέμπτη 11:00–20:00 το ιστορικό λουτρό είναι ΜΙΚΤΟ για ζευγάρια! Πάρτε μαγιό, σαγιονάρες & πετσέτα.',
+        venues: ['rudas-baths']
+      },
+      {
+        id: 'd2-s7',
+        time: '21:00 – 23:30',
+        duration: 'Αργό Δείπνο #2',
+        category: 'dinner',
+        title: 'Déryné (Βούδα) ή KOLLÁZS (Four Seasons)',
+        description: 'Glam brasserie Βούδας με ζωντανό πιάνο (Déryné, 4,6★) ή κομψή brasserie 2′ από το ξενοδοχείο (KOLLÁZS, 4,6★).',
+        tip: 'Κράτηση για τις 21:00. Για Déryné, 5′ διαδρομή με Bolt από το ξενοδοχείο.',
+        venues: ['deryne', 'kollazs']
+      }
+    ]
+  },
+  {
+    id: 'day3',
+    dateIso: '2026-12-18',
+    shortLabel: 'Ημ. 3 · Παρ 18/12',
+    chipLabel: 'Η3 · Παρ 18',
+    title: 'Κοινοβούλιο, Andrássy, Πάρκο & 7ο Διαμ.',
+    subtitle: 'Κλασική Πέστη · Széchenyi · Mazel Tov',
+    distanceKm: '~11,0 χλμ.',
+    stepsApprox: '~15.500 βήματα',
+    weatherSummary: '🌤️ 7°–9°C / 2°–5°C',
+    routeUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Madal+Cafe+Alkotmany+Budapest%7CShoes+on+the+Danube+Bank+Budapest%7CHungarian+Parliament+Building+Budapest%7CHungarian+State+Opera+Budapest%7CHeroes%27+Square+Budapest%7CVajdahunyad+Castle+Budapest%7CSzechenyi+Thermal+Bath+Budapest%7CGozsdu+Udvar+Budapest%7CKandallo+Pub+Budapest%7CMazel+Tov+Budapest&travelmode=walking',
+    photos: [
+      { src: 'images/06-parliament.jpg', caption: 'Ουγγρικό Κοινοβούλιο στον Δούναβη' },
+      { src: 'images/14-heroes-square.jpg', caption: 'Πλατεία Ηρώων & Λεωφόρος Andrássy' },
+      { src: 'images/07-vajdahunyad.jpg', caption: 'Κάστρο Vajdahunyad & Παγοδρόμιο Városliget' },
+      { src: 'images/08-szechenyi.jpg', caption: 'Λουτρά Széchenyi στους 38°C τον Δεκέμβριο' },
+      { src: 'images/09-gozsdu-udvar.jpg', caption: 'Φωταγωγημένη στοά Gozsdu Udvar (7ο Διαμ.)' }
+    ],
+    stops: [
+      {
+        id: 'd3-s1',
+        time: '09:00 – 09:30',
+        duration: '30′ Καφές/Φούρνος',
+        category: 'coffee',
+        title: 'Madal Cafe ή arán bakery budapest',
+        description: 'Specialty καφές δίπλα στο Κοινοβούλιο (Madal Cafe, 4,5★) ή ζεστό sourdough αρτοσκεύασμα στο arán bakery (4,8★).',
+        tip: 'Ξεκινάτε τη μεγαλύτερη μέρα περπατήματος (~11 χλμ.) με ιδανικό καιρό (7–9°C).',
+        venues: ['madal-alkotmany', 'aran-bakery']
+      },
+      {
+        id: 'd3-s2',
+        time: '09:35 – 11:15',
+        duration: 'Μνημεία Δούναβη',
+        category: 'sight',
+        title: 'Παπούτσια στον Δούναβη & Ουγγρικό Κοινοβούλιο',
+        description: 'Στάση στα 60 σιδερένια παπούτσια στην όχθη και περιήγηση στο Κοινοβούλιο (εξωτερικά ή εσωτερική ξενάγηση 45′ με προκράτηση).',
+        tip: 'Αν θέλετε να μπείτε μέσα (το μόνο εσωτερικό αξιοθέατο), κλείστε από το jegymester.hu.',
+        venues: ['shoes-danube', 'parliament']
+      },
+      {
+        id: 'd3-s3',
+        time: '11:30 – 13:15',
+        duration: 'UNESCO & Πάρκο',
+        category: 'sight',
+        title: 'Λ. Andrássy, Όπερα, Πλατεία Ηρώων & Vajdahunyad',
+        description: 'Στολισμένη Λεωφόρος Andrássy, φουαγιέ Κρατικής Όπερας (προαιρετικά ιστορικό Μετρό M1), Πλατεία Ηρώων, Κάστρο Vajdahunyad & μεγάλο παγοδρόμιο.',
+        tip: 'Η γραμμή M1 (1896) κάνει την ανηφόρα της Andrássy παιχνιδάκι αν θέλετε να ξεκουραστείτε.',
+        venues: ['andrassy', 'opera', 'heroes-square', 'vajdahunyad']
+      },
+      {
+        id: 'd3-s4',
+        time: '13:15 – 13:50',
+        duration: '30′ Στάση',
+        category: 'market',
+        title: 'Ζεστό Κρασί, Μπίρα & Μεζεδάκι στο Πάρκο',
+        description: 'Σύντομη στάση 30′ στους γιορτινούς πάγκους δίπλα στο Κάστρο Vajdahunyad & το παγοδρόμιο.',
+        tip: 'Δοκιμάστε αχνιστό Forralt Bor ή λουκάνικο με θέα τους πατινέρ.',
+        venues: ['vajdahunyad']
+      },
+      {
+        id: 'd3-s5',
+        time: '14:00 – 16:30',
+        duration: 'Λουτρά ή Κρασί',
+        category: 'bath',
+        title: 'Λουτρά Széchenyi (38°C) — ή Drop Shop Wine Bar',
+        description: 'Αχνιστές εξωτερικές πισίνες στα Λουτρά Széchenyi στο σούρουπο — ή επιστροφή κέντρο με M1 για 30′ κρασί & πλατό στο Drop Shop Wine Bar (4,5★).',
+        tip: 'Αν επιλέξετε Széchenyi, κλείστε εισιτήριο με ιδιωτική καμπίνα online.',
+        venues: ['szechenyi-baths', 'drop-shop']
+      },
+      {
+        id: 'd3-s6',
+        time: '19:00 – 20:50',
+        duration: 'Μπίρα & 7ο Διαμ.',
+        category: 'drink',
+        title: 'Gozsdu Udvar, Kandalló Craft Beer / Bors & Szimpla Kert',
+        description: 'Βόλτα στη φωταγωγημένη Gozsdu Udvar, 1–2 craft μπίρες στο Kandalló Craft Beer Pub (4,6★) ή gourmet μπαγκέτα στο χέρι από Bors Gastro Bar (4,8★) + 1 ποτό στο Szimpla Kert.',
+        tip: 'Δοκιμάστε γρήγορα μια ζεστή μπαγκέτα στο Bors ή 1 μπίρα μέσα στο εντυπωσιακό Szimpla Kert.',
+        venues: ['gozsdu-udvar', 'kandallo', 'bors-gastro', 'szimpla-kert']
+      },
+      {
+        id: 'd3-s7',
+        time: '21:30 – 23:45',
+        duration: 'Αργό Δείπνο #3',
+        category: 'dinner',
+        title: 'Mazel Tov (Εβραϊκή Συνοικία)',
+        description: 'Σκεπαστή φωταγωγημένη ruin-αυλή με μεσογειακά/ανατολίτικα ψητά, μεζέδες, craft μπίρες & κοκτέιλ (4,6★ · 42,9K κριτικές).',
+        tip: '⚠️ Προσοχή: το Mazel Tov είναι κλειστό το Σάββατο — ιδανικό απόψε (Παρ 21:30)!',
+        venues: ['mazel-tov']
+      }
+    ]
+  },
+  {
+    id: 'day4',
+    dateIso: '2026-12-19',
+    shortLabel: 'Ημ. 4 · Σαβ 19/12',
+    chipLabel: 'Η4 · Σαβ 19',
+    title: 'Κεντρική Αγορά, Στοές & Τελευταίες Αγορές',
+    subtitle: 'Ήπιος Καιρός · Όρθια Μεζεδάκια · 4ο Αργό Δείπνο',
+    distanceKm: '~9,0 χλμ.',
+    stepsApprox: '~12.600 βήματα',
+    weatherSummary: '⛅ 8°–11°C / 4°–6°C',
+    routeUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Norma+Bakery+Kecskemeti+Budapest%7CCentral+Market+Hall+Budapest%7CLiberty+Bridge+Budapest%7CBelvarosi+Disznotoros+Karolyi+Budapest%7CParisi+Passage+Budapest%7CKadarka+Wine+Bar+Budapest%7CKet+Szerecsen+Budapest&travelmode=walking',
+    photos: [
+      { src: 'images/10-market-hall.jpg', caption: 'Μεγάλη Κεντρική Αγορά (Σαβ έως 16:00)' },
+      { src: 'images/11-parisi-udvar.jpg', caption: 'Κρυστάλλινος θόλος Párisi Passage' },
+      { src: 'images/13-hungarian-bistro.jpg', caption: 'Ζεστά ουγγρικά μπιστρό & κρασιά' }
+    ],
+    stops: [
+      {
+        id: 'd4-s1',
+        time: '09:00 – 09:30',
+        duration: '30′ Καφές/Φούρνος',
+        category: 'coffee',
+        title: 'Nor/ma Bakery ή Fekete',
+        description: 'Σκανδιναβικός φούρνος Nor/ma (4,5★, ρολά κάρδαμου & σάντουιτς) ή specialty espresso στην κρυμμένη αυλή του Fekete (4,4★).',
+        tip: 'Πάνω στη διαδρομή προς την Κεντρική Αγορά!',
+        venues: ['norma-bakery', 'fekete']
+      },
+      {
+        id: 'd4-s2',
+        time: '09:45 – 11:45',
+        duration: 'Αγορά & Γέφυρα',
+        category: 'market',
+        title: 'Κεντρική Αγορά & Γέφυρα Ελευθερίας',
+        description: 'Στο ισόγειο πάπρικα Szeged, σαλάμι Pick & Tokaji Aszú — στον 1ο όροφο φρέσκο Lángos. Συνέχεια με φωτογραφίες στη Γέφυρα Ελευθερίας.',
+        tip: 'Η Αγορά κλείνει στις 16:00 το Σάββατο (Κυριακή κλειστή) — το πρωινό ωράριο είναι ό,τι καλύτερο.',
+        venues: ['market-hall', 'liberty-bridge']
+      },
+      {
+        id: 'd4-s3',
+        time: '12:15 – 12:50',
+        duration: '30′ Όρθιο Μεζεδάκι',
+        category: 'drink',
+        title: 'Belvárosi Disznótoros (Károlyi u.)',
+        description: 'Αυθεντικά ουγγρικά ψητά, λουκάνικα, πίκλες & μπίρα όρθιοι στον πάγκο — κλασικό στέκι ντόπιων (4,4★ · 2,0K κριτικές).',
+        tip: 'Δείχνετε ό,τι θέλετε από τη βιτρίνα, ζυγίζεται επιτόπου και τρώτε όρθιοι σε 25–30′.',
+        venues: ['belvarosi-disznotoros']
+      },
+      {
+        id: 'd4-s4',
+        time: '13:15 – 14:00',
+        duration: '30′ Αρχιτεκτονική',
+        category: 'coffee',
+        title: 'Καφές ή Tokaji κάτω από τον θόλο του Párisi Passage',
+        description: 'Στάση 30′ στο εντυπωσιακό νεογοτθικό αίθριο Párisi Passage (4,4★) με τον γυάλινο θόλο — χωρίς τις ουρές του New York Café.',
+        tip: 'Ένα ποτήρι Tokaji Aszú ή espresso κάτω από τον θόλο είναι εμπειρία.',
+        venues: ['parisi-passage']
+      },
+      {
+        id: 'd4-s5',
+        time: '14:15 – 17:15',
+        duration: 'Last Call Αγορές',
+        category: 'market',
+        title: 'Βόλτα στο Κέντρο, Városháza Park & Αγορές',
+        description: 'Χαλαρό περπάτημα στο Városháza Park (παγοδρόμιο 1.200 τ.μ.) και τελευταίες γιορτινές στάσεις για δώρα & φωτογραφίες.',
+        tip: 'Κρατήστε μια μικρή ομπρέλα στην τσάντα για το απόγευμα.',
+        venues: ['varoshaza-park', 'advent-bazilika']
+      },
+      {
+        id: 'd4-s6',
+        time: '17:30 – 18:15',
+        duration: '30–40′ Κρασί/Μπίρα',
+        category: 'drink',
+        title: 'Kadarka Wine Bar, Élesztőház ή High Note SkyBar',
+        description: 'Επιλέγετε: ουγγρικά κρασιά στο Kadarka (4,5★), 20+ craft κάνουλες στο Élesztőház (4,5★) ή rooftop κοκτέιλ στο High Note SkyBar (4,4★, κράτηση).',
+        tip: 'Μετά επιστροφή στο ξενοδοχείο για φρεσκάρισμα πριν το αποχαιρετιστήριο βράδυ.',
+        venues: ['kadarka', 'elesztohaz', 'high-note']
+      },
+      {
+        id: 'd4-s7',
+        time: '21:00 – 23:30',
+        duration: 'Αργό Δείπνο #4',
+        category: 'dinner',
+        title: 'Két Szerecsen ή KIOSK Budapest / KOLLÁZS',
+        description: 'Αποχαιρετιστήριο δείπνο στο αγαπημένο bistro ντόπιων Két Szerecsen (4,6★, έως 23:30), στο ζωηρό KIOSK (έως 00:00) ή στο KOLLÁZS (έως 01:00).',
+        tip: 'Κλείστε τραπέζι για Σάββατο 21:00–21:30 — το τελευταίο αργό βράδυ στην πόλη!',
+        venues: ['ket-szerecsen', 'kiosk', 'kollazs']
+      }
+    ]
+  },
+  {
+    id: 'day5',
+    dateIso: '2026-12-20',
+    shortLabel: 'Ημ. 5 · Κυρ 20/12',
+    chipLabel: 'Η5 · Κυρ 20',
+    title: 'Κυριακάτικο Πρωινό, Lángos & Πτήση',
+    subtitle: 'Centrál Grand Café · Dunakorzó · 100E για BUD',
+    distanceKm: '~4,0 χλμ.',
+    stepsApprox: '~5.600 βήματα',
+    weatherSummary: '🌦️ 8°–12°C (Πιθανή βροχή)',
+    routeUrl:
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Deak+Ferenc+ter+100E+Bus+Stop+Budapest&waypoints=Central+Grand+Cafe+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CRetro+Langos+Budapest&travelmode=walking',
+    photos: [
+      { src: 'images/02-advent-bazilika.jpg', caption: 'Πρωινή ηρεμία στη Βασιλική Αγίου Στεφάνου' },
+      { src: 'images/15-kurtos-forralt.jpg', caption: 'Τελευταίο φρέσκο Lángos πριν το αεροδρόμιο' }
+    ],
+    stops: [
+      {
+        id: 'd5-s1',
+        time: '09:00 – 09:40',
+        duration: '30–40′ Καφές/Γλυκό',
+        category: 'coffee',
+        title: 'Centrál Grand Cafe & Bar ή espresso embassy',
+        description: 'Αυτοκρατορικός πρωινός καφές & γλυκό στο ιστορικό Centrál Grand Cafe (4,8★ · 16,9K) ή specialty καφές ξανά στο espresso embassy.',
+        tip: 'Φορέστε αδιάβροχο & έχετε ομπρέλα — 35–45% πιθανότητα βροχής γύρω στο μεσημέρι.',
+        venues: ['central-grand-cafe', 'espresso-embassy']
+      },
+      {
+        id: 'd5-s2',
+        time: '09:45 – 11:15',
+        duration: 'Πρωινή Βόλτα',
+        category: 'sight',
+        title: 'Βασιλική Αγίου Στεφάνου & Πεζόδρομος Dunakorzó',
+        description: 'Ήρεμη κυριακάτικη βόλτα γύρω από τη Βασιλική και κατά μήκος του παραποτάμιου Dunakorzó με θέα το Κάστρο Βούδας.',
+        tip: 'Τελευταία ψώνια/αναμνηστικά πριν μαζέψετε πράγματα.',
+        venues: ['advent-bazilika', 'dunakorzo']
+      },
+      {
+        id: 'd5-s3',
+        time: '11:30 – 12:00',
+        duration: 'Check-out',
+        category: 'transit',
+        title: 'Check-out από Mamaison VIBE Hotel',
+        description: 'Παράδοση δωματίου έως 12:00 (εξόφληση τυχόν τοπικού φόρου σε EUR). Μπορείτε να αφήσετε για 1 ώρα τις χειραποσκευές στη ρεσεψιόν αν θέλετε.',
+        tip: 'Έχετε έτοιμα τα ψηφιακά boarding passes στο Ryanair App και power banks κάτω από το κάθισμα.',
+        venues: ['hotel']
+      },
+      {
+        id: 'd5-s4',
+        time: '12:00 – 12:50',
+        duration: '30′ Σνακ',
+        category: 'market',
+        title: 'Φρέσκο Lángos στο Retro Lángos Budapest',
+        description: 'Αποχαιρετιστήριο Lángos με σκόρδο, ξινή κρέμα & τυρί στο Retro Lángos (4,6★ · 22K κριτικές), 6′ από το Deák Ferenc tér.',
+        tip: 'Πολύ χορταστικό & γρήγορο πριν την αναχώρηση.',
+        venues: ['retro-langos']
+      },
+      {
+        id: 'd5-s5',
+        time: '13:15 – 14:00',
+        duration: '40′ Μεταφορά',
+        category: 'transit',
+        title: 'Λεωφορείο 100E (ή Bolt) → Αεροδρόμιο BUD',
+        description: 'Αναχώρηση στις 13:15 από την αφετηρία Deák Ferenc tér (2.500 HUF ανέπαφα) ή Bolt έξω από το ξενοδοχείο. Άφιξη BUD ~14:00.',
+        tip: 'Πτήση επιστροφής Ryanair FR 1243 στις 16:05 (Θέσεις 31A & 31B, Priority & 2 Cabin Bags) → Αθήνα 19:05.',
+        venues: ['deak-100e']
+      }
+    ]
+  }
+];
+
+export const SIGHTS_HISTORY = [
+  {
+    id: 'sh-chain',
+    title: 'Αλυσιδωτή Γέφυρα Széchenyi (1849)',
+    badge: '2′ από ξενοδοχείο',
+    image: 'images/01-chain-bridge.jpg',
+    venueId: 'chain-bridge',
+    text: 'Η πρώτη μόνιμη γέφυρα που ένωσε τη Βούδα με την Πέστη. Ο μύθος λέει πως τα πέτρινα λιοντάρια δεν έχουν γλώσσες — στην πραγματικότητα βρίσκονται βαθιά μέσα στο στόμα τους!'
+  },
+  {
+    id: 'sh-basilica',
+    title: 'Βασιλική Αγίου Στεφάνου',
+    badge: 'Ύψος 96 μ. · 4′ από ξενοδοχείο',
+    image: 'images/02-advent-bazilika.jpg',
+    venueId: 'advent-bazilika',
+    text: 'Χρειάστηκαν 54 χρόνια κατασκευής. Το ύψος της (96 μ.) είναι πανομοιότυπο με το Κοινοβούλιο, συμβολίζοντας το 896 μ.Χ. (εγκατάσταση των Μαγυάρων). Φυλάσσει την «Αγία Δεξιά».'
+  },
+  {
+    id: 'sh-bastion',
+    title: 'Προμαχώνας Ψαράδων & Ναός Ματθία',
+    badge: 'Βούδα · 4,8★',
+    image: 'images/04-fishermans-bastion.jpg',
+    venueId: 'fishermans-bastion',
+    text: 'Οι 7 λευκοί πύργοι συμβολίζουν τους 7 Μαγυάρους φυλάρχους. Δίπλα, ο Ναός του Ματθία (1255) με την πολύχρωμη κεραμοσκεπή Zsolnay, όπου στέφθηκε η αυτοκράτειρα Σίσσυ.'
+  },
+  {
+    id: 'sh-rudas',
+    title: 'Ιαματικά Λουτρά Rudas (1550)',
+    badge: 'Πεμ 11:00–20:00 Μικτό',
+    image: 'images/05-gellert-liberty.jpg',
+    venueId: 'rudas-baths',
+    text: 'Αυθεντικό οθωμανικό χαμάμ του 1550 με οκταγωνική πισίνα (16–42°C) και πανοραμική πισίνα ταράτσας στους 36°C πάνω από τον Δούναβη. Πάρτε μαγιό, σαγιονάρες & πετσέτα. Εισιτήρια: tickets.rudasfurdo.hu.'
+  },
+  {
+    id: 'sh-parliament',
+    title: 'Ουγγρικό Κοινοβούλιο & Παπούτσια Δούναβη',
+    badge: '691 δωμάτια · 40 κιλά χρυσού',
+    image: 'images/06-parliament.jpg',
+    venueId: 'parliament',
+    text: 'Μήκος 268 μ., 40 κιλά χρυσού 22-23 καρατίων και το Ιερό Στέμμα (προκράτηση στο jegymester.hu, ~17 €). 300 μ. νότια βρίσκονται τα 60 σιδερένια παπούτσια-μνημείο των θυμάτων του 1944–45.'
+  },
+  {
+    id: 'sh-vajdahunyad',
+    title: 'Αντράσυ, Κάστρο Vajdahunyad & Λουτρά Széchenyi',
+    badge: 'UNESCO · Πάρκο Πόλης',
+    image: 'images/07-vajdahunyad.jpg',
+    venueId: 'szechenyi-baths',
+    text: 'Η Λεωφόρος Andrássy (UNESCO) με το ιστορικό Μετρό M1 (1896) οδηγεί στην Πλατεία Ηρώων, το κάστρο 4 ρυθμών Vajdahunyad, το μεγάλο παγοδρόμιο του 1870 και τις εξωτερικές πισίνες 38°C του Széchenyi.'
+  },
+  {
+    id: 'sh-market',
+    title: 'Κεντρική Αγορά (1897) & Γέφυρα Ελευθερίας',
+    badge: 'Σαβ 06:00–16:00 (Κυρ Κλειστά)',
+    image: 'images/10-market-hall.jpg',
+    venueId: 'market-hall',
+    text: 'Στεγασμένη αρχιτεκτονική σιδήρου & κεραμικών Zsolnay. Ισόγειο για γλυκιά/καυτερή πάπρικα Szeged, σαλάμι Pick & Tokaji Aszú. Δίπλα η πράσινη Γέφυρα Ελευθερίας με το φωταγωγημένο Χριστουγεννιάτικο Τραμ 2 (Fényvillamos, από 17:00).'
+  },
+  {
+    id: 'sh-parisi',
+    title: 'Στοά Párisi Passage (1909) & Gozsdu Udvar',
+    badge: 'Αρχιτεκτονικά διαμάντια',
+    image: 'images/11-parisi-udvar.jpg',
+    venueId: 'parisi-passage',
+    text: 'Ο εντυπωσιακός νεογοτθικός κρυστάλλινος θόλος της Párisi Passage προσφέρει αυτοκρατορική ατμόσφαιρα χωρίς τις ουρές του New York Café. Το βράδυ η στοά Gozsdu Udvar γεμίζει χιλιάδες λαμπάκια.'
+  }
+];
+
+export const STREET_FOOD_LEXICON = [
+  {
+    name: 'Lángos',
+    price: '3,00 – 6,00 €',
+    desc: 'Τραγανή τηγανητή ζύμη με σκόρδο, ξινή κρέμα (tejföl) & τυρί. Κορυφαίο στο Retró Lángos & στην Κεντρική Αγορά.'
+  },
+  {
+    name: 'Kürtőskalács (Καμινάδα)',
+    price: '3,50 – 6,00 €',
+    desc: 'Ζεστή ζύμη στα κάρβουνα με κανέλα, καρύδι ή κακάο (δοκιμάστε και αλμυρό Kürtős Stew με γκούλας μέσα).'
+  },
+  {
+    name: 'Kolbász & Mangalica',
+    price: '5,00 – 8,50 €',
+    desc: 'Πικάντικα ψητά ουγγρικά λουκάνικα πάπρικας και χοιρινό Mangalica με μουστάρδα & ζυμωτό ψωμί.'
+  },
+  {
+    name: 'Töltött Káposzta',
+    price: '6,00 – 8,50 €',
+    desc: 'Αργομαγειρεμένοι λαχανοντολμάδες με καπνιστό κρέας, πάπρικα & ξινή κρέμα — το πιο χορταστικό πιάτο των αγορών.'
+  },
+  {
+    name: 'Forralt Bor & Pálinka',
+    price: '3,50 – 5,00 €',
+    desc: 'Αρωματικό ζεστό κρασί με κανέλα & γαρύφαλλο ή παραδοσιακό φρουτώδες απόσταγμα Pálinka.'
+  },
+  {
+    name: 'Tokaji Aszú & Bejgli',
+    price: 'Tokaji 22–35 € (φιάλη)',
+    desc: 'Το χρυσό γλυκό κρασί της Ουγγαρίας (5–6 Puttonyos) & το χριστουγεννιάτικο ρολό Bejgli με καρύδι ή παπαρουνόσπορο.'
+  }
+];
+
+export const ALTERNATIVES_EARLY = [
+  {
+    name: 'Stand25 Bisztró',
+    note: 'Bib Gourmand στη Βούδα (κλείνει νωρίτερα ~22:00 — αν κάποια μέρα θελήσετε καθιστό μεσημεριανό).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stand25+Bisztro+Budapest'
+  },
+  {
+    name: 'Hungarikum Bisztró',
+    note: 'Αυθεντικό γκούλας & πάπια 5′ από το ξενοδοχείο (4,8★ · κλείνει ~22:00, υποχρεωτική κράτηση).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hungarikum+Bisztro+Budapest'
+  },
+  {
+    name: 'Rosenstein Vendéglő',
+    note: 'Θρυλικό οικογενειακό ουγγρικό-εβραϊκό εστιατόριο κοντά στον σταθμό Keleti (4,7★ · κράτηση μέρες πριν).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rosenstein+Vendeglo+Budapest'
+  },
+  {
+    name: 'Gettó Gulyás & Menza',
+    note: 'Ρουστίκ ουγγρικά μαγειρευτά (Gettó Gulyás, 4,6★) & retro-chic bistro στην Liszt Ferenc tér (Menza, 4,5★).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Getto+Gulyas+Budapest'
+  },
+  {
+    name: 'Jónás Craft Beer House',
+    note: 'Craft μπίρες με θέα στον Δούναβη στη Βούδα (εναλλακτική του KEG sörművház).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Jonas+Craft+Beer+House+Budapest'
+  },
+  {
+    name: 'New York Café & Café Gerbeaud',
+    image: 'images/12-new-york-cafe.jpg',
+    note: 'Ιστορικά καφέ για φωτογραφίες/γλυκό Dobos Torta — στο New York Café έχει συχνά ουρά 30–45′ χωρίς κράτηση (προτιμήστε 14:30–15:30).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=New+York+Cafe+Budapest'
+  }
+];
+
+export const DEADLINES = [
+  {
+    id: 'dl-1',
+    when: 'Κυριακή 13/12 (Σήμερα)',
+    title: 'Κρατήσεις Βραδινών (21:00–21:30)',
+    detail: 'Κλείστε τραπέζι σε Borkonyha/Textúra (Τετ), Déryné/KOLLÁZS (Πεμ), Mazel Tov (Παρ) & Két Szerecsen/KIOSK (Σαβ). Προαιρετικά Κοινοβούλιο (jegymester.hu) & Κρουαζιέρα.',
+    urgent: true
+  },
+  {
+    id: 'dl-2',
+    when: 'Ήδη ανοιχτό',
+    title: 'Ryanair App & Check-in (Θέσεις 31A & 31B)',
+    detail: 'Με κρατημένες θέσεις το check-in είναι ανοιχτό. Υποχρεωτικά ψηφιακό boarding pass στο Ryanair App.',
+    urgent: false
+  },
+  {
+    id: 'dl-3',
+    when: 'Δευτέρα 14/12, από 11:00',
+    title: 'Check-in Aegean A3 876 (48ω πριν)',
+    detail: 'Ανοίγει το online check-in της Aegean & λήγει η προθεσμία για τυχόν προσφορά Upgrade Challenge σε Business.',
+    urgent: true
+  },
+  {
+    id: 'dl-4',
+    when: 'Τρίτη 15/12, 18:00 BUD (19:00 GR)',
+    title: 'Όριο Δωρεάν Ακύρωσης Ξενοδοχείου',
+    detail: 'Τελευταία προθεσμία δωρεάν ακύρωσης του Mamaison VIBE Hotel. Καταχωρίστε πτήση αναχώρησης & ξενοδοχείο στο ημερολόγιο.',
+    urgent: true
+  }
+];
+
+export const FLIGHTS = [
+  {
+    id: 'outbound',
+    label: 'ΑΝΑΧΩΡΗΣΗ · ΤΕΤ 16/12',
+    airline: 'Aegean Airlines A3 876',
+    route: 'Αθήνα (ATH) 11:00 → Βουδαπέστη (BUD) 12:00',
+    duration: 'Διάρκεια 2ω (τοπική −1 ώρα)',
+    fare: 'Economy (V) Light · 1 χειραποσκευή καμπίνας, γεύμα & μίλια',
+    note: 'Online check-in ανοίγει Δευτέρα 14/12 στις 11:00.'
+  },
+  {
+    id: 'return',
+    label: 'ΕΠΙΣΤΡΟΦΗ · ΚΥΡ 20/12',
+    airline: 'Ryanair FR 1243',
+    route: 'Βουδαπέστη (BUD) 16:05 → Αθήνα (ATH) 19:05',
+    duration: 'Διάρκεια 2ω',
+    fare: 'Regular · Priority & 2 Cabin Bags · Θέσεις 31A & 31B',
+    note: 'Απαραίτητο ψηφιακό boarding pass στο Ryanair App. Power banks (έως 2 τεμ., ≤100Wh) ΜΟΝΟ κάτω από το κάθισμα (όχι φόρτιση εν πτήσει).'
+  }
+];
+
+export const TRANSFERS = {
+  arrivalBusUrl:
+    'https://www.google.com/maps/dir/Budapest,+%CE%94%CE%B9%CE%B5%CE%B8%CE%BD%CE%AD%CF%82+%CE%91%CE%B5%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%B9%CE%BF+%CE%92%CE%BF%CF%85%CE%B4%CE%B1%CF%80%CE%AD%CF%83%CF%84%CE%B7%CF%82,+%CE%9F%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AF%CE%B1/Budapest,+Mamaison+Vibe+Hotel+Downtown+Budapest,+M%C3%A9rleg+utca+4,+Ma%C4%8Farsko/data=!4m14!4m13!1m5!1m1!19sChIJC4Y5_qTBQUcRoZpDUKb2pEw!2m2!1d19.2540305!2d47.438516!1m5!1m1!19sChIJi30qsrHdQUcRbxdt9aincTA!2m2!1d19.0485533!2d47.4995293!3e3',
+  arrivalCarUrl:
+    'https://www.google.com/maps/dir/Budapest,+%CE%94%CE%B9%CE%B5%CE%B8%CE%BD%CE%AD%CF%82+%CE%91%CE%B5%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%B9%CE%BF+%CE%92%CE%BF%CF%85%CE%B4%CE%B1%CF%80%CE%AD%CF%83%CF%84%CE%B7%CF%82,+%CE%9F%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AF%CE%B1/Budapest,+Mamaison+Vibe+Hotel+Downtown+Budapest,+M%C3%A9rleg+utca+4,+Ma%C4%8Farsko/data=!4m14!4m13!1m5!1m1!19sChIJC4Y5_qTBQUcRoZpDUKb2pEw!2m2!1d19.2540305!2d47.438516!1m5!1m1!19sChIJi30qsrHdQUcRbxdt9aincTA!2m2!1d19.0485533!2d47.4995293!3e0',
+  returnBusUrl:
+    'https://www.google.com/maps/dir/Budapest,+Mamaison+Vibe+Hotel+Downtown+Budapest,+M%C3%A9rleg+utca+4,+Ma%C4%8Farsko/Budapest,+%CE%94%CE%B9%CE%B5%CE%B8%CE%BD%CE%AD%CF%82+%CE%91%CE%B5%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%B9%CE%BF+%CE%92%CE%BF%CF%85%CE%B4%CE%B1%CF%80%CE%AD%CF%83%CF%84%CE%B7%CF%82,+%CE%9F%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AF%CE%B1/data=!4m14!4m13!1m5!1m1!19sChIJi30qsrHdQUcRbxdt9aincTA!2m2!1d19.0485533!2d47.4995293!1m5!1m1!19sChIJC4Y5_qTBQUcRoZpDUKb2pEw!2m2!1d19.2540305!2d47.438516!3e3',
+  returnCarUrl:
+    'https://www.google.com/maps/dir/Budapest,+Mamaison+Vibe+Hotel+Downtown+Budapest,+M%C3%A9rleg+utca+4,+Ma%C4%8Farsko/Budapest,+%CE%94%CE%B9%CE%B5%CE%B8%CE%BD%CE%AD%CF%82+%CE%91%CE%B5%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%B9%CE%BF+%CE%92%CE%BF%CF%85%CE%B4%CE%B1%CF%80%CE%AD%CF%83%CF%84%CE%B7%CF%82,+%CE%9F%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AF%CE%B1/data=!4m14!4m13!1m5!1m1!19sChIJi30qsrHdQUcRbxdt9aincTA!2m2!1d19.0485533!2d47.4995293!1m5!1m1!19sChIJC4Y5_qTBQUcRoZpDUKb2pEw!2m2!1d19.2540305!2d47.438516!3e0'
+};
+
+export const PACKING_LIST = [
+  { id: 'pk-1', text: 'Ισοθερμικές μπλούζες & κολάν (ιδίως για Πέμπτη στη Βούδα)' },
+  { id: 'pk-2', text: 'Ζεστό μπουφάν, κασκόλ, σκούφος & γάντια' },
+  { id: 'pk-3', text: 'Αδιάβροχα & άνετα παπούτσια περπατήματος (~40 χλμ.)' },
+  { id: 'pk-4', text: 'Μικρή ομπρέλα / αδιάβροχο (για Σάββατο & Κυριακή)' },
+  { id: 'pk-5', text: 'Μαγιό, σαγιονάρες & πετσέτα (για Λουτρά Rudas & Széchenyi)' },
+  { id: 'pk-6', text: 'Power banks (έως 2 τεμ., ≤100Wh — μόνο κάτω από το κάθισμα στη Ryanair)' },
+  { id: 'pk-7', text: 'Ταυτότητα / Διαβατήριο, κάρτα Revolut/Apple Pay & Ευρωπαϊκή Κάρτα Ασφάλισης' },
+  { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Ryanair App, BudapestGO, Bolt, Google Maps' }
+];
+
+export const TRANSIT_TICKETS = [
+  { label: '100E Airport Express', price: '2.500 HUF (~6,30 €)', note: 'Ανεξάρτητο εισιτήριο αεροδρομίου (Pay&GO ή BudapestGO)' },
+  { label: 'Απλό Εισιτήριο (Μετρό / Τραμ)', price: '500 HUF (~1,25 €)', note: 'Μέσω BudapestGO (για Τραμ 2 & ιστορικό Μετρό M1)' },
+  { label: 'Δεσμίδα 10 Εισιτηρίων', price: '4.500 HUF (~11,40 €)', note: 'Συμφέρει αν κάνετε αρκετές μεμονωμένες διαδρομές' },
+  { label: 'Κάρτα 24 ωρών', price: '2.750 HUF (~6,95 €)', note: 'Απεριόριστα ΜΜΜ εντός πόλης (δεν καλύπτει το 100E)' },
+  { label: 'Χριστουγεννιάτικο Τραμ 2 (Fényvillamos)', price: 'Απλό εισιτήριο', note: 'Φωταγωγημένο στον Δούναβη από 17:00 (Τετ–Παρ)' }
+];
+
+export const PHRASES = [
+  { hu: 'Szia / Sziasztok', gr: 'Σία / Σίαστοκ', meaning: 'Γεια σου / Γεια σας' },
+  { hu: 'Köszönöm szépen', gr: 'Κέσενεμ σέπεν', meaning: 'Ευχαριστώ πολύ' },
+  { hu: 'Elnézést', gr: 'Ελνέζεστ', meaning: 'Συγγνώμη / Με συγχωρείτε' },
+  { hu: 'Egészségedre!', gr: 'Εγκέσεγκεντρε!', meaning: 'Στην υγειά μας!' },
+  { hu: 'Kártyával fizetek', gr: 'Κάρτιαβαλ φίζετεκ', meaning: 'Πληρώνω με κάρτα' },
+  { hu: 'Forintban kérem', gr: 'Φόριντμπαν κέρεμ', meaning: 'Σε Φιορίνια (HUF), παρακαλώ' },
+  { hu: 'Számlát kérek', gr: 'Σάμλατ κέρεκ', meaning: 'Τον λογαριασμό, παρακαλώ' },
+  { hu: 'Két pohár forralt bort kérek', gr: 'Κετ πόχαρ φόραλτ μπορτ κέρεκ', meaning: 'Δύο ποτήρια ζεστό κρασί, παρακαλώ' }
+];
