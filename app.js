@@ -11,6 +11,7 @@ import {
   ALTERNATIVES_EARLY,
   DEADLINES,
   FLIGHTS,
+  PARKING_ATH,
   TRANSFERS,
   PACKING_LIST,
   TRANSIT_TICKETS,
@@ -61,7 +62,7 @@ const state = {
   doneDeadlines: readJson(STORAGE.doneDeadlines, {}),
   donePacking: readJson(STORAGE.donePacking, {}),
   dinners: readJson(STORAGE.dinners, {}),
-  vault: readJson(STORAGE.vault, { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '' }),
+  vault: readJson(STORAGE.vault, { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '' }),
   rateHufPerEur: Number(localStorage.getItem(STORAGE.rate)) || TRIP_META.defaultRateHufPerEur,
   liveWeather: readJson(STORAGE.liveWeather, null),
   deferredPrompt: null,
@@ -1329,6 +1330,43 @@ function renderBookingsTab() {
     `
     ).join('')}
 
+    <div class="section-heading"><span>🍽️ Κρατήσεις Εστιατορίων (4 Βράδια)</span></div>
+    <div class="card">
+      <div style="display:grid;gap:10px;">
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:14px;">Τετ 16/12 · 20:30 — VígVarjú Étterem</div>
+          <div style="font-size:13px;color:var(--ok);font-weight:600;margin:3px 0 6px;">✅ Επιβεβαιωμένη · 2 άτομα · τραπέζι 3 ωρών</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="map-link-pill" href="tel:+3614261132">📞 +36 1 426 1132</a>
+            <a class="map-link-pill" href="${escapeHtml(VENUES.vigvarju?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
+          </div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:14px;">Πεμ 17/12 · 20:30 — Lánchíd Söröző</div>
+          <div style="font-size:13px;color:var(--muted);margin:3px 0 6px;">📌 Επιλεγμένη Pub Βούδας · απομένει κράτηση</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="map-link-pill" href="${escapeHtml(VENUES['lanchid-sorozo']?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
+          </div>
+        </div>
+        <div style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+          <div style="font-weight:700;font-size:14px;">Παρ 18/12 · 20:30 — Ουγγρική Ταβέρνα / Pub</div>
+          <div style="font-size:13px;color:var(--muted);margin:3px 0 0;">📌 Belvárosi Lugas / Paprika / Korhely / Stex Ház · απομένει κράτηση</div>
+        </div>
+        <div>
+          <div style="font-weight:700;font-size:14px;">Σαβ 19/12 · 20:30 — Pörc &amp; Prézli Étterem</div>
+          <div style="font-size:13px;color:var(--gold-strong);font-weight:600;margin:3px 0 6px;">⏳ Αίτημα εστάλη (DISH) · αναμονή επιβεβαίωσης</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="map-link-pill" href="tel:+36707911961">📞 +36 70 791 1961</a>
+            <a class="map-link-pill" href="${escapeHtml(VENUES['porc-es-prezli']?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+        <button type="button" class="btn-outline" style="flex:1;" data-bookings-goto-guide="dinners">🍷 Διαχείριση Βραδινών</button>
+        <button type="button" class="btn-primary" style="flex:1;" data-bookings-goto-guide="pubs">🍺 17 Ουγγρικές Pubs</button>
+      </div>
+    </div>
+
     <div class="section-heading"><span>🏨 Διαμονή &amp; Μεταφορά Αεροδρομίου</span></div>
     <div class="card">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
@@ -1356,6 +1394,34 @@ function renderBookingsTab() {
           <a class="map-link-pill" href="${escapeHtml(TRANSFERS.returnCarUrl)}" target="_blank" rel="noopener noreferrer">🛫 Επιστροφή Αυτοκίνητο Maps</a>
           <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalBusUrl)}" target="_blank" rel="noopener noreferrer">🚌 100E Maps</a>
         </div>
+      </div>
+    </div>
+
+    <div class="section-heading"><span>🅿️ Πάρκινγκ Αεροδρομίου Αθηνών (ATH)</span></div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
+        <div>
+          <span class="pub-status-badge" style="background:rgba(29,122,76,0.12);color:var(--ok);border-color:rgba(29,122,76,0.28);margin-bottom:5px;">${escapeHtml(PARKING_ATH.status)}</span>
+          <h3 style="font-size:16px;">${escapeHtml(PARKING_ATH.name)}</h3>
+          <div style="font-size:13px;color:var(--muted);">📍 ${escapeHtml(PARKING_ATH.address)}</div>
+        </div>
+      </div>
+      <div class="meta-badges" style="margin:8px 0;">
+        <span class="meta-badge">📅 ${escapeHtml(PARKING_ATH.dates)}</span>
+        <span class="meta-badge">💶 ${escapeHtml(PARKING_ATH.cost)}</span>
+      </div>
+      <div class="card-subtle" style="font-size:13px;margin-bottom:10px;">
+        <div>🕒 <strong>Χάρη:</strong> ${escapeHtml(PARKING_ATH.grace)}</div>
+        <div style="margin-top:6px;">🚗 <strong>Κατά την αναχώρηση (16/12):</strong> ${escapeHtml(PARKING_ATH.departureNote)}</div>
+        <div style="margin-top:6px;">🚐 <strong>Κατά την επιστροφή (20/12):</strong> ${escapeHtml(PARKING_ATH.returnNote)}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <a class="map-link-pill" href="${escapeHtml(PARKING_ATH.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
+        ${PARKING_ATH.phones
+          .map(
+            (ph) => `<a class="map-link-pill" href="tel:${escapeHtml(ph.tel)}">${escapeHtml(ph.label)}: ${escapeHtml(ph.display)}</a>`
+          )
+          .join('')}
       </div>
     </div>
 
@@ -1402,6 +1468,13 @@ function renderBookingsTab() {
           <button type="button" class="btn-outline" style="min-height:40px;padding:6px 11px;" data-copy-vault="generaliPolicy">Αντιγραφή</button>
         </div>
       </div>
+      <div class="vault-field">
+        <label for="v-parkaround">ParkAround / Mega Air Parking #</label>
+        <div class="vault-input-row">
+          <input id="v-parkaround" class="text-input" type="text" placeholder="Κωδικός κράτησης ParkAround..." value="${escapeHtml(state.vault.parkAroundCode || '')}" />
+          <button type="button" class="btn-outline" style="min-height:40px;padding:6px 11px;" data-copy-vault="parkAroundCode">Αντιγραφή</button>
+        </div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
         <a class="btn-primary" style="flex:1;" href="https://drive.google.com/file/d/1DRm9MLZuYAaLoI6eSdzySxdFEL9lsPgl/view" target="_blank" rel="noopener noreferrer">📄 Άνοιγμα PDF Κρατήσεων στο Drive ↗</a>
         <button type="button" class="btn-outline" id="clear-vault">Καθαρισμός</button>
@@ -1439,6 +1512,15 @@ function renderBookingsTab() {
       renderBookingsTab();
     })
   );
+  el.querySelectorAll('[data-bookings-goto-guide]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.guideSubtab = btn.dataset.bookingsGotoGuide;
+      state.guideQuery = '';
+      renderGuideTab();
+      switchTab('guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  );
   document.getElementById('copy-hotel-addr').addEventListener('click', () => copyText(HOTEL.address, 'Διεύθυνση ξενοδοχείου'));
   document.getElementById('open-taxi-card').addEventListener('click', () => document.getElementById('taxi-modal').classList.add('open'));
 
@@ -1446,7 +1528,8 @@ function renderBookingsTab() {
     'v-aegean': 'aegeanPnr',
     'v-ryanair': 'ryanairPnr',
     'v-expedia': 'expediaId',
-    'v-generali': 'generaliPolicy'
+    'v-generali': 'generaliPolicy',
+    'v-parkaround': 'parkAroundCode'
   };
   Object.entries(vaultMap).forEach(([id, key]) => {
     const inp = document.getElementById(id);
@@ -1463,7 +1546,7 @@ function renderBookingsTab() {
   );
 
   document.getElementById('clear-vault').addEventListener('click', () => {
-    state.vault = { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '' };
+    state.vault = { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '' };
     writeJson(STORAGE.vault, state.vault);
     renderBookingsTab();
     showToast('Τα τοπικά πεδία καθαρίστηκαν');
@@ -1623,10 +1706,12 @@ function renderToolsTab() {
       <p style="margin:0 0 10px;font-size:13px;color:var(--muted);">
         Προσθέστε την εφαρμογή στην αρχική οθόνη για άμεσο άνοιγμα σε πλήρη οθόνη και λειτουργία χωρίς ίντερνετ κατά τη διάρκεια του ταξιδιού:
       </p>
+      <button type="button" class="btn-primary" id="share-app-btn" style="width:100%;margin-bottom:10px;">📤 Αποστολή Link στη Μαριλένα (Κοινοποίηση / Αντιγραφή)</button>
       ${state.deferredPrompt ? '<button type="button" class="btn-gold" id="pwa-install-btn" style="width:100%;margin-bottom:10px;">📲 Εγκατάσταση Εφαρμογής</button>' : ''}
       <div class="card-subtle" style="font-size:13px;">
         <strong>Android (Chrome):</strong> Μενού ⋮ → «Προσθήκη στην αρχική οθόνη» / «Εγκατάσταση εφαρμογής».<br />
-        <strong>iPhone (Safari):</strong> Κουμπί Κοινοποίησης (□↑) → «Προσθήκη στην οθόνη Αφετηρίας».
+        <strong>iPhone (Safari):</strong> Κουμπί Κοινοποίησης (□↑) → «Προσθήκη στην οθόνη Αφετηρίας».<br />
+        💡 Αν ανοίξετε το link μέσα από WhatsApp/Viber/Messenger, πατήστε πρώτα «Άνοιγμα σε Chrome / Safari».
       </div>
     </div>
   `;
@@ -1677,6 +1762,26 @@ function renderToolsTab() {
       window.speechSynthesis.speak(u);
     })
   );
+
+  const shareBtn = document.getElementById('share-app-btn');
+  if (shareBtn) {
+    shareBtn.addEventListener('click', async () => {
+      const shareData = {
+        title: 'Βουδαπέστη 2026 — Οδηγός Ταξιδιού',
+        text: 'Ο οδηγός μας για τη Βουδαπέστη (16–20 Δεκ)! Άνοιξε το link σε Chrome/Safari και πάτα «Προσθήκη στην αρχική οθόνη».',
+        url: 'https://skarkalakos.github.io/budapest-2026/'
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      await copyText(shareData.url, 'Σύνδεσμος εφαρμογής');
+    });
+  }
 
   const installBtn = document.getElementById('pwa-install-btn');
   if (installBtn && state.deferredPrompt) {

@@ -243,7 +243,7 @@ export const VENUES = {
     hours: 'Καθημερινά 12:00–23:30',
     priceHint: 'Ζεστό Ουγγρικό Εστιατόριο',
     shortDesc: 'Ζεστό, φιλόξενο ουγγρικό εστιατόριο ακριβώς στο Vigadó tér (εκεί που τελειώνει η κρουαζιέρα), με γκούλας, πάπια, σνίτσελ, καλό κρασί & βαρελίσια μπίρα.',
-    insiderTip: '✓ Κρατημένο Τετάρτη 16/12 στις 20:30 (2 άτομα) — 5′ περπάτημα πίσω στο ξενοδοχείο.',
+    insiderTip: '✓ Επιβεβαιωμένη κράτηση Τετάρτη 16/12 στις 20:30 (2 άτομα, διάρκεια τραπεζιού 3 ώρες · Τηλ. +36 1 426 1132) — 5′ περπάτημα πίσω στο ξενοδοχείο.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=VigVarju+Etterem+Vigado+ter+2+Budapest',
     lat: 47.49595,
     lng: 19.04885,
@@ -939,7 +939,7 @@ export const VENUES = {
     hours: 'Καθημερινά 12:00–23:30',
     priceHint: 'Ζεστό Παραδοσιακό & Κρασί/Μπίρα',
     shortDesc: 'Ζεστό, ατμοσφαιρικό ουγγρικό εστιατόριο δίπλα στην Όπερα (8′ από ξενοδοχείο) με ξύλινη διακόσμηση, πάπια, σνίτσελ, γκούλας, craft μπίρες & ζωντανή μουσική.',
-    insiderTip: 'Έχει σταλεί αίτημα κράτησης για Σάββατο 20:30 (σε αναμονή επιβεβαίωσης) — ζωντανή, φιλόξενη ατμόσφαιρα.',
+    insiderTip: '⏳ Αίτημα κράτησης Σάββατο 19/12 στις 20:30 (2 άτομα, σε αναμονή επιβεβαίωσης μέσω DISH · Τηλ. +36 70 791 1961) — ζωντανή, φιλόξενη ατμόσφαιρα.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Porc+es+Prezli+Etterem+Lazar+utca+1+Budapest',
     lat: 47.50195,
     lng: 19.05745,
@@ -1187,7 +1187,7 @@ export const DAYS = [
         category: 'transit',
         title: 'Προσγείωση BUD & Uber → Ξενοδοχείο',
         description: 'Άφιξη με Aegean A3 876 (12:00 τοπική). Μόλις βγείτε, παίρνετε Uber (επίσημη συνεργασία Főtaxi, ~30–40′, ~13.500–16.000 HUF / 34–40 €) πόρτα-πόρτα στο ξενοδοχείο (εναλλακτικά Bolt ή λεωφορείο 100E).',
-        tip: 'Uber στο BUD (Terminal 2A): Παραγγέλνετε «Uber Taxi» → παίρνετε 6ψήφιο PIN → βγαίνετε στη σήμανση Uber έξω από το Terminal 2A και δίνετε το PIN στο πρώτο κίτρινο ταξί της σειράς! Αφήνετε αποσκευές στη ρεσεψιόν αν δεν είναι έτοιμο το δωμάτιο (check-in 15:00).',
+        tip: 'Αναχώρηση από Αθήνα: Mega Air Parking (Έξοδος Κ1) στις 08:30 με δωρεάν shuttle για ATH · Uber στο BUD (Terminal 2A): Παραγγέλνετε «Uber Taxi» → παίρνετε 6ψήφιο PIN → βγαίνετε στη σήμανση Uber έξω από το Terminal 2A και δίνετε το PIN στο πρώτο κίτρινο ταξί της σειράς! Αφήνετε αποσκευές στη ρεσεψιόν αν δεν είναι έτοιμο το δωμάτιο (check-in 15:00).',
         venues: ['hotel'],
         actionLinks: [{ label: '🚗 Άνοιγμα Uber (BUD → Ξενοδοχείο) ↗', url: UBER_LINKS.arrival, variant: 'uber' }]
       },
@@ -1579,7 +1579,7 @@ export const DAYS = [
         category: 'transit',
         title: 'Uber → Αεροδρόμιο BUD (Άφιξη ~3 ώρες πριν!)',
         description: 'Πόρτα-πόρτα Uber (~13.500–16.000 HUF / 34–40 €). Άφιξη στο BUD ~13:00–13:10 (~3 ολόκληρες ώρες πριν τη Ryanair FR 1243 στις 16:05) για απόλυτη άνεση σε έλεγχο ασφαλείας, καφέ/σνακ στο SkyCourt & χαλαρό περπάτημα στην πύλη.',
-        tip: 'Πτήση Ryanair FR 1243 στις 16:05 (Θέσεις 31A & 31B, πύλη κλείνει 15:35). Tip BUD: με χειραποσκευές & online check-in περάστε από τον έλεγχο ασφαλείας του Terminal 2A (συνήθως πιο γρήγορος) — οδηγεί στο ίδιο SkyCourt!',
+        tip: 'Πτήση Ryanair FR 1243 στις 16:05 (Θέσεις 31A & 31B, πύλη κλείνει 15:35). Tip BUD: με χειραποσκευές & online check-in περάστε από τον έλεγχο ασφαλείας του Terminal 2A (συνήθως πιο γρήγορος) — οδηγεί στο ίδιο SkyCourt! · Στην άφιξη Αθήνα (19:05): αίτημα shuttle από το ParkAround app ή τηλ. 6986984060 (Mega Air Parking, 35 € στο ταμείο).',
         venues: [],
         actionLinks: [{ label: '🚗 Άνοιγμα Uber (Ξενοδοχείο → BUD) ↗', url: UBER_LINKS.return, variant: 'uber' }]
       }
@@ -2034,7 +2034,7 @@ export const FLIGHTS = [
     airline: 'Aegean Airlines A3 876',
     route: 'Αθήνα (ATH) 11:00 → Βουδαπέστη (BUD) 12:00',
     duration: 'Διάρκεια 2ω (τοπική −1 ώρα)',
-    fare: 'Economy (V) Light · 1 χειραποσκευή καμπίνας, γεύμα & μίλια',
+    fare: 'Economy (V) Light · 1 τεμάχιο καμπίνας (χειραποσκευή έως 8kg Ή 1 προσωπικό αντικείμενο)',
     note: 'Online check-in ανοίγει Δευτέρα 14/12 στις 11:00.'
   },
   {
@@ -2047,6 +2047,24 @@ export const FLIGHTS = [
     note: 'Αναχώρηση με Uber 12:20–12:30 για άφιξη στο BUD ~13:05 (~3ω πριν). Με χειραποσκευές & online check-in, έλεγχος ασφαλείας από Terminal 2A. Απαραίτητο ψηφιακό boarding pass στο Ryanair App · Power banks (έως 2 τεμ., ≤100Wh) ΜΟΝΟ κάτω από το κάθισμα.'
   }
 ];
+
+export const PARKING_ATH = {
+  name: 'Mega Air Parking (Αεροδρόμιο Αθηνών · ParkAround)',
+  status: '✓ Επιβεβαιωμένη Κράτηση',
+  address: 'Έξοδος Κ1 – Τοπικές Οδοί (Ελ. Βενιζέλος ATH)',
+  dates: 'Τετ 16/12, 08:30 → Κυρ 20/12, 20:00',
+  grace: '+12 ώρες & 30′ δωρεάν επιπλέον χρόνος (για πρόωρη άφιξη ή καθυστέρηση)',
+  cost: '35,00 € στο ταμείο κατά την επιστροφή (Κάρτα / Μετρητά / IRIS)',
+  departureNote:
+    'Αναφέρετε στο ταμείο ότι έχετε κράτηση ParkAround (ελέγξτε να τυπωθεί ο κωδικός στο απόκομμα), αφήνετε κλειδιά (24ωρη φύλαξη/CCTV) & παίρνετε το πρώτο διαθέσιμο δωρεάν shuttle bus.',
+  returnNote:
+    'Μόλις βγείτε στην περιοχή παραλαβής επιβατών (μετά τις 19:05), ζητήστε παραλαβή από το ParkAround app ή καλέστε ένα από τα τηλέφωνα του πάρκινγκ.',
+  phones: [
+    { label: '📞 Κινητό Shuttle', tel: '+306986984060', display: '698 698 4060' },
+    { label: '📞 Σταθερό', tel: '+302106620437', display: '210 662 0437' }
+  ],
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Mega+Air+Parking+Athens+Airport'
+};
 
 export const TRANSFERS = {
   uberArrivalUrl: UBER_LINKS.arrival,
@@ -2069,7 +2087,7 @@ export const PACKING_LIST = [
   { id: 'pk-5', text: 'Μαγιό, σαγιονάρες & πετσέτα (για Λουτρά Rudas & Széchenyi)' },
   { id: 'pk-6', text: 'Power banks (έως 2 τεμ., ≤100Wh — μόνο κάτω από το κάθισμα στη Ryanair)' },
   { id: 'pk-7', text: 'Ταυτότητα / Διαβατήριο, κάρτα Revolut/Apple Pay & Ευρωπαϊκή Κάρτα Ασφάλισης' },
-  { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Uber (με συνδεδεμένη κάρτα), Ryanair App, BudapestGO, Google Maps (+ Bolt ως backup)' }
+  { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Uber (με συνδεδεμένη κάρτα), Ryanair App, ParkAround, BudapestGO, Google Maps (+ Bolt ως backup)' }
 ];
 
 export const TRANSIT_TICKETS = [
