@@ -37,6 +37,34 @@ export const HOTEL = {
   ]
 };
 
+const BUD_AIRPORT_LOC = {
+  latitude: 47.438516,
+  longitude: 19.2540305,
+  addressLine1: 'Budapest Airport Terminal 2A',
+  addressLine2: '1185 Budapest, Hungary'
+};
+
+const HOTEL_UBER_LOC = {
+  latitude: 47.4995293,
+  longitude: 19.0485533,
+  addressLine1: 'Mamaison VIBE Hotel Downtown Budapest',
+  addressLine2: 'Mérleg utca 4, 1051 Budapest, Hungary'
+};
+
+function buildUberDeepLink(pickup, dropoff) {
+  return (
+    'https://m.uber.com/looking?pickup=' +
+    encodeURIComponent(JSON.stringify(pickup)) +
+    '&drop%5B0%5D=' +
+    encodeURIComponent(JSON.stringify(dropoff))
+  );
+}
+
+const UBER_LINKS = {
+  arrival: buildUberDeepLink(BUD_AIRPORT_LOC, HOTEL_UBER_LOC),
+  return: buildUberDeepLink(HOTEL_UBER_LOC, BUD_AIRPORT_LOC)
+};
+
 export const VENUES = {
   hotel: {
     id: 'hotel',
@@ -49,7 +77,7 @@ export const VENUES = {
     hours: 'Check-in 15:00 · Check-out 12:00',
     priceHint: 'Mérleg utca 4, 1051',
     shortDesc: 'Η βάση διαμονής σας στο 5ο Διαμέρισμα (Lipótváros), 2′ από τον Δούναβη.',
-    insiderTip: 'Κρατήστε αποσκευές στη ρεσεψιόν αν φτάσετε πριν τις 15:00 την Τετάρτη και μετά τις 12:00 την Κυριακή. Οι τοπικοί φόροι πληρώνονται επιτόπου σε EUR.',
+    insiderTip: 'Αφήνετε αποσκευές στη ρεσεψιόν αν φτάσετε πριν τις 15:00 την Τετάρτη. Την Κυριακή κάνετε check-out έως 12:00 και καλείτε Uber 12:15–12:20 ακριβώς έξω από τη Mérleg utca 4.',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJi30qsrHdQUcRbxdt9aincTA',
     lat: 47.49953,
     lng: 19.04855,
@@ -60,7 +88,7 @@ export const VENUES = {
     name: 'Deák Ferenc tér (Στάση 100E)',
     shortName: 'Deák tér 100E',
     category: 'transit',
-    dayIds: ['day1', 'day5'],
+    dayIds: [],
     rating: '100E Express',
     reviews: 'Ανά 5–10′',
     hours: '24ωρη λειτουργία',
@@ -994,8 +1022,8 @@ export const VENUES = {
     reviews: '22K',
     hours: '11:00–22:00',
     priceHint: '3–6 €',
-    shortDesc: 'Το πιο φημισμένο σημείο της πόλης για φρεσκοτηγανισμένο ουγγρικό Lángos (σκόρδο, ξινή κρέμα tejföl & τυρί), δίπλα στην αφετηρία του 100E.',
-    insiderTip: 'Τελευταία γρήγορη στάση 30′ στις 12:00 πριν περπατήσετε προς το λεωφορείο 100E (13:15).',
+    shortDesc: 'Το πιο φημισμένο σημείο της πόλης για φρεσκοτηγανισμένο ουγγρικό Lángos (σκόρδο, ξινή κρέμα tejföl & τυρί), 7′ πεζή από το ξενοδοχείο.',
+    insiderTip: 'Ιδανική στάση στις 11:00 ακριβώς στο άνοιγμα (χωρίς ουρά) πριν επιστρέψετε στο ξενοδοχείο για check-out & Uber.',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIZUXVGvcQUcRmGhtnafDysU',
     lat: 47.50230,
     lng: 19.05545,
@@ -1126,13 +1154,14 @@ export const DAYS = [
     stops: [
       {
         id: 'd1-s1',
-        time: '12:00 – 13:45',
-        duration: 'Μεταφορά',
+        time: '12:00 – 13:30',
+        duration: 'Uber ~35′',
         category: 'transit',
-        title: 'Προσγείωση BUD & Παράδοση Αποσκευών',
-        description: 'Άφιξη με Aegean A3 876 (12:00 τοπική), λεωφορείο 100E έως Deák Ferenc tér (+8–10′ πεζή) ή Bolt (~30–35′) στο ξενοδοχείο.',
-        tip: 'Αφήνετε τις αποσκευές στη ρεσεψιόν του Mamaison VIBE αν δεν έχει γίνει ακόμα check-in (15:00).',
-        venues: ['deak-100e', 'hotel']
+        title: 'Προσγείωση BUD & Uber → Ξενοδοχείο',
+        description: 'Άφιξη με Aegean A3 876 (12:00 τοπική). Μόλις βγείτε, παίρνετε Uber (επίσημη συνεργασία Főtaxi, ~30–40′, ~13.500–16.000 HUF / 34–40 €) πόρτα-πόρτα στο ξενοδοχείο (εναλλακτικά Bolt ή λεωφορείο 100E).',
+        tip: 'Uber στο BUD (Terminal 2A): Παραγγέλνετε «Uber Taxi» → παίρνετε 6ψήφιο PIN → βγαίνετε στη σήμανση Uber έξω από το Terminal 2A και δίνετε το PIN στο πρώτο κίτρινο ταξί της σειράς! Αφήνετε αποσκευές στη ρεσεψιόν αν δεν είναι έτοιμο το δωμάτιο (check-in 15:00).',
+        venues: ['hotel'],
+        actionLinks: [{ label: '🚗 Άνοιγμα Uber (BUD → Ξενοδοχείο) ↗', url: UBER_LINKS.arrival, variant: 'uber' }]
       },
       {
         id: 'd1-s2',
@@ -1464,12 +1493,12 @@ export const DAYS = [
     shortLabel: 'Ημ. 5 · Κυρ 20/12',
     chipLabel: 'Η5 · Κυρ 20',
     title: 'Κυριακάτικο Πρωινό, Lángos & Πτήση',
-    subtitle: 'Centrál Grand Café · Dunakorzó · 100E για BUD',
+    subtitle: 'Centrál Grand Café · Lángos · Uber για BUD (~3ω πριν)',
     distanceKm: '~4,0 χλμ.',
     stepsApprox: '~5.600 βήματα',
     weatherSummary: '🌦️ 8°–12°C (Πιθανή βροχή)',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Deak+Ferenc+ter+100E+Bus+Stop+Budapest&waypoints=Central+Grand+Cafe+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CRetro+Langos+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Central+Grand+Cafe+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CRetro+Langos+Budapest&travelmode=walking',
     photos: [
       { src: 'images/02-advent-bazilika.jpg', caption: 'Πρωινή ηρεμία στη Βασιλική Αγίου Στεφάνου' },
       { src: 'images/15-kurtos-forralt.jpg', caption: 'Τελευταίο φρέσκο Lángos πριν το αεροδρόμιο' }
@@ -1487,43 +1516,44 @@ export const DAYS = [
       },
       {
         id: 'd5-s2',
-        time: '09:45 – 11:15',
+        time: '09:45 – 10:55',
         duration: 'Πρωινή Βόλτα',
         category: 'sight',
         title: 'Βασιλική Αγίου Στεφάνου & Πεζόδρομος Dunakorzó',
         description: 'Ήρεμη κυριακάτικη βόλτα γύρω από τη Βασιλική και κατά μήκος του παραποτάμιου Dunakorzó με θέα το Κάστρο Βούδας.',
-        tip: 'Τελευταία ψώνια/αναμνηστικά πριν μαζέψετε πράγματα.',
+        tip: 'Τελευταία ψώνια/αναμνηστικά πριν περάσετε για φρέσκο Lángos στις 11:00.',
         venues: ['advent-bazilika', 'dunakorzo']
       },
       {
         id: 'd5-s3',
-        time: '11:30 – 12:00',
+        time: '11:00 – 11:35',
+        duration: '30′ Σνακ',
+        category: 'market',
+        title: 'Φρέσκο Lángos στο Retro Lángos Budapest',
+        description: 'Αποχαιρετιστήριο Lángos με σκόρδο, ξινή κρέμα & τυρί ακριβώς στο άνοιγμα (11:00, χωρίς καθόλου ουρά) στο Retro Lángos (4,6★ · 22K), 7′ πεζή από το ξενοδοχείο.',
+        tip: 'Πολύ χορταστικό & γρήγορο πριν γυρίσετε με άνεση στο ξενοδοχείο.',
+        venues: ['retro-langos']
+      },
+      {
+        id: 'd5-s4',
+        time: '11:45 – 12:15',
         duration: 'Check-out',
         category: 'transit',
-        title: 'Check-out από Mamaison VIBE Hotel',
-        description: 'Παράδοση δωματίου έως 12:00 (εξόφληση τυχόν τοπικού φόρου σε EUR). Μπορείτε να αφήσετε για 1 ώρα τις χειραποσκευές στη ρεσεψιόν αν θέλετε.',
+        title: 'Check-out από Mamaison VIBE Hotel & Κλήση Uber',
+        description: 'Άνετο check-out έως 12:00 (εξόφληση τυχόν τοπικού φόρου σε EUR), χαλαρό τσεκ αποσκευών/εγγράφων στο lobby και παραγγελία Uber στις 12:15–12:20 ακριβώς έξω από τη Mérleg utca 4.',
         tip: 'Έχετε έτοιμα τα ψηφιακά boarding passes στο Ryanair App και power banks κάτω από το κάθισμα.',
         venues: ['hotel']
       },
       {
-        id: 'd5-s4',
-        time: '12:00 – 12:50',
-        duration: '30′ Σνακ',
-        category: 'market',
-        title: 'Φρέσκο Lángos στο Retro Lángos Budapest',
-        description: 'Αποχαιρετιστήριο Lángos με σκόρδο, ξινή κρέμα & τυρί στο Retro Lángos (4,6★ · 22K κριτικές), 6′ από το Deák Ferenc tér.',
-        tip: 'Πολύ χορταστικό & γρήγορο πριν την αναχώρηση.',
-        venues: ['retro-langos']
-      },
-      {
         id: 'd5-s5',
-        time: '13:15 – 14:00',
-        duration: '40′ Μεταφορά',
+        time: '12:20 – 13:05',
+        duration: 'Uber ~35–40′',
         category: 'transit',
-        title: 'Λεωφορείο 100E (ή Bolt) → Αεροδρόμιο BUD',
-        description: 'Αναχώρηση στις 13:15 από την αφετηρία Deák Ferenc tér (2.500 HUF ανέπαφα) ή Bolt έξω από το ξενοδοχείο. Άφιξη BUD ~14:00.',
-        tip: 'Πτήση επιστροφής Ryanair FR 1243 στις 16:05 (Θέσεις 31A & 31B, Priority & 2 Cabin Bags) → Αθήνα 19:05.',
-        venues: ['deak-100e']
+        title: 'Uber → Αεροδρόμιο BUD (Άφιξη ~3 ώρες πριν!)',
+        description: 'Πόρτα-πόρτα Uber (~13.500–16.000 HUF / 34–40 €). Άφιξη στο BUD ~13:00–13:10 (~3 ολόκληρες ώρες πριν τη Ryanair FR 1243 στις 16:05) για απόλυτη άνεση σε έλεγχο ασφαλείας, καφέ/σνακ στο SkyCourt & χαλαρό περπάτημα στην πύλη.',
+        tip: 'Πτήση Ryanair FR 1243 στις 16:05 (Θέσεις 31A & 31B, πύλη κλείνει 15:35). Tip BUD: με χειραποσκευές & online check-in περάστε από τον έλεγχο ασφαλείας του Terminal 2A (συνήθως πιο γρήγορος) — οδηγεί στο ίδιο SkyCourt!',
+        venues: [],
+        actionLinks: [{ label: '🚗 Άνοιγμα Uber (Ξενοδοχείο → BUD) ↗', url: UBER_LINKS.return, variant: 'uber' }]
       }
     ]
   }
@@ -1711,11 +1741,13 @@ export const FLIGHTS = [
     route: 'Βουδαπέστη (BUD) 16:05 → Αθήνα (ATH) 19:05',
     duration: 'Διάρκεια 2ω',
     fare: 'Regular · Priority & 2 Cabin Bags · Θέσεις 31A & 31B',
-    note: 'Απαραίτητο ψηφιακό boarding pass στο Ryanair App. Power banks (έως 2 τεμ., ≤100Wh) ΜΟΝΟ κάτω από το κάθισμα (όχι φόρτιση εν πτήσει).'
+    note: 'Αναχώρηση με Uber 12:20–12:30 για άφιξη στο BUD ~13:05 (~3ω πριν). Με χειραποσκευές & online check-in, έλεγχος ασφαλείας από Terminal 2A. Απαραίτητο ψηφιακό boarding pass στο Ryanair App · Power banks (έως 2 τεμ., ≤100Wh) ΜΟΝΟ κάτω από το κάθισμα.'
   }
 ];
 
 export const TRANSFERS = {
+  uberArrivalUrl: UBER_LINKS.arrival,
+  uberReturnUrl: UBER_LINKS.return,
   arrivalBusUrl:
     'https://www.google.com/maps/dir/Budapest,+%CE%94%CE%B9%CE%B5%CE%B8%CE%BD%CE%AD%CF%82+%CE%91%CE%B5%CF%81%CE%BF%CE%B4%CF%81%CF%8C%CE%BC%CE%B9%CE%BF+%CE%92%CE%BF%CF%85%CE%B4%CE%B1%CF%80%CE%AD%CF%83%CF%84%CE%B7%CF%82,+%CE%9F%CF%85%CE%B3%CE%B3%CE%B1%CF%81%CE%AF%CE%B1/Budapest,+Mamaison+Vibe+Hotel+Downtown+Budapest,+M%C3%A9rleg+utca+4,+Ma%C4%8Farsko/data=!4m14!4m13!1m5!1m1!19sChIJC4Y5_qTBQUcRoZpDUKb2pEw!2m2!1d19.2540305!2d47.438516!1m5!1m1!19sChIJi30qsrHdQUcRbxdt9aincTA!2m2!1d19.0485533!2d47.4995293!3e3',
   arrivalCarUrl:
@@ -1734,10 +1766,11 @@ export const PACKING_LIST = [
   { id: 'pk-5', text: 'Μαγιό, σαγιονάρες & πετσέτα (για Λουτρά Rudas & Széchenyi)' },
   { id: 'pk-6', text: 'Power banks (έως 2 τεμ., ≤100Wh — μόνο κάτω από το κάθισμα στη Ryanair)' },
   { id: 'pk-7', text: 'Ταυτότητα / Διαβατήριο, κάρτα Revolut/Apple Pay & Ευρωπαϊκή Κάρτα Ασφάλισης' },
-  { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Ryanair App, BudapestGO, Bolt, Google Maps' }
+  { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Uber (με συνδεδεμένη κάρτα), Ryanair App, BudapestGO, Google Maps (+ Bolt ως backup)' }
 ];
 
 export const TRANSIT_TICKETS = [
+  { label: 'Uber (BUD ↔ Κέντρο · Főtaxi)', price: '13.500–16.000 HUF (~34–40 €)', note: 'Επίσημο κίτρινο ταξί με ταξίμετρο · στο BUD Terminal 2A με 6ψήφιο PIN · πληρωμή μέσω app' },
   { label: '100E Airport Express', price: '2.500 HUF (~6,30 €)', note: 'Ανεξάρτητο εισιτήριο αεροδρομίου (Pay&GO ή BudapestGO)' },
   { label: 'Απλό Εισιτήριο (Μετρό / Τραμ)', price: '500 HUF (~1,25 €)', note: 'Μέσω BudapestGO (για Τραμ 2 & ιστορικό Μετρό M1)' },
   { label: 'Δεσμίδα 10 Εισιτηρίων', price: '4.500 HUF (~11,40 €)', note: 'Συμφέρει αν κάνετε αρκετές μεμονωμένες διαδρομές' },

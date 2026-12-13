@@ -584,6 +584,32 @@ button {
   transform: scale(0.97);
 }
 
+.uber-link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  background: #111827;
+  color: #ffffff;
+  border: 1px solid rgba(17, 24, 39, 0.9);
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 700;
+  transition: transform 0.12s ease;
+}
+
+.uber-link-pill:active {
+  transform: scale(0.97);
+}
+
+[data-theme="dark"] .uber-link-pill {
+  background: #f8fafc;
+  color: #0b1320;
+  border-color: #f8fafc;
+}
+
 .venue-info-btn {
   display: inline-flex;
   align-items: center;

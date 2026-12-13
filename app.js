@@ -361,6 +361,12 @@ function renderItineraryTab() {
       .map((s) => {
         const isDone = Boolean(state.doneStops[s.id]);
         const meta = categoryMeta(s.category);
+        const actionLinksHtml = (s.actionLinks || [])
+          .map(
+            (a) =>
+              `<a class="${a.variant === 'uber' ? 'uber-link-pill' : 'map-link-pill'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.label)}</a>`
+          )
+          .join('');
         const chipsHtml = (s.venues || [])
           .map((vid) => {
             const v = VENUES[vid];
@@ -384,7 +390,7 @@ function renderItineraryTab() {
               <h3 class="stop-title">${escapeHtml(s.title)}</h3>
               <p class="stop-desc">${escapeHtml(s.description)}</p>
               ${s.tip ? `<div class="stop-tip">💡 ${escapeHtml(s.tip)}</div>` : ''}
-              <div class="venue-chips">${chipsHtml}</div>
+              <div class="venue-chips">${actionLinksHtml}${chipsHtml}</div>
             </div>
           </article>
         `;
@@ -1237,13 +1243,17 @@ function renderBookingsTab() {
         <button type="button" class="btn-outline" style="min-height:36px;padding:6px 10px;font-size:12.5px;" id="open-taxi-card">🚕 Κάρτα Ταξί</button>
       </div>
       <div class="card-subtle" style="font-size:13px;">
-        <strong>🚌 Αεροδρόμιο (BUD) ↔ Ξενοδοχείο:</strong><br />
-        • <strong>Λεωφορείο 100E Express (~42′):</strong> Κάθε 5–10′ από Terminal 2A/2B → Deák Ferenc tér (+8–10′ πεζή). Κόστος 2.500 HUF (~6,30 €) ανέπαφα στο λεωφορείο.<br />
-        • <strong>Bolt / Főtaxi (~30–35′):</strong> Πόρτα-πόρτα ~13.500–16.500 HUF (~34–42 €).
+        <strong>🚗 Αεροδρόμιο (BUD) ↔ Ξενοδοχείο (Uber / Εναλλακτικές):</strong><br />
+        • <strong>Uber (με Főtaxi · ~30–40′):</strong> Κόστος ~13.500–16.000 HUF (~34–40 €). Στην <strong>άφιξη (BUD Terminal 2A)</strong> παίρνετε 6ψήφιο PIN στο app και το δίνετε στο 1ο κίτρινο ταξί στη σήμανση Uber. Στην <strong>επιστροφή (Κυριακή)</strong> αναχώρηση <strong>12:20–12:30</strong> για άφιξη ~13:05 (<strong>~3 ώρες πριν</strong> την πτήση 16:05 — έλεγχος από Terminal 2A).<br />
+        • <strong>Εναλλακτικά (Backup):</strong> Bolt (~30–40′) ή Λεωφορείο 100E (~42′ · 2.500 HUF / ~6,30 € από Deák tér).
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+          <a class="uber-link-pill" href="${escapeHtml(TRANSFERS.uberArrivalUrl)}" target="_blank" rel="noopener noreferrer">🚗 Uber: BUD → Ξενοδοχείο ↗</a>
+          <a class="uber-link-pill" href="${escapeHtml(TRANSFERS.uberReturnUrl)}" target="_blank" rel="noopener noreferrer">🚗 Uber: Ξενοδοχείο → BUD ↗</a>
+        </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalBusUrl)}" target="_blank" rel="noopener noreferrer">🚌 Άφιξη 100E Maps</a>
-          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalCarUrl)}" target="_blank" rel="noopener noreferrer">🚕 Άφιξη Ταξί Maps</a>
-          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.returnBusUrl)}" target="_blank" rel="noopener noreferrer">🛫 Επιστροφή 100E Maps</a>
+          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalCarUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Άφιξη Αυτοκίνητο Maps</a>
+          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.returnCarUrl)}" target="_blank" rel="noopener noreferrer">🛫 Επιστροφή Αυτοκίνητο Maps</a>
+          <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalBusUrl)}" target="_blank" rel="noopener noreferrer">🚌 100E Maps</a>
         </div>
       </div>
     </div>
