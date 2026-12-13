@@ -6,6 +6,7 @@ import {
   WEATHER_DAYS,
   DAYS,
   SIGHTS_HISTORY,
+  OFFLINE_HANDBOOK,
   STREET_FOOD_LEXICON,
   HUNGARIAN_PUBS_CATALOG,
   ALTERNATIVES_EARLY,
@@ -13,6 +14,7 @@ import {
   FLIGHTS,
   PARKING_ATH,
   TRANSFERS,
+  BUDAPESTGO_INFO,
   PACKING_LIST,
   TRANSIT_TICKETS,
   PHRASES
@@ -57,6 +59,7 @@ const state = {
   guideSubtab: 'dinners',
   guideQuery: '',
   pubFilter: 'all',
+  handbookFilter: 'all',
   theme: localStorage.getItem(STORAGE.theme) || 'light',
   doneStops: readJson(STORAGE.doneStops, {}),
   doneDeadlines: readJson(STORAGE.doneDeadlines, {}),
@@ -201,6 +204,21 @@ function categoryMeta(cat) {
   return map[cat] || map.sight;
 }
 
+function getBudapestGoLaunchUrl() {
+  const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+  if (/Android/i.test(ua)) {
+    return `intent://#Intent;package=${BUDAPESTGO_INFO.androidPackage};S.browser_fallback_url=${encodeURIComponent(BUDAPESTGO_INFO.playStoreUrl)};end`;
+  }
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    return BUDAPESTGO_INFO.appStoreUrl;
+  }
+  return BUDAPESTGO_INFO.webUrl;
+}
+
+function resolveActionUrl(url) {
+  return url === 'budapestgo://launch' ? getBudapestGoLaunchUrl() : url;
+}
+
 // ---------- Theme & Online Status ----------
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -245,6 +263,17 @@ function openVenueSheet(venueId) {
   const meta = categoryMeta(v.category);
   const hotelDist = v.id === 'hotel' ? 0 : haversineMeters(HOTEL.lat, HOTEL.lng, v.lat, v.lng);
   const userDist = state.userPos ? haversineMeters(state.userPos.lat, state.userPos.lng, v.lat, v.lng) : null;
+  const sight = SIGHTS_HISTORY.find((s) => s.venueId === venueId || (s.venueIds || []).includes(venueId));
+  const showBkkBtn = [
+    'deak-100e',
+    'buda-castle',
+    'andrassy',
+    'heroes-square',
+    'vajdahunyad',
+    'szechenyi-baths',
+    'market-hall',
+    'liberty-bridge'
+  ].includes(v.id);
 
   const html = `
     ${v.image ? `<img src="${escapeHtml(v.image)}" alt="${escapeHtml(v.name)}" style="width:100%;height:170px;object-fit:cover;border-radius:14px;margin-bottom:12px;" />` : ''}
@@ -258,13 +287,28 @@ function openVenueSheet(venueId) {
     <div class="meta-badges" style="margin-bottom:10px;">
       ${v.hours ? `<span class="meta-badge">🕒 ${escapeHtml(v.hours)}</span>` : ''}
       ${v.priceHint ? `<span class="meta-badge">💶 ${escapeHtml(v.priceHint)}</span>` : ''}
+      ${sight?.visitTime ? `<span class="meta-badge">⏱️ ${escapeHtml(sight.visitTime)}</span>` : ''}
+      ${sight?.bookingBadge ? `<span class="meta-badge">🎫 ${escapeHtml(sight.bookingBadge)}</span>` : ''}
       ${v.id !== 'hotel' ? `<span class="meta-badge">🏨 ${formatDistance(hotelDist)} από ξενοδοχείο</span>` : ''}
       ${userDist !== null ? `<span class="meta-badge">📍 ${formatDistance(userDist)} από εσάς</span>` : ''}
     </div>
     <p style="margin:0 0 10px;font-size:14px;">${escapeHtml(v.shortDesc)}</p>
-    ${v.insiderTip ? `<div class="stop-tip" style="margin-bottom:14px;">💡 ${escapeHtml(v.insiderTip)}</div>` : ''}
+    ${v.insiderTip ? `<div class="stop-tip" style="margin-bottom:12px;">💡 ${escapeHtml(v.insiderTip)}</div>` : ''}
+    ${
+      sight
+        ? `
+      <div class="offline-dossier">
+        <div style="font-weight:800;font-size:13px;color:var(--gold-strong);margin-bottom:6px;">📖 Ιστορία &amp; Offline Πληροφορίες (${escapeHtml(sight.title)})</div>
+        ${(sight.story || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+        ${sight.highlights ? `<div class="offline-dossier-block"><strong>👀 Τι να παρατηρήσετε:</strong> ${escapeHtml(sight.highlights)}</div>` : ''}
+        ${sight.bookingDetail ? `<div class="offline-dossier-block"><strong>🎫 Κράτηση &amp; Πρακτικά:</strong> ${escapeHtml(sight.bookingDetail)}</div>` : ''}
+      </div>
+    `
+        : ''
+    }
     <div class="cta-stack">
       <a class="btn-gold" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Πλοήγηση στο Google Maps ↗</a>
+      ${showBkkBtn ? `<a class="bkk-link-pill" style="min-height:44px;border-radius:12px;" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO ↗</a>` : ''}
       <button type="button" class="btn-outline" id="sheet-close-btn">Κλείσιμο</button>
     </div>
   `;
@@ -366,18 +410,26 @@ function renderItineraryTab() {
         const isDone = Boolean(state.doneStops[s.id]);
         const meta = categoryMeta(s.category);
         const actionLinksHtml = (s.actionLinks || [])
-          .map(
-            (a) =>
-              `<a class="${a.variant === 'uber' ? 'uber-link-pill' : 'map-link-pill'}" href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.label)}</a>`
-          )
+          .map((a) => {
+            const cls =
+              a.variant === 'uber'
+                ? 'uber-link-pill'
+                : a.variant === 'bkk'
+                  ? 'bkk-link-pill'
+                  : 'map-link-pill';
+            return `<a class="${cls}" href="${escapeHtml(resolveActionUrl(a.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.label)}</a>`;
+          })
           .join('');
         const chipsHtml = (s.venues || [])
           .map((vid) => {
             const v = VENUES[vid];
             if (!v) return '';
+            const icon = ['sight', 'bath', 'market'].includes(v.category) ? '📖' : 'ℹ️';
             return `
-              <a class="map-link-pill" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 ${escapeHtml(v.shortName)}</a>
-              <button type="button" class="venue-info-btn" data-venue-open="${escapeHtml(v.id)}" aria-label="Λεπτομέρειες ${escapeHtml(v.shortName)}">ℹ️</button>
+              <span class="venue-chip-pair">
+                <button type="button" class="venue-pill-btn" data-venue-open="${escapeHtml(v.id)}">${icon} ${escapeHtml(v.shortName)}</button>
+                <a class="venue-map-ico" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Google Maps ${escapeHtml(v.shortName)}" title="Google Maps">📍</a>
+              </span>
             `;
           })
           .join('');
@@ -454,10 +506,16 @@ function renderItineraryTab() {
       ${ctx.mode === 'before' ? `<button type="button" class="btn-outline" style="min-height:36px;padding:6px 10px;font-size:12px;flex-shrink:0;" data-goto-tab="bookings">Έλεγχος</button>` : ''}
     </div>
 
-    <button type="button" class="pub-banner-cta" data-open-pubs="1">
-      <span>🍺 <strong>Νέα Σελίδα: 17 Ουγγρικές Pub &amp; Ταβέρνες</strong><small>Σνίτσελ, γκούλας, κότσι, λουκάνικα, μπίρα &amp; κρασί</small></span>
-      <span>→</span>
-    </button>
+    <div class="quick-cta-grid">
+      <button type="button" class="quick-cta-card" data-open-guide="pubs">
+        <strong>🍺 17 Ουγγρικές Pubs</strong>
+        <small>Σνίτσελ, κότσι &amp; μπίρα</small>
+      </button>
+      <button type="button" class="quick-cta-card is-handbook" data-open-guide="handbook">
+        <strong>📖 Οδηγός Αεροπλάνου</strong>
+        <small>Offline: Ιστορία, HUF &amp; ΜΜΜ</small>
+      </button>
+    </div>
 
     <div class="pill-scroller" role="tablist" aria-label="Επιλογή ημέρας">${dayTabsHtml}</div>
 
@@ -504,16 +562,16 @@ function renderItineraryTab() {
       switchTab('map');
     });
   }
-  const openPubsBtn = el.querySelector('[data-open-pubs]');
-  if (openPubsBtn) {
-    openPubsBtn.addEventListener('click', () => {
-      state.guideSubtab = 'pubs';
+  el.querySelectorAll('[data-open-guide]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.guideSubtab = btn.dataset.openGuide;
       state.guideQuery = '';
+      if (state.guideSubtab === 'handbook') state.handbookFilter = 'all';
       renderGuideTab();
       switchTab('guide');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
+    })
+  );
   const gotoBookings = el.querySelector('[data-goto-tab="bookings"]');
   if (gotoBookings) {
     gotoBookings.addEventListener('click', () => switchTab('bookings'));
@@ -934,15 +992,27 @@ function getDefaultDinnerState(d) {
 
 function renderGuideTab() {
   const el = document.getElementById('tab-guide');
-  const q = state.guideQuery.trim().toLowerCase();
+  const normSearch = (str) =>
+    String(str ?? '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/ς(?=\s|$|[.,!?;:)'"»])/g, '');
+  const q = normSearch(state.guideQuery.trim());
+  const qTokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const matchesQuery = (fields) => {
+    const hay = normSearch((fields || []).join(' '));
+    return qTokens.every((t) => hay.includes(t));
+  };
 
   const subtabs = [
     { id: 'dinners', label: '🍷 4 Βραδινά' },
     { id: 'pubs', label: '🍺 Pub & Ουγγρικά' },
+    { id: 'handbook', label: '📖 Οδηγός Αεροπλάνου' },
+    { id: 'sights', label: '🏛️ Αξιοθέατα & Ιστορία' },
     { id: 'coffee', label: '☕ Καφέ & Φούρνοι' },
     { id: 'drinks', label: '🍺 Μπίρα & Μεζέδες' },
-    { id: 'markets', label: '🎄 Αγορές & Φαγητό' },
-    { id: 'sights', label: '🏛️ Αξιοθέατα & Λουτρά' }
+    { id: 'markets', label: '🎄 Αγορές & Φαγητό' }
   ];
 
   const renderVenueCards = (venueList) =>
@@ -967,7 +1037,10 @@ function renderGuideTab() {
               </div>
               <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">${escapeHtml(v.shortDesc)}</p>
               ${v.insiderTip ? `<div class="stop-tip" style="margin-bottom:10px;">💡 ${escapeHtml(v.insiderTip)}</div>` : ''}
-              <a class="map-link-pill" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Άνοιγμα στο Google Maps ↗</a>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="venue-info-btn" data-venue-open="${escapeHtml(v.id)}">📖 Πληροφορίες</button>
+                <a class="map-link-pill" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Google Maps ↗</a>
+              </div>
             </div>
           </article>
         `;
@@ -1005,24 +1078,138 @@ function renderGuideTab() {
       )
       .join('');
 
+  const renderSightCards = (sightList) =>
+    sightList
+      .map((s) => {
+        const v = VENUES[s.venueId];
+        return `
+          <article class="venue-card">
+            <img class="venue-card-img" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
+            <div class="venue-card-body">
+              <div class="venue-header">
+                <h3 class="venue-title">${escapeHtml(s.title)}</h3>
+                <span class="rating-pill">${escapeHtml(s.badge)}</span>
+              </div>
+              <div class="meta-badges" style="margin-bottom:8px;">
+                ${s.visitTime ? `<span class="meta-badge">⏱️ ${escapeHtml(s.visitTime)}</span>` : ''}
+                ${s.bookingBadge ? `<span class="meta-badge">🎫 ${escapeHtml(s.bookingBadge)}</span>` : ''}
+              </div>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink);">${escapeHtml(s.summary || '')}</p>
+              <details class="accordion" style="margin-bottom:10px;background:var(--surface-alt);">
+                <summary>📖 Διαβάστε όλη την ιστορία &amp; πρακτικά tips</summary>
+                <div style="margin-top:9px;font-size:13.5px;line-height:1.58;color:var(--muted);">
+                  ${(s.story || []).map((p) => `<p style="margin:0 0 8px;">${escapeHtml(p)}</p>`).join('')}
+                  ${s.highlights ? `<div class="offline-dossier-block"><strong>👀 Τι να παρατηρήσετε:</strong> ${escapeHtml(s.highlights)}</div>` : ''}
+                  ${s.bookingDetail ? `<div class="offline-dossier-block"><strong>🎫 Κράτηση &amp; Πρακτικά:</strong> ${escapeHtml(s.bookingDetail)}</div>` : ''}
+                </div>
+              </details>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                ${v ? `<button type="button" class="venue-info-btn" data-venue-open="${escapeHtml(v.id)}">ℹ️ Κάρτα &amp; Απόσταση</button>` : ''}
+                ${v ? `<a class="map-link-pill" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Google Maps ↗</a>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+  const renderHandbookCards = (chapters) =>
+    chapters
+      .map(
+        (ch) => `
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
+              <h3 style="font-size:17px;">${escapeHtml(ch.icon)} ${escapeHtml(ch.title)}</h3>
+              <span class="rating-pill">⏱️ ${escapeHtml(ch.readTime)}</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">${escapeHtml(ch.subtitle)}</p>
+            ${(ch.sections || [])
+              .map(
+                (sec) => `
+                <div class="handbook-section">
+                  <h4>${escapeHtml(sec.heading)}</h4>
+                  ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`).join('')}
+                  ${sec.callout ? `<div class="handbook-callout">${escapeHtml(sec.callout)}</div>` : ''}
+                </div>
+              `
+              )
+              .join('')}
+            ${
+              ch.matrix
+                ? `
+              <div class="handbook-section">
+                <h4>📋 Αναλυτικός Πίνακας: Κρατήσεις &amp; Χρόνος</h4>
+                ${ch.matrix
+                  .map(
+                    (row) => `
+                    <div class="handbook-matrix-row">
+                      <div class="handbook-matrix-top">
+                        <strong style="font-size:13.5px;">${escapeHtml(row.item)}</strong>
+                        <span class="meta-badge" style="font-size:11.5px;padding:2px 7px;">⏱️ ${escapeHtml(row.duration)}</span>
+                      </div>
+                      <div style="font-size:12.5px;font-weight:700;color:var(--wine);margin-bottom:3px;">🎫 ${escapeHtml(row.needBooking)}</div>
+                      <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">${escapeHtml(row.tip)}</div>
+                    </div>
+                  `
+                  )
+                  .join('')}
+              </div>
+            `
+                : ''
+            }
+            ${
+              ch.category === 'budapestgo'
+                ? `
+              <div class="handbook-section">
+                <a class="bkk-link-pill" style="width:100%;min-height:44px;border-radius:12px;" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO ↗</a>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.playStoreUrl)}" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.appStoreUrl)}" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.webUrl)}" target="_blank" rel="noopener noreferrer">Οδηγίες BKK ↗</a>
+                </div>
+              </div>
+            `
+                : ''
+            }
+          </article>
+        `
+      )
+      .join('');
+
   let contentHtml = '';
 
   if (q) {
     const matchedVenues = Object.values(VENUES).filter((v) =>
-      [v.name, v.shortDesc, v.insiderTip, v.priceHint].some((t) => (t || '').toLowerCase().includes(q))
+      matchesQuery([v.name, v.shortDesc, v.insiderTip, v.priceHint])
     );
     const matchedVenueNames = new Set(matchedVenues.map((v) => v.name.toLowerCase()));
     const matchedPubs = HUNGARIAN_PUBS_CATALOG.filter(
       (p) =>
         !matchedVenueNames.has(p.name.toLowerCase()) &&
-        [p.name, p.area, p.desc, p.tip, ...(p.dishes || [])].some((t) => (t || '').toLowerCase().includes(q))
+        matchesQuery([p.name, p.area, p.desc, p.tip, ...(p.dishes || [])])
     );
-    const matchedFood = STREET_FOOD_LEXICON.filter((f) =>
-      [f.name, f.desc].some((t) => t.toLowerCase().includes(q))
+    const matchedSights = SIGHTS_HISTORY.filter((s) =>
+      matchesQuery([s.title, s.summary, s.highlights, s.bookingDetail, ...(s.story || [])])
     );
-    const totalCount = matchedVenues.length + matchedPubs.length + matchedFood.length;
+    const matchedHandbook = OFFLINE_HANDBOOK.filter((ch) =>
+      matchesQuery([
+        ch.title,
+        ch.subtitle,
+        ...(ch.sections || []).flatMap((sec) => [sec.heading, sec.callout, ...(sec.paragraphs || [])]),
+        ...(ch.matrix || []).flatMap((m) => [m.item, m.needBooking, m.duration, m.tip])
+      ])
+    );
+    const matchedFood = STREET_FOOD_LEXICON.filter((f) => matchesQuery([f.name, f.desc]));
+    const totalCount =
+      matchedVenues.length +
+      matchedPubs.length +
+      matchedSights.length +
+      matchedHandbook.length +
+      matchedFood.length;
     contentHtml = `
       <div class="section-heading"><span>Αποτελέσματα για «${escapeHtml(state.guideQuery)}» (${totalCount})</span></div>
+      ${matchedHandbook.length ? renderHandbookCards(matchedHandbook) : ''}
+      ${matchedSights.length ? renderSightCards(matchedSights) : ''}
       ${matchedPubs.length ? renderPubCards(matchedPubs) : ''}
       ${matchedVenues.length ? renderVenueCards(matchedVenues) : ''}
       ${
@@ -1034,7 +1221,7 @@ function renderGuideTab() {
               .join('')}</div>`
           : ''
       }
-      ${!totalCount ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. σνίτσελ, κότσι, Paprika, VígVarjú, Rudas).</div>' : ''}
+      ${!totalCount ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. φιορίνι, Δούναβης, σνίτσελ, Paprika, BudapestGO, Rudas).</div>' : ''}
     `;
   } else if (state.guideSubtab === 'dinners') {
     contentHtml = `
@@ -1132,6 +1319,33 @@ function renderGuideTab() {
       </div>
       ${renderPubCards(filteredPubs)}
     `;
+  } else if (state.guideSubtab === 'handbook') {
+    const hbFilters = [
+      { id: 'all', label: `Όλα (${OFFLINE_HANDBOOK.length})` },
+      { id: 'history', label: '📜 Ιστορία' },
+      { id: 'bookings', label: '🎫 Κρατήσεις' },
+      { id: 'currency', label: '💱 HUF' },
+      { id: 'culture', label: '🤝 Κάτοικοι' },
+      { id: 'budapestgo', label: '🚇 BudapestGO' }
+    ];
+    const filteredChapters =
+      state.handbookFilter === 'all'
+        ? OFFLINE_HANDBOOK
+        : OFFLINE_HANDBOOK.filter((ch) => ch.category === state.handbookFilter);
+
+    contentHtml = `
+      <div class="card-subtle" style="margin-bottom:10px;font-size:13px;">
+        ✈️ <strong>100% Offline Ανάγνωσμα Αεροπλάνου:</strong> Όλα όσα θέλετε να ξέρετε για τη Βουδαπέστη (ιστορία, κρατήσεις, φιορίνια, νοοτροπία &amp; BudapestGO) αποθηκευμένα στο κινητό χωρίς ίντερνετ.
+      </div>
+      <div class="pill-scroller" role="tablist" aria-label="Κεφάλαια οδηγού αεροπλάνου" style="margin-bottom:10px;">
+        ${hbFilters
+          .map(
+            (hf) => `<button type="button" class="pill-btn ${state.handbookFilter === hf.id ? 'active' : ''}" data-handbook-filter="${hf.id}">${escapeHtml(hf.label)}</button>`
+          )
+          .join('')}
+      </div>
+      ${renderHandbookCards(filteredChapters)}
+    `;
   } else if (state.guideSubtab === 'coffee') {
     const list = Object.values(VENUES).filter((v) => v.category === 'coffee');
     contentHtml = `
@@ -1169,27 +1383,17 @@ function renderGuideTab() {
       </div>
     `;
   } else {
-    contentHtml = SIGHTS_HISTORY.map((s) => {
-      const v = VENUES[s.venueId];
-      return `
-        <article class="venue-card">
-          <img class="venue-card-img" src="${escapeHtml(s.image)}" alt="${escapeHtml(s.title)}" loading="lazy" />
-          <div class="venue-card-body">
-            <div class="venue-header">
-              <h3 class="venue-title">${escapeHtml(s.title)}</h3>
-              <span class="rating-pill">${escapeHtml(s.badge)}</span>
-            </div>
-            <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">${escapeHtml(s.text)}</p>
-            ${v ? `<a class="map-link-pill" href="${escapeHtml(v.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Άνοιγμα στο Google Maps ↗</a>` : ''}
-          </div>
-        </article>
-      `;
-    }).join('');
+    contentHtml = `
+      <div class="card-subtle" style="margin-bottom:12px;font-size:13px;">
+        🏛️ <strong>${SIGHTS_HISTORY.length} Αναλυτικοί Οδηγοί Αξιοθέατων (100% Offline):</strong> Ανοίξτε κάθε ενότητα για να διαβάσετε ιστορία, διάρκεια επίσκεψης &amp; τι χρειάζεται προκράτηση.
+      </div>
+      ${renderSightCards(SIGHTS_HISTORY)}
+    `;
   }
 
   el.innerHTML = `
     <div class="search-box">
-      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου (π.χ. σνίτσελ, κότσι)..." value="${escapeHtml(state.guideQuery)}" />
+      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου, ιστορίας (π.χ. φιορίνι, Δούναβης, σνίτσελ)..." value="${escapeHtml(state.guideQuery)}" />
       ${state.guideQuery ? '<button type="button" class="search-clear" id="guide-search-clear" aria-label="Καθαρισμός">✕</button>' : ''}
     </div>
 
@@ -1240,6 +1444,17 @@ function renderGuideTab() {
       state.pubFilter = b.dataset.pubFilter;
       renderGuideTab();
     })
+  );
+
+  el.querySelectorAll('[data-handbook-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.handbookFilter = b.dataset.handbookFilter;
+      renderGuideTab();
+    })
+  );
+
+  el.querySelectorAll('[data-venue-open]').forEach((b) =>
+    b.addEventListener('click', () => openVenueSheet(b.dataset.venueOpen))
   );
 
   el.querySelectorAll('[data-dinner-choice]').forEach((b) =>
@@ -1388,6 +1603,7 @@ function renderBookingsTab() {
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
           <a class="uber-link-pill" href="${escapeHtml(TRANSFERS.uberArrivalUrl)}" target="_blank" rel="noopener noreferrer">🚗 Uber: BUD → Ξενοδοχείο ↗</a>
           <a class="uber-link-pill" href="${escapeHtml(TRANSFERS.uberReturnUrl)}" target="_blank" rel="noopener noreferrer">🚗 Uber: Ξενοδοχείο → BUD ↗</a>
+          <a class="bkk-link-pill" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO (ΜΜΜ / 100E) ↗</a>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
           <a class="map-link-pill" href="${escapeHtml(TRANSFERS.arrivalCarUrl)}" target="_blank" rel="noopener noreferrer">🗺️ Άφιξη Αυτοκίνητο Maps</a>
@@ -1667,8 +1883,24 @@ function renderToolsTab() {
       }).join('')}
     </div>
 
-    <div class="section-heading"><span>🚇 ΜΜΜ &amp; Χριστουγεννιάτικο Τραμ 2</span></div>
+    <div class="section-heading"><span>🚇 BudapestGO &amp; ΜΜΜ Βουδαπέστης</span></div>
     <div class="card">
+      <a class="bkk-link-pill" style="width:100%;min-height:46px;border-radius:12px;margin-bottom:8px;font-size:13.5px;" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO (Εισιτήρια &amp; Δρομολόγια) ↗</a>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.playStoreUrl)}" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+        <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.appStoreUrl)}" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+        <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.webUrl)}" target="_blank" rel="noopener noreferrer">Οδηγίες BKK ↗</a>
+        <button type="button" class="venue-info-btn" data-tools-goto-handbook="budapestgo">📖 Πλήρης Οδηγός BudapestGO</button>
+      </div>
+      <div class="handbook-callout" style="margin:0 0 10px;">
+        <strong>💡 Καλύτερη επιλογή για εσάς:</strong> ${escapeHtml(BUDAPESTGO_INFO.recommendation)}
+      </div>
+      <div class="card-subtle" style="font-size:12.5px;margin-bottom:12px;">
+        <strong style="display:block;margin-bottom:5px;">⚠️ Χρυσοί Κανόνες BudapestGO (2026):</strong>
+        ${BUDAPESTGO_INFO.rules
+          .map((r) => `<div style="margin-bottom:5px;line-height:1.45;">• ${escapeHtml(r)}</div>`)
+          .join('')}
+      </div>
       ${TRANSIT_TICKETS.map(
         (t) => `
         <div style="padding:8px 0;border-bottom:1px solid var(--border);">
@@ -1748,6 +1980,17 @@ function renderToolsTab() {
   );
 
   document.getElementById('refresh-weather-btn').addEventListener('click', fetchLiveWeather);
+
+  el.querySelectorAll('[data-tools-goto-handbook]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      state.guideSubtab = 'handbook';
+      state.guideQuery = '';
+      state.handbookFilter = btn.dataset.toolsGotoHandbook || 'all';
+      renderGuideTab();
+      switchTab('guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  );
 
   el.querySelectorAll('[data-speak]').forEach((b) =>
     b.addEventListener('click', () => {
