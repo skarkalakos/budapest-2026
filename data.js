@@ -204,38 +204,38 @@ export const VENUES = {
     lng: 19.04820,
     image: 'images/06-parliament.jpg'
   },
-  borkonyha: {
-    id: 'borkonyha',
-    name: 'Borkonyha Winekitchen',
-    shortName: 'Borkonyha',
+  vigvarju: {
+    id: 'vigvarju',
+    name: 'VígVarjú Étterem',
+    shortName: 'VígVarjú',
     category: 'dinner',
     dayIds: ['day1'],
-    rating: '4,6★',
-    reviews: '2,7K',
-    hours: 'Τετ 18:00–00:00',
-    priceHint: '1★ Michelin Wine-Bistro',
-    shortDesc: 'Χαλαρό 1★ Michelin bistro, 5′ από το ξενοδοχείο, με σύγχρονη ουγγρική κουζίνα και 200+ ουγγρικά κρασιά.',
-    insiderTip: 'Ιδανική κράτηση Τετάρτη 21:00–21:30. Πολλά κρασιά διαθέσιμα σε ποτήρι χωρίς στημένη αυστηρότητα.',
-    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4x9AsGrcQUcRNcTpm2xilYo',
-    lat: 47.50010,
-    lng: 19.05220,
-    image: 'images/16-modern-restaurant.jpg'
+    rating: '4,7★',
+    reviews: '4,6K',
+    hours: 'Καθημερινά 12:00–23:30',
+    priceHint: 'Ζεστό Ουγγρικό Εστιατόριο',
+    shortDesc: 'Ζεστό, φιλόξενο ουγγρικό εστιατόριο ακριβώς στο Vigadó tér (εκεί που τελειώνει η κρουαζιέρα), με γκούλας, πάπια, σνίτσελ, καλό κρασί & βαρελίσια μπίρα.',
+    insiderTip: 'Ιδανική κράτηση Τετάρτη 21:00–21:30 — χωρίς στημένη «κυριλέ» ατμόσφαιρα, 5′ περπάτημα πίσω στο ξενοδοχείο.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=VigVarju+Etterem+Vigado+ter+2+Budapest',
+    lat: 47.49595,
+    lng: 19.04885,
+    image: 'images/13-hungarian-bistro.jpg'
   },
-  textura: {
-    id: 'textura',
-    name: 'Textúra Étterem',
-    shortName: 'Textúra',
+  bestia: {
+    id: 'bestia',
+    name: 'BESTIA',
+    shortName: 'BESTIA',
     category: 'dinner-alt',
     dayIds: ['day1'],
-    rating: '4,7★',
-    reviews: '1,8K',
-    hours: 'Έως 00:00',
-    priceHint: 'Fine-Bistro (Αδελφάκι Borkonyha)',
-    shortDesc: 'Παιχνιδιάρικη σύγχρονη ουγγρική γαστρονομία ακριβώς δίπλα στο Borkonyha, με δυνατή κάβα και κοκτέιλ.',
-    insiderTip: 'Εξαιρετική εναλλακτική αν το Borkonyha δεν έχει τραπέζι για Τετάρτη 21:00–21:30.',
-    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJG_qC3xjdQUcR-aswBiPOKVo',
-    lat: 47.50035,
-    lng: 19.05245,
+    rating: '4,6★',
+    reviews: '8,7K',
+    hours: 'Καθημερινά 11:00–00:00',
+    priceHint: 'Gastropub & Craft Grill',
+    shortDesc: 'Ατμοσφαιρικό gastropub & Josper grill ακριβώς στη Βασιλική (4′ από ξενοδοχείο), με ουγγρικές craft μπίρες στη βρύση, κρασιά, ribs & steaks.',
+    insiderTip: 'Ανοιχτό έως 00:00 — εξαιρετική pub εναλλακτική αν θέλετε craft μπίρα & κρεατικά το πρώτο βράδυ.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=BESTIA+Szent+Istvan+ter+9+Budapest',
+    lat: 47.50045,
+    lng: 19.05315,
     image: 'images/16-modern-restaurant.jpg'
   },
   artizan: {
@@ -403,38 +403,38 @@ export const VENUES = {
     lng: 19.04785,
     image: 'images/05-gellert-liberty.jpg'
   },
-  deryne: {
-    id: 'deryne',
-    name: 'Déryné',
-    shortName: 'Déryné (Βούδα)',
+  'lanchid-sorozo': {
+    id: 'lanchid-sorozo',
+    name: 'Lánchíd Söröző',
+    shortName: 'Lánchíd Söröző',
     category: 'dinner',
     dayIds: ['day2'],
-    rating: '4,6★',
-    reviews: '6,2K',
-    hours: 'Πεμ 08:00–23:30',
-    priceHint: 'Glam Brasserie · Ζωντανό πιάνο',
-    shortDesc: 'Εμβληματική, ατμοσφαιρική brasserie της Βούδας με δικό της φούρνο, γαλλική-ουγγρική κουζίνα, κοκτέιλ και ζωντανό πιάνο.',
-    insiderTip: 'Κράτηση Πέμπτη 21:00. Επιστροφή στο ξενοδοχείο με Bolt/ταξί (~5′) ή 20′ περπάτημα.',
-    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJM1KEgCTcQUcRnr7f9tjnbmo',
-    lat: 47.49690,
-    lng: 19.03240,
+    rating: '4,7★',
+    reviews: '5,3K',
+    hours: 'Καθημερινά 12:00–23:00',
+    priceHint: 'Αυθεντική Pub-Εστιατόριο Βούδας',
+    shortDesc: 'Αυθεντική, ζεστή ξύλινη ουγγρική μπυραρία-εστιατόριο στην άκρη της Γέφυρας Αλυσίδων (Fő u. 4), με χορταστικό γκούλας, κότσι, πάπια, βαρελίσια μπίρα & καλό κρασί.',
+    insiderTip: 'Μηδέν «κυριλέ» επιτήδευση — ιδανική κράτηση 20:30–21:00 (κλείνει 23:00) και επιστροφή πεζή πάνω από τη γέφυρα σε 5′.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lanchid+Sorozo+Fo+utca+4+Budapest',
+    lat: 47.49880,
+    lng: 19.03985,
     image: 'images/13-hungarian-bistro.jpg'
   },
-  kollazs: {
-    id: 'kollazs',
-    name: 'KOLLÁZS - Brasserie & Bar',
-    shortName: 'KOLLÁZS (Four Seasons)',
+  varjuvar: {
+    id: 'varjuvar',
+    name: 'VakVarjú VarjúVár (Várkert Bazár)',
+    shortName: 'VarjúVár (Βούδα)',
     category: 'dinner-alt',
-    dayIds: ['day2', 'day4'],
-    rating: '4,6★',
-    reviews: '2,1K',
-    hours: 'Πεμ έως 00:00 · Σαβ έως 01:00',
-    priceHint: 'Fine Brasserie (2′ από ξενοδοχείο)',
-    shortDesc: 'Μέσα στο επιβλητικό Four Seasons Gresham Palace (2′ από το ξενοδοχείο σας) με κορυφαία κάβα, κοκτέιλ και σύγχρονο μπιστρό.',
-    insiderTip: 'Τέλεια εναλλακτική τόσο για Πέμπτη (21:00) όσο και για αργό Σάββατο (έως 01:00), κυριολεκτικά δίπλα στο ξενοδοχείο.',
-    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJb0CYKj7cQUcRuFOKulvJNuQ',
-    lat: 47.49980,
-    lng: 19.04765,
+    dayIds: ['day2'],
+    rating: '4,8★',
+    reviews: '2,8K',
+    hours: 'Πεμ 12:00–23:00 (Παρ–Σαβ 00:00)',
+    priceHint: 'Ζεστό Ουγγρικό Εστιατόριο (Várkert)',
+    shortDesc: 'Άνετο, ζεστό ουγγρικό εστιατόριο στο ιστορικό Várkert Bazár (5′ από τα Λουτρά Rudas), με εξαιρετική παραδοσιακή κουζίνα, κρασί & μπίρα.',
+    insiderTip: 'Εξαιρετική εναλλακτική στη Βούδα (6′ πεζή στο ξενοδοχείο από τη Γέφυρα Αλυσίδων) αν θέλετε πιο άνετη σάλα.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=VakVarju+VarjuVar+Ybl+Miklos+ter+4+Budapest',
+    lat: 47.49445,
+    lng: 19.04225,
     image: 'images/16-modern-restaurant.jpg'
   },
   'madal-alkotmany': {
@@ -686,6 +686,40 @@ export const VENUES = {
     lng: 19.06540,
     image: 'images/09-gozsdu-udvar.jpg'
   },
+  'barack-es-szilva': {
+    id: 'barack-es-szilva',
+    name: 'Barack és Szilva',
+    shortName: 'Barack és Szilva',
+    category: 'dinner-alt',
+    dayIds: ['day3'],
+    rating: '4,7★',
+    reviews: '1,9K',
+    hours: 'Δευ–Σαβ 18:00–00:00',
+    priceHint: 'Ζεστό Οικογενειακό Ουγγρικό',
+    shortDesc: 'Πολύ ζεστό, φιλόξενο ουγγρικό εστιατόριο με τούβλο, ξύλο, ανοιχτή κουζίνα, ζωντανή κιθάρα το βράδυ & εξαιρετικά ουγγρικά κρασιά.',
+    insiderTip: 'Τέλεια παραδοσιακή εναλλακτική στο 7ο Διαμέρισμα αν προτιμάτε ουγγρική κουζίνα αντί για μεσανατολίτικη.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Barack+es+Szilva+Restaurant+Klauzal+utca+13+Budapest',
+    lat: 47.49985,
+    lng: 19.06425,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  'getto-gulyas': {
+    id: 'getto-gulyas',
+    name: 'Gettó Gulyás',
+    shortName: 'Gettó Gulyás',
+    category: 'dinner-alt',
+    dayIds: ['day3'],
+    rating: '4,6★',
+    reviews: '17,8K',
+    hours: 'Καθημερινά 12:00–23:00',
+    priceHint: 'Ρουστίκ Ουγγρικό · Γκούλας & Κρασί',
+    shortDesc: 'Ρουστίκ, πολύ ζεστό στέκι στην Εβραϊκή Συνοικία για αυθεντικό γκούλας, πέρκελτ, παπρικάς, μπίρα & ουγγρικό κρασί (3′ από Szimpla Kert).',
+    insiderTip: 'Απαραίτητη κράτηση μέρες πριν (~20:30–21:00, κλείνει 23:00).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Getto+Gulyas+Wesselenyi+utca+18+Budapest',
+    lat: 47.49815,
+    lng: 19.06205,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
   'norma-bakery': {
     id: 'norma-bakery',
     name: 'Nor/ma Bakery',
@@ -849,39 +883,73 @@ export const VENUES = {
     lat: 47.50025,
     lng: 19.05315
   },
+  'porc-es-prezli': {
+    id: 'porc-es-prezli',
+    name: 'Pörc & Prézli Étterem',
+    shortName: 'Pörc & Prézli',
+    category: 'dinner',
+    dayIds: ['day4'],
+    rating: '4,6★',
+    reviews: '4,4K',
+    hours: 'Καθημερινά 12:00–23:30',
+    priceHint: 'Ζεστό Παραδοσιακό & Κρασί/Μπίρα',
+    shortDesc: 'Ζεστό, ατμοσφαιρικό ουγγρικό εστιατόριο δίπλα στην Όπερα (8′ από ξενοδοχείο) με ξύλινη διακόσμηση, πάπια, σνίτσελ, γκούλας, craft μπίρες & ζωντανή μουσική.',
+    insiderTip: 'Κράτηση Σάββατο 21:00–21:30 — ζωντανή, φιλόξενη ατμόσφαιρα και ιδανικό αποχαιρετιστήριο φαγητό.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Porc+es+Prezli+Etterem+Lazar+utca+1+Budapest',
+    lat: 47.50195,
+    lng: 19.05745,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
   'ket-szerecsen': {
     id: 'ket-szerecsen',
     name: 'Két Szerecsen',
     shortName: 'Két Szerecsen',
-    category: 'dinner',
+    category: 'dinner-alt',
     dayIds: ['day4'],
     rating: '4,6★',
     reviews: '5,8K',
     hours: 'Σαβ έως 23:30',
     priceHint: 'Αυθεντικό Bistro Ντόπιων',
     shortDesc: 'Αγαπημένο παριζιάνικο-ουγγρικό bistro των ντόπιων κοντά στην Andrássy, με σταθερά εξαιρετική κουζίνα, κρασί & μπίρα.',
-    insiderTip: 'Ιδανικό για το αποχαιρετιστήριο Σάββατο 19/12 στις 21:00–21:30 — φιλόξενο, ποιοτικό, χωρίς τουριστικές υπερβολές.',
+    insiderTip: 'Ιδανική εναλλακτική για Σάββατο 19/12 στις 21:00–21:30 — φιλόξενο, ποιοτικό, χωρίς τουριστικές υπερβολές.',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJt4qHBGzcQUcRkD2LziS0IBs',
     lat: 47.50345,
     lng: 19.05875,
     image: 'images/13-hungarian-bistro.jpg'
   },
-  kiosk: {
-    id: 'kiosk',
-    name: 'KIOSK Budapest',
-    shortName: 'KIOSK Budapest',
+  'vakvarju-pest': {
+    id: 'vakvarju-pest',
+    name: 'VakVarjú Restaurant (Pest)',
+    shortName: 'VakVarjú Pest',
     category: 'dinner-alt',
     dayIds: ['day4'],
-    rating: '4,4★',
-    reviews: '4,5K+',
-    hours: 'Σαβ έως 00:00',
-    priceHint: 'Ζωηρή Θολωτή Σάλα',
-    shortDesc: 'Εντυπωσιακή θολωτή σάλα 8′ από το ξενοδοχείο με σύγχρονη ουγγρική κουζίνα, κοκτέιλ και ζωηρή σαββατιάτικη ενέργεια.',
-    insiderTip: 'Εναλλακτική για Σάββατο βράδυ αν θέλετε πιο μοντέρνο, ζωηρό σκηνικό από bistro.',
-    mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJTRHN2mjbQUcR3gUo3zxHjdY',
-    lat: 47.49245,
-    lng: 19.05085,
-    image: 'images/16-modern-restaurant.jpg'
+    rating: '4,6★',
+    reviews: '18,8K',
+    hours: 'Καθημερινά 11:30–23:30',
+    priceHint: 'Ζεστό Εστιατόριο με Πιάνο',
+    shortDesc: 'Πολύ ζεστό, φιλόξενο στέκι ντόπιων στην Paulay Ede u. 7 (7′ από ξενοδοχείο) με ζωντανό πιάνο το βράδυ, κλασικές ουγγρικές γεύσεις, κρασί & μπίρα.',
+    insiderTip: 'Αγαπημένο εστιατόριο για χαλαρό βραδινό χωρίς επισημότητα.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=VakVarju+Restaurant+Paulay+Ede+utca+7+Budapest',
+    lat: 47.50035,
+    lng: 19.05635,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  spiler: {
+    id: 'spiler',
+    name: 'Spíler BistroPub (Gozsdu)',
+    shortName: 'Spíler BistroPub',
+    category: 'dinner-alt',
+    dayIds: ['day4'],
+    rating: '4,5★',
+    reviews: '14K',
+    hours: 'Σαβ 11:30–01:00',
+    priceHint: 'Ζωηρό Gastropub (έως 01:00)',
+    shortDesc: 'Ζεστό, ζωηρό gastropub στην είσοδο της Gozsdu Udvar με craft μπίρες, ουγγρικά κρασιά, BBQ ribs, burgers & pub πιάτα.',
+    insiderTip: 'Εξαιρετικό αν το Σάββατο θέλετε pub ατμόσφαιρα και αργό ωράριο (έως 01:00).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Spiler+BistroPub+Kiraly+utca+13+Budapest',
+    lat: 47.49875,
+    lng: 19.05865,
+    image: 'images/09-gozsdu-udvar.jpg'
   },
   'central-grand-cafe': {
     id: 'central-grand-cafe',
@@ -940,42 +1008,42 @@ export const DINNERS = [
     nightId: 'night1',
     dayId: 'day1',
     dayLabel: 'Τετάρτη 16/12',
-    title: 'Βραδινό #1 · Fine Wine-Bistro δίπλα στη Βασιλική',
+    title: 'Βραδινό #1 · Ζεστό Ουγγρικό Εστιατόριο στον Δούναβη',
     idealTime: '21:00 – 21:30',
-    primaryId: 'borkonyha',
-    altIds: ['textura'],
-    note: '5′ περπάτημα από το ξενοδοχείο. Εξαιρετική σύγχρονη ουγγρική κουζίνα & 200+ κρασιά σε ποτήρι, χωρίς στημένη αυστηρότητα.'
+    primaryId: 'vigvarju',
+    altIds: ['bestia'],
+    note: 'Ακριβώς στο Vigadó tér μετά την κρουαζιέρα (5′ από ξενοδοχείο) με παραδοσιακό φαγητό, κρασί & μπίρα — ή pub & craft grill στο BESTIA (έως 00:00).'
   },
   {
     nightId: 'night2',
     dayId: 'day2',
     dayLabel: 'Πέμπτη 17/12',
-    title: 'Βραδινό #2 · Glam Brasserie Βούδας με Πιάνο',
-    idealTime: '21:00',
-    primaryId: 'deryne',
-    altIds: ['kollazs'],
-    note: 'Ατμοσφαιρικό στέκι ντόπιων στη Βούδα (5′ Bolt από ξενοδοχείο) ή στο κομψό KOLLÁZS (2′ πεζή στο Four Seasons).'
+    title: 'Βραδινό #2 · Αυθεντική Pub-Εστιατόριο στη Βούδα',
+    idealTime: '20:30 – 21:00',
+    primaryId: 'lanchid-sorozo',
+    altIds: ['varjuvar'],
+    note: 'Ζεστή, ξύλινη ουγγρική μπυραρία-εστιατόριο στην άκρη της Γέφυρας Αλυσίδων (5′ πεζή πίσω στο ξενοδοχείο) — ή VakVarjú VarjúVár στο Várkert Bazár.'
   },
   {
     nightId: 'night3',
     dayId: 'day3',
     dayLabel: 'Παρασκευή 18/12',
-    title: 'Βραδινό #3 · Φωταγωγημένη Ruin-Αυλή (7ο Διαμ.)',
-    idealTime: '21:30',
+    title: 'Βραδινό #3 · Φωταγωγημένη Ruin-Αυλή ή Ουγγρικό (7ο Διαμ.)',
+    idealTime: '21:00 – 21:30',
     primaryId: 'mazel-tov',
-    altIds: [],
-    warning: 'Κλειστό το Σάββατο (Shabbat) — η Παρασκευή είναι η ιδανική βραδιά!',
-    note: 'Θερμαινόμενη πράσινη αυλή με χιλιάδες λαμπάκια, ψητά μεζεδάκια, craft μπίρες & κοκτέιλ.'
+    altIds: ['barack-es-szilva', 'getto-gulyas'],
+    warning: 'Το Mazel Tov είναι κλειστό το Σάββατο (Shabbat) — η Παρασκευή είναι ιδανική!',
+    note: 'Θερμαινόμενη πράσινη αυλή με λαμπάκια (Mazel Tov), ζεστό οικογενειακό ουγγρικό με ζωντανή κιθάρα (Barack és Szilva) ή ρουστίκ γκούλας (Gettó Gulyás).'
   },
   {
     nightId: 'night4',
     dayId: 'day4',
     dayLabel: 'Σάββατο 19/12',
-    title: 'Βραδινό #4 · Αποχαιρετιστήριο Bistro στην Πέστη',
+    title: 'Βραδινό #4 · Αποχαιρετιστήριο Βραδινό (Ζωντανό & Ζεστό)',
     idealTime: '21:00 – 21:30',
-    primaryId: 'ket-szerecsen',
-    altIds: ['kiosk', 'kollazs'],
-    note: 'Αγαπημένο bistro ντόπιων (Két Szerecsen) ή πιο ζωηρό/αργό βράδυ σε KIOSK (έως 00:00) & KOLLÁZS (έως 01:00).'
+    primaryId: 'porc-es-prezli',
+    altIds: ['ket-szerecsen', 'vakvarju-pest', 'spiler'],
+    note: 'Αυθεντικό ουγγρικό εστιατόριο με κρασί & μπίρα (Pörc & Prézli), bistro ντόπιων (Két Szerecsen), ζεστό στέκι με πιάνο (VakVarjú) ή gastropub (Spíler έως 01:00).'
   }
 ];
 
@@ -1049,7 +1117,7 @@ export const DAYS = [
     stepsApprox: '~9.200 βήματα',
     weatherSummary: '⛅ 5°–7°C / 0°–2°C',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Espresso+Embassy+Budapest%7CVorosmarty+ter+Budapest%7CFashion+Street+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CDiVino+Bazilika+Budapest%7CVigado+ter+Budapest%7CBorkonyha+Winekitchen+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Espresso+Embassy+Budapest%7CVorosmarty+ter+Budapest%7CFashion+Street+Budapest%7CSt.+Stephen%27s+Basilica+Budapest%7CDiVino+Bazilika+Budapest%7CVigado+ter+Budapest%7CVigVarju+Etterem+Budapest&travelmode=walking',
     photos: [
       { src: 'images/02-advent-bazilika.jpg', caption: 'Advent Bazilika — 3D Light Show ανά 30′ από 17:30' },
       { src: 'images/03-fashion-street.jpg', caption: 'Fashion Street & Πλατεία Vörösmarty' },
@@ -1111,10 +1179,10 @@ export const DAYS = [
         time: '21:00 – 23:30',
         duration: 'Αργό Δείπνο #1',
         category: 'dinner',
-        title: 'Borkonyha Winekitchen ή Textúra Étterem',
-        description: 'Χαλαρό 1★ Michelin wine-bistro 5′ από το ξενοδοχείο με σύγχρονη ουγγρική κουζίνα & 200+ κρασιά.',
-        tip: 'Απαραίτητη κράτηση εκ των προτέρων για 21:00–21:30. Επιστροφή πεζή στο Mamaison VIBE σε 5′.',
-        venues: ['borkonyha', 'textura']
+        title: 'VígVarjú Étterem ή BESTIA (Gastropub)',
+        description: 'Ζεστό ουγγρικό εστιατόριο ακριβώς στο Vigadó tér μετά την κρουαζιέρα (VígVarjú, 4,7★) με κλασικά πιάτα, κρασί & βαρελίσια μπίρα — ή craft μπίρα & Josper grill στο BESTIA (4,6★, έως 00:00).',
+        tip: 'Απαραίτητη κράτηση εκ των προτέρων για 21:00–21:30. Επιστροφή πεζή στο Mamaison VIBE σε 4–5′.',
+        venues: ['vigvarju', 'bestia']
       }
     ]
   },
@@ -1198,13 +1266,13 @@ export const DAYS = [
       },
       {
         id: 'd2-s7',
-        time: '21:00 – 23:30',
+        time: '20:30 – 23:00',
         duration: 'Αργό Δείπνο #2',
         category: 'dinner',
-        title: 'Déryné (Βούδα) ή KOLLÁZS (Four Seasons)',
-        description: 'Glam brasserie Βούδας με ζωντανό πιάνο (Déryné, 4,6★) ή κομψή brasserie 2′ από το ξενοδοχείο (KOLLÁZS, 4,6★).',
-        tip: 'Κράτηση για τις 21:00. Για Déryné, 5′ διαδρομή με Bolt από το ξενοδοχείο.',
-        venues: ['deryne', 'kollazs']
+        title: 'Lánchíd Söröző ή VakVarjú VarjúVár (Βούδα)',
+        description: 'Αυθεντική, ζεστή ξύλινη pub-εστιατόριο στη βάση της Γέφυρας Αλυσίδων (Lánchíd Söröző, 4,7★) για κότσι/γκούλας & βαρελίσια μπίρα — ή ζεστό ουγγρικό στο Várkert Bazár (VarjúVár, 4,8★).',
+        tip: 'Κράτηση για τις 20:30–21:00 (κλείνουν στις 23:00). Μετά επιστροφή πεζή 5′ πάνω από τη φωτισμένη Γέφυρα Αλυσίδων!',
+        venues: ['lanchid-sorozo', 'varjuvar']
       }
     ]
   },
@@ -1290,13 +1358,13 @@ export const DAYS = [
       },
       {
         id: 'd3-s7',
-        time: '21:30 – 23:45',
+        time: '21:00 – 23:30',
         duration: 'Αργό Δείπνο #3',
         category: 'dinner',
-        title: 'Mazel Tov (Εβραϊκή Συνοικία)',
-        description: 'Σκεπαστή φωταγωγημένη ruin-αυλή με μεσογειακά/ανατολίτικα ψητά, μεζέδες, craft μπίρες & κοκτέιλ (4,6★ · 42,9K κριτικές).',
-        tip: '⚠️ Προσοχή: το Mazel Tov είναι κλειστό το Σάββατο — ιδανικό απόψε (Παρ 21:30)!',
-        venues: ['mazel-tov']
+        title: 'Mazel Tov, Barack és Szilva ή Gettó Gulyás',
+        description: 'Ζεστή φωταγωγημένη αυλή στο Mazel Tov (έως 00:00), οικογενειακό μπιστρό Barack és Szilva (4,7★, έως 00:00) ή ρουστίκ ουγγρικό Gettó Gulyás (έως 23:00).',
+        tip: '⚠️ Προσοχή: το Mazel Tov είναι κλειστό το Σάββατο — ιδανικό απόψε Παρασκευή! Και τα 3 έχουν καλό κρασί, μπίρες & χαλαρή ατμόσφαιρα.',
+        venues: ['mazel-tov', 'barack-es-szilva', 'getto-gulyas']
       }
     ]
   },
@@ -1311,7 +1379,7 @@ export const DAYS = [
     stepsApprox: '~12.600 βήματα',
     weatherSummary: '⛅ 8°–11°C / 4°–6°C',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Norma+Bakery+Kecskemeti+Budapest%7CCentral+Market+Hall+Budapest%7CLiberty+Bridge+Budapest%7CBelvarosi+Disznotoros+Karolyi+Budapest%7CParisi+Passage+Budapest%7CKadarka+Wine+Bar+Budapest%7CKet+Szerecsen+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Norma+Bakery+Kecskemeti+Budapest%7CCentral+Market+Hall+Budapest%7CLiberty+Bridge+Budapest%7CBelvarosi+Disznotoros+Karolyi+Budapest%7CParisi+Passage+Budapest%7CKadarka+Wine+Bar+Budapest%7CPorc+es+Prezli+Etterem+Budapest&travelmode=walking',
     photos: [
       { src: 'images/10-market-hall.jpg', caption: 'Μεγάλη Κεντρική Αγορά (Σαβ έως 16:00)' },
       { src: 'images/11-parisi-udvar.jpg', caption: 'Κρυστάλλινος θόλος Párisi Passage' },
@@ -1383,10 +1451,10 @@ export const DAYS = [
         time: '21:00 – 23:30',
         duration: 'Αργό Δείπνο #4',
         category: 'dinner',
-        title: 'Két Szerecsen ή KIOSK Budapest / KOLLÁZS',
-        description: 'Αποχαιρετιστήριο δείπνο στο αγαπημένο bistro ντόπιων Két Szerecsen (4,6★, έως 23:30), στο ζωηρό KIOSK (έως 00:00) ή στο KOLLÁZS (έως 01:00).',
-        tip: 'Κλείστε τραπέζι για Σάββατο 21:00–21:30 — το τελευταίο αργό βράδυ στην πόλη!',
-        venues: ['ket-szerecsen', 'kiosk', 'kollazs']
+        title: 'Pörc & Prézli, Két Szerecsen, VakVarjú ή Spíler',
+        description: 'Ζεστό αποχαιρετιστήριο δείπνο με κλασική ουγγρική κουζίνα, κρασί & μπίρες στο Pörc & Prézli (4,6★), το κλασικό Két Szerecsen (έως 23:30), το φιλόξενο VakVarjú Pest ή το pub-bistro Spíler (έως 01:00).',
+        tip: 'Κλείστε τραπέζι για Σάββατο 21:00–21:30 — ιδανικά Pörc & Prézli ή VakVarjú για ζεστό φινάλε στην Πέστη.',
+        venues: ['porc-es-prezli', 'ket-szerecsen', 'vakvarju-pest', 'spiler']
       }
     ]
   },
@@ -1578,9 +1646,9 @@ export const ALTERNATIVES_EARLY = [
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Rosenstein+Vendeglo+Budapest'
   },
   {
-    name: 'Gettó Gulyás & Menza',
-    note: 'Ρουστίκ ουγγρικά μαγειρευτά (Gettó Gulyás, 4,6★) & retro-chic bistro στην Liszt Ferenc tér (Menza, 4,5★).',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Getto+Gulyas+Budapest'
+    name: 'Menza Étterem',
+    note: 'Ζωντανό retro-chic ουγγρικό μπιστρό στην πλατεία Liszt Ferenc tér με καλό φαγητό, κρασιά & κοκτέιλ (4,5★ · 23,9K · έως 23:30).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Menza+Etterem+Budapest'
   },
   {
     name: 'Jónás Craft Beer House',
@@ -1600,7 +1668,7 @@ export const DEADLINES = [
     id: 'dl-1',
     when: 'Κυριακή 13/12 (Σήμερα)',
     title: 'Κρατήσεις Βραδινών (21:00–21:30)',
-    detail: 'Κλείστε τραπέζι σε Borkonyha/Textúra (Τετ), Déryné/KOLLÁZS (Πεμ), Mazel Tov (Παρ) & Két Szerecsen/KIOSK (Σαβ). Προαιρετικά Κοινοβούλιο (jegymester.hu) & Κρουαζιέρα.',
+    detail: 'Κλείστε τραπέζι σε VígVarjú/BESTIA (Τετ), Lánchíd Söröző/VarjúVár (Πεμ), Mazel Tov/Barack és Szilva/Gettó Gulyás (Παρ) & Pörc & Prézli/Két Szerecsen/VakVarjú/Spíler (Σαβ). Προαιρετικά Κοινοβούλιο (jegymester.hu) & Κρουαζιέρα.',
     urgent: true
   },
   {

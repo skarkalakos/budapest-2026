@@ -960,21 +960,23 @@ function renderGuideTab() {
               .join('')}</div>`
           : ''
       }
-      ${!matchedVenues.length && !matchedFood.length ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. Lángos, Rudas, Borkonyha).</div>' : ''}
+      ${!matchedVenues.length && !matchedFood.length ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. Lángos, Rudas, VígVarjú).</div>' : ''}
     `;
   } else if (state.guideSubtab === 'dinners') {
     contentHtml = `
       <div class="card-subtle" style="margin-bottom:12px;font-size:13px;">
-        ✅ <strong>Επαληθευμένα Ανοιχτά (Maps):</strong> Υψηλές πρόσφατες βαθμολογίες και αργό ωράριο (23:30–01:00). Αφαιρέθηκαν τα οριστικά κλειστά στέκια (Ruszwurm, Macesz Bistro &amp; Neked Csak Dezső) και τα τουριστικά traps.
+        ✅ <strong>Ζεστά Εστιατόρια &amp; Gastropubs (Όχι fine dining):</strong> Επιλεγμένα για αληθινό, ποιοτικό φαγητό, καλό κρασί &amp; μπίρα, ζεστή ατμόσφαιρα (4,5★–4,8★) και αργό ωράριο (23:00–01:00). Αφαιρέθηκαν τα οριστικά κλειστά στέκια (Ruszwurm, Macesz Bistro &amp; Neked Csak Dezső).
       </div>
       ${DINNERS.map((d) => {
-        const saved = state.dinners[d.nightId] || {
+        const rawSaved = state.dinners[d.nightId] || {
           chosenId: d.primaryId,
           bookedTime: d.idealTime.split('–')[0].trim(),
           note: '',
           booked: false
         };
         const options = [d.primaryId, ...d.altIds].map((id) => VENUES[id]).filter(Boolean);
+        const validChoice = options.some((opt) => opt.id === rawSaved.chosenId) ? rawSaved.chosenId : d.primaryId;
+        const saved = { ...rawSaved, chosenId: validChoice };
         const chosenVenue = VENUES[saved.chosenId] || VENUES[d.primaryId];
         return `
           <article class="dinner-card ${saved.booked ? 'is-booked' : ''}">

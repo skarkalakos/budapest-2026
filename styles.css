@@ -665,6 +665,8 @@ button {
 
 .map-frame {
   position: relative;
+  z-index: 1;
+  isolation: isolate;
   height: 54vh;
   min-height: 360px;
   max-height: 540px;
