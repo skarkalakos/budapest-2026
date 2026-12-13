@@ -7,6 +7,7 @@ import {
   DAYS,
   SIGHTS_HISTORY,
   STREET_FOOD_LEXICON,
+  HUNGARIAN_PUBS_CATALOG,
   ALTERNATIVES_EARLY,
   DEADLINES,
   FLIGHTS,
@@ -23,6 +24,7 @@ const STORAGE = {
   doneDeadlines: 'bp26_done_deadlines',
   donePacking: 'bp26_done_packing',
   dinners: 'bp26_dinners',
+  dinnersSync: 'bp26_dinners_v5',
   vault: 'bp26_vault',
   rate: 'bp26_rate',
   liveWeather: 'bp26_live_weather'
@@ -53,6 +55,7 @@ const state = {
   userPos: null,
   guideSubtab: 'dinners',
   guideQuery: '',
+  pubFilter: 'all',
   theme: localStorage.getItem(STORAGE.theme) || 'light',
   doneStops: readJson(STORAGE.doneStops, {}),
   doneDeadlines: readJson(STORAGE.doneDeadlines, {}),
@@ -450,6 +453,11 @@ function renderItineraryTab() {
       ${ctx.mode === 'before' ? `<button type="button" class="btn-outline" style="min-height:36px;padding:6px 10px;font-size:12px;flex-shrink:0;" data-goto-tab="bookings">Έλεγχος</button>` : ''}
     </div>
 
+    <button type="button" class="pub-banner-cta" data-open-pubs="1">
+      <span>🍺 <strong>Νέα Σελίδα: 17 Ουγγρικές Pub &amp; Ταβέρνες</strong><small>Σνίτσελ, γκούλας, κότσι, λουκάνικα, μπίρα &amp; κρασί</small></span>
+      <span>→</span>
+    </button>
+
     <div class="pill-scroller" role="tablist" aria-label="Επιλογή ημέρας">${dayTabsHtml}</div>
 
     ${bodyHtml}
@@ -493,6 +501,16 @@ function renderItineraryTab() {
     openMapBtn.addEventListener('click', () => {
       state.mapFilter = openMapBtn.dataset.openDayMap;
       switchTab('map');
+    });
+  }
+  const openPubsBtn = el.querySelector('[data-open-pubs]');
+  if (openPubsBtn) {
+    openPubsBtn.addEventListener('click', () => {
+      state.guideSubtab = 'pubs';
+      state.guideQuery = '';
+      renderGuideTab();
+      switchTab('guide');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   }
   const gotoBookings = el.querySelector('[data-goto-tab="bookings"]');
@@ -904,12 +922,22 @@ async function renderMapTab() {
 }
 
 // ---------- Tab 3: Guide (Dinners Planner, Cafes, Drinks, Markets, Sights) ----------
+function getDefaultDinnerState(d) {
+  return {
+    chosenId: d.primaryId,
+    bookedTime: d.defaultTime || d.idealTime.split('–')[0].trim(),
+    note: d.defaultNote || '',
+    booked: Boolean(d.defaultBooked)
+  };
+}
+
 function renderGuideTab() {
   const el = document.getElementById('tab-guide');
   const q = state.guideQuery.trim().toLowerCase();
 
   const subtabs = [
     { id: 'dinners', label: '🍷 4 Βραδινά' },
+    { id: 'pubs', label: '🍺 Pub & Ουγγρικά' },
     { id: 'coffee', label: '☕ Καφέ & Φούρνοι' },
     { id: 'drinks', label: '🍺 Μπίρα & Μεζέδες' },
     { id: 'markets', label: '🎄 Αγορές & Φαγητό' },
@@ -945,17 +973,56 @@ function renderGuideTab() {
       })
       .join('');
 
+  const renderPubCards = (pubList) =>
+    pubList
+      .map(
+        (p) => `
+          <article class="venue-card">
+            <div class="venue-card-body">
+              <div class="venue-header">
+                <div>
+                  <span class="pub-status-badge">${escapeHtml(p.badge)}</span>
+                  <h3 class="venue-title" style="margin-top:6px;">${escapeHtml(p.name)}</h3>
+                </div>
+                <span class="rating-pill">${escapeHtml(p.rating)} (${escapeHtml(p.reviews)})</span>
+              </div>
+              <div class="meta-badges" style="margin-bottom:8px;">
+                <span class="meta-badge">📍 ${escapeHtml(p.area)}</span>
+                <span class="meta-badge">🚶 ${escapeHtml(p.walkFromHotel)}</span>
+                <span class="meta-badge">🕒 ${escapeHtml(p.hours)}</span>
+                <span class="meta-badge">💶 ${escapeHtml(p.priceHint)}</span>
+              </div>
+              <div class="dish-tags">
+                ${(p.dishes || []).map((d) => `<span class="dish-tag">${escapeHtml(d)}</span>`).join('')}
+              </div>
+              <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">${escapeHtml(p.desc)}</p>
+              ${p.tip ? `<div class="stop-tip" style="margin-bottom:10px;">💡 ${escapeHtml(p.tip)}</div>` : ''}
+              <a class="map-link-pill" href="${escapeHtml(p.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Άνοιγμα στο Google Maps ↗</a>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+
   let contentHtml = '';
 
   if (q) {
     const matchedVenues = Object.values(VENUES).filter((v) =>
       [v.name, v.shortDesc, v.insiderTip, v.priceHint].some((t) => (t || '').toLowerCase().includes(q))
     );
+    const matchedVenueNames = new Set(matchedVenues.map((v) => v.name.toLowerCase()));
+    const matchedPubs = HUNGARIAN_PUBS_CATALOG.filter(
+      (p) =>
+        !matchedVenueNames.has(p.name.toLowerCase()) &&
+        [p.name, p.area, p.desc, p.tip, ...(p.dishes || [])].some((t) => (t || '').toLowerCase().includes(q))
+    );
     const matchedFood = STREET_FOOD_LEXICON.filter((f) =>
       [f.name, f.desc].some((t) => t.toLowerCase().includes(q))
     );
+    const totalCount = matchedVenues.length + matchedPubs.length + matchedFood.length;
     contentHtml = `
-      <div class="section-heading"><span>Αποτελέσματα για «${escapeHtml(state.guideQuery)}» (${matchedVenues.length + matchedFood.length})</span></div>
+      <div class="section-heading"><span>Αποτελέσματα για «${escapeHtml(state.guideQuery)}» (${totalCount})</span></div>
+      ${matchedPubs.length ? renderPubCards(matchedPubs) : ''}
       ${matchedVenues.length ? renderVenueCards(matchedVenues) : ''}
       ${
         matchedFood.length
@@ -966,23 +1033,19 @@ function renderGuideTab() {
               .join('')}</div>`
           : ''
       }
-      ${!matchedVenues.length && !matchedFood.length ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. Lángos, Rudas, VígVarjú).</div>' : ''}
+      ${!totalCount ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. σνίτσελ, κότσι, Paprika, VígVarjú, Rudas).</div>' : ''}
     `;
   } else if (state.guideSubtab === 'dinners') {
     contentHtml = `
       <div class="card-subtle" style="margin-bottom:12px;font-size:13px;">
-        ✅ <strong>Ζεστά Εστιατόρια &amp; Gastropubs (Όχι fine dining):</strong> Επιλεγμένα για αληθινό, ποιοτικό φαγητό, καλό κρασί &amp; μπίρα, ζεστή ατμόσφαιρα (4,5★–4,8★) και αργό ωράριο (23:00–01:00). Αφαιρέθηκαν τα οριστικά κλειστά στέκια (Ruszwurm, Macesz Bistro &amp; Neked Csak Dezső).
+        ✅ <strong>100% Ζεστές Ουγγρικές Pub &amp; Παραδοσιακή Κουζίνα:</strong> Κρατημένα <strong>VígVarjú (Τετ 20:30 ✓)</strong> &amp; <strong>Pörc &amp; Prézli (Σαβ 20:30 αίτημα)</strong>, επιλεγμένη pub <strong>Lánchíd Söröző (Πεμ 20:30)</strong>, και γνήσιες ουγγρικές ταβέρνες/pub για Παρασκευή (χωρίς fine dining &amp; χωρίς εβραϊκή/μεσανατολίτικη κουζίνα).
       </div>
       ${DINNERS.map((d) => {
-        const rawSaved = state.dinners[d.nightId] || {
-          chosenId: d.primaryId,
-          bookedTime: d.idealTime.split('–')[0].trim(),
-          note: '',
-          booked: false
-        };
+        const defState = getDefaultDinnerState(d);
+        const rawSaved = state.dinners[d.nightId] || defState;
         const options = [d.primaryId, ...d.altIds].map((id) => VENUES[id]).filter(Boolean);
         const validChoice = options.some((opt) => opt.id === rawSaved.chosenId) ? rawSaved.chosenId : d.primaryId;
-        const saved = { ...rawSaved, chosenId: validChoice };
+        const saved = { ...defState, ...rawSaved, chosenId: validChoice };
         const chosenVenue = VENUES[saved.chosenId] || VENUES[d.primaryId];
         return `
           <article class="dinner-card ${saved.booked ? 'is-booked' : ''}">
@@ -1009,12 +1072,17 @@ function renderGuideTab() {
             </div>
             <a class="map-link-pill" href="${escapeHtml(chosenVenue.mapsUrl)}" target="_blank" rel="noopener noreferrer">📍 Άνοιγμα ${escapeHtml(chosenVenue.shortName)} στο Maps ↗</a>
             <div class="booking-inline">
-              <input class="text-input" type="text" placeholder="Ώρα π.χ. 21:15" value="${escapeHtml(saved.bookedTime || '')}" data-dinner-time="${d.nightId}" aria-label="Ώρα κράτησης ${escapeHtml(d.dayLabel)}" />
+              <input class="text-input" type="text" placeholder="Ώρα π.χ. 20:30" value="${escapeHtml(saved.bookedTime || '')}" data-dinner-time="${d.nightId}" aria-label="Ώρα κράτησης ${escapeHtml(d.dayLabel)}" />
               <input class="text-input" type="text" placeholder="Σημείωση κράτησης..." value="${escapeHtml(saved.note || '')}" data-dinner-note="${d.nightId}" aria-label="Σημείωση ${escapeHtml(d.dayLabel)}" />
             </div>
           </article>
         `;
       }).join('')}
+
+      <button type="button" class="pub-banner-cta" data-guide-sub="pubs" style="margin-top:4px;">
+        <span>🍺 <strong>Άνοιγμα πλήρους καταλόγου: 17 Ουγγρικές Pub &amp; Ταβέρνες</strong><small>Φίλτρα για μπυραρίες, αργό ωράριο &amp; μέρη δίπλα στο ξενοδοχείο</small></span>
+        <span>→</span>
+      </button>
 
       <details class="accordion">
         <summary>Εναλλακτικές Ιδέες (αν αλλάξετε ρυθμό — κλείνουν ~22:00)</summary>
@@ -1033,6 +1101,35 @@ function renderGuideTab() {
           ).join('')}
         </div>
       </details>
+    `;
+  } else if (state.guideSubtab === 'pubs') {
+    const pubFilters = [
+      { id: 'all', label: `Όλα (${HUNGARIAN_PUBS_CATALOG.length})` },
+      { id: 'pub', label: '🍺 Pub & Μπυραρίες' },
+      { id: 'tavern', label: '🍲 Ουγγρικές Ταβέρνες' },
+      { id: 'late', label: '🌙 Ανοιχτά Αργά (23:00+)' },
+      { id: 'near', label: '📍 Δίπλα σας (≤10′)' }
+    ];
+    const filteredPubs =
+      state.pubFilter === 'all'
+        ? HUNGARIAN_PUBS_CATALOG
+        : HUNGARIAN_PUBS_CATALOG.filter((p) => (p.tags || []).includes(state.pubFilter));
+
+    contentHtml = `
+      <div class="card-subtle" style="margin-bottom:10px;font-size:13px;">
+        🍺 <strong>Ουγγρικές Pub, Μπυραρίες &amp; Παραδοσιακή Κουζίνα (17 Επιλογές):</strong> Γνήσια ουγγρικά στέκια σε στυλ <em>Lánchíd Söröző</em> — με αχνιστή σούπα γκούλας, τραγανό σνίτσελ, ψητό κότσι (csülök), λουκάνικα, πάπια, βαρελίσια μπίρα &amp; ουγγρικό κρασί.
+      </div>
+      <div class="pill-scroller" role="tablist" aria-label="Φίλτρο ουγγρικών pub" style="margin-bottom:8px;">
+        ${pubFilters
+          .map(
+            (pf) => `<button type="button" class="pill-btn ${state.pubFilter === pf.id ? 'active' : ''}" data-pub-filter="${pf.id}">${escapeHtml(pf.label)}</button>`
+          )
+          .join('')}
+      </div>
+      <div class="section-heading" style="margin-top:6px;">
+        <span>Επιλεγμένα Στέκια (${filteredPubs.length}/${HUNGARIAN_PUBS_CATALOG.length})</span>
+      </div>
+      ${renderPubCards(filteredPubs)}
     `;
   } else if (state.guideSubtab === 'coffee') {
     const list = Object.values(VENUES).filter((v) => v.category === 'coffee');
@@ -1091,7 +1188,7 @@ function renderGuideTab() {
 
   el.innerHTML = `
     <div class="search-box">
-      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου ή αξιοθέατου..." value="${escapeHtml(state.guideQuery)}" />
+      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου (π.χ. σνίτσελ, κότσι)..." value="${escapeHtml(state.guideQuery)}" />
       ${state.guideQuery ? '<button type="button" class="search-clear" id="guide-search-clear" aria-label="Καθαρισμός">✕</button>' : ''}
     </div>
 
@@ -1133,13 +1230,22 @@ function renderGuideTab() {
     b.addEventListener('click', () => {
       state.guideSubtab = b.dataset.guideSub;
       renderGuideTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+  );
+
+  el.querySelectorAll('[data-pub-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.pubFilter = b.dataset.pubFilter;
+      renderGuideTab();
     })
   );
 
   el.querySelectorAll('[data-dinner-choice]').forEach((b) =>
     b.addEventListener('click', () => {
       const nid = b.dataset.dinnerNight;
-      const cur = state.dinners[nid] || { chosenId: b.dataset.dinnerChoice, bookedTime: '21:00', note: '', booked: false };
+      const def = DINNERS.find((x) => x.nightId === nid);
+      const cur = state.dinners[nid] || getDefaultDinnerState(def);
       cur.chosenId = b.dataset.dinnerChoice;
       state.dinners[nid] = cur;
       writeJson(STORAGE.dinners, state.dinners);
@@ -1151,12 +1257,7 @@ function renderGuideTab() {
     b.addEventListener('click', () => {
       const nid = b.dataset.dinnerBooked;
       const def = DINNERS.find((x) => x.nightId === nid);
-      const cur = state.dinners[nid] || {
-        chosenId: def.primaryId,
-        bookedTime: def.idealTime.split('–')[0].trim(),
-        note: '',
-        booked: false
-      };
+      const cur = state.dinners[nid] || getDefaultDinnerState(def);
       cur.booked = !cur.booked;
       state.dinners[nid] = cur;
       writeJson(STORAGE.dinners, state.dinners);
@@ -1169,7 +1270,7 @@ function renderGuideTab() {
     inp.addEventListener('input', () => {
       const nid = inp.dataset.dinnerTime;
       const def = DINNERS.find((x) => x.nightId === nid);
-      const cur = state.dinners[nid] || { chosenId: def.primaryId, bookedTime: '', note: '', booked: false };
+      const cur = state.dinners[nid] || getDefaultDinnerState(def);
       cur.bookedTime = inp.value;
       state.dinners[nid] = cur;
       writeJson(STORAGE.dinners, state.dinners);
@@ -1180,7 +1281,7 @@ function renderGuideTab() {
     inp.addEventListener('input', () => {
       const nid = inp.dataset.dinnerNote;
       const def = DINNERS.find((x) => x.nightId === nid);
-      const cur = state.dinners[nid] || { chosenId: def.primaryId, bookedTime: '', note: '', booked: false };
+      const cur = state.dinners[nid] || getDefaultDinnerState(def);
       cur.note = inp.value;
       state.dinners[nid] = cur;
       writeJson(STORAGE.dinners, state.dinners);
@@ -1588,9 +1689,51 @@ function renderToolsTab() {
   }
 }
 
+function syncInitialDinnerBookings() {
+  try {
+    if (localStorage.getItem(STORAGE.dinnersSync)) return;
+  } catch {
+    return;
+  }
+  const next = { ...state.dinners };
+  DINNERS.forEach((d) => {
+    const def = getDefaultDinnerState(d);
+    const cur = next[d.nightId] || {};
+    const opts = [d.primaryId, ...d.altIds];
+    const hasValidChoice = opts.includes(cur.chosenId);
+    if (d.nightId === 'night1' || d.nightId === 'night4') {
+      next[d.nightId] = def;
+    } else if (d.nightId === 'night2') {
+      next[d.nightId] = {
+        chosenId: d.primaryId,
+        bookedTime: cur.bookedTime || def.bookedTime,
+        note: cur.note || def.note,
+        booked: Boolean(cur.booked)
+      };
+    } else {
+      next[d.nightId] = hasValidChoice
+        ? {
+            chosenId: cur.chosenId,
+            bookedTime: cur.bookedTime || def.bookedTime,
+            note: cur.note || def.note,
+            booked: Boolean(cur.booked)
+          }
+        : def;
+    }
+  });
+  state.dinners = next;
+  writeJson(STORAGE.dinners, next);
+  try {
+    localStorage.setItem(STORAGE.dinnersSync, '1');
+  } catch {
+    // ignore storage errors
+  }
+}
+
 // ---------- App Init & Global Listeners ----------
 function init() {
   applyTheme();
+  syncInitialDinnerBookings();
   updateNetworkStatus();
 
   renderItineraryTab();
