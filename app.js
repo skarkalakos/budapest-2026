@@ -25,9 +25,11 @@ const STORAGE = {
   theme: 'bp26_theme',
   doneStops: 'bp26_done_stops',
   doneDeadlines: 'bp26_done_deadlines',
+  deadlinesSync: 'bp26_deadlines_v8',
   donePacking: 'bp26_done_packing',
   dinners: 'bp26_dinners',
-  dinnersSync: 'bp26_dinners_v5',
+  dinnersSync: 'bp26_dinners_v8',
+  readChapters: 'bp26_read_chapters',
   vault: 'bp26_vault',
   rate: 'bp26_rate',
   liveWeather: 'bp26_live_weather'
@@ -65,7 +67,8 @@ const state = {
   doneDeadlines: readJson(STORAGE.doneDeadlines, {}),
   donePacking: readJson(STORAGE.donePacking, {}),
   dinners: readJson(STORAGE.dinners, {}),
-  vault: readJson(STORAGE.vault, { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '' }),
+  readChapters: readJson(STORAGE.readChapters, {}),
+  vault: readJson(STORAGE.vault, { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '', bkkId: '' }),
   rateHufPerEur: Number(localStorage.getItem(STORAGE.rate)) || TRIP_META.defaultRateHufPerEur,
   liveWeather: readJson(STORAGE.liveWeather, null),
   deferredPrompt: null,
@@ -513,7 +516,7 @@ function renderItineraryTab() {
       </button>
       <button type="button" class="quick-cta-card is-handbook" data-open-guide="handbook">
         <strong>📖 Οδηγός Αεροπλάνου</strong>
-        <small>Offline: Ιστορία, HUF &amp; ΜΜΜ</small>
+        <small>12 κεφάλαια offline (~55′)</small>
       </button>
     </div>
 
@@ -1113,68 +1116,84 @@ function renderGuideTab() {
       })
       .join('');
 
-  const renderHandbookCards = (chapters) =>
-    chapters
-      .map(
-        (ch) => `
+  const renderHandbookCards = (chapters, { expandAll = false } = {}) => {
+    const firstUnreadIdx = chapters.findIndex((c) => !state.readChapters[c.id]);
+    const defaultOpenIdx = firstUnreadIdx >= 0 ? firstUnreadIdx : 0;
+
+    return chapters
+      .map((ch, idx) => {
+        const isRead = Boolean(state.readChapters[ch.id]);
+        const isOpen = expandAll || idx === defaultOpenIdx;
+        const secCount = (ch.sections || []).length + (ch.matrix ? 1 : 0);
+
+        return `
           <article class="card">
             <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px;">
               <h3 style="font-size:17px;">${escapeHtml(ch.icon)} ${escapeHtml(ch.title)}</h3>
-              <span class="rating-pill">⏱️ ${escapeHtml(ch.readTime)}</span>
+              <span class="rating-pill" style="flex-shrink:0;">⏱️ ${escapeHtml(ch.readTime)}</span>
             </div>
-            <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">${escapeHtml(ch.subtitle)}</p>
-            ${(ch.sections || [])
-              .map(
-                (sec) => `
+            <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">${escapeHtml(ch.subtitle)}</p>
+            <div class="handbook-card-read">
+              <button type="button" class="handbook-read-btn ${isRead ? 'is-read' : ''}" data-chapter-read="${escapeHtml(ch.id)}">
+                ${isRead ? '✓ Διαβάστηκε' : '○ Σημείωση ως διαβασμένο'}
+              </button>
+            </div>
+            <details class="handbook-details" ${isOpen ? 'open' : ''}>
+              <summary class="handbook-summary">📖 Άνοιγμα κεφαλαίου (${secCount} ενότητες)</summary>
+              ${(ch.sections || [])
+                .map(
+                  (sec) => `
+                  <div class="handbook-section">
+                    <h4>${escapeHtml(sec.heading)}</h4>
+                    ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`).join('')}
+                    ${sec.callout ? `<div class="handbook-callout">${escapeHtml(sec.callout)}</div>` : ''}
+                  </div>
+                `
+                )
+                .join('')}
+              ${
+                ch.matrix
+                  ? `
                 <div class="handbook-section">
-                  <h4>${escapeHtml(sec.heading)}</h4>
-                  ${(sec.paragraphs || []).map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`).join('')}
-                  ${sec.callout ? `<div class="handbook-callout">${escapeHtml(sec.callout)}</div>` : ''}
+                  <h4>${escapeHtml(ch.matrixTitle || '📋 Αναλυτικός Πίνακας: Κρατήσεις & Χρόνος')}</h4>
+                  ${ch.matrix
+                    .map(
+                      (row) => `
+                      <div class="handbook-matrix-row">
+                        <div class="handbook-matrix-top">
+                          <strong style="font-size:13.5px;">${escapeHtml(row.item)}</strong>
+                          <span class="meta-badge" style="font-size:11.5px;padding:2px 7px;">${row.badge ? escapeHtml(row.badge) : `⏱️ ${escapeHtml(row.duration)}`}</span>
+                        </div>
+                        <div style="font-size:12.5px;font-weight:700;color:var(--wine);margin-bottom:3px;">${row.tag ? escapeHtml(row.tag) : `🎫 ${escapeHtml(row.needBooking)}`}</div>
+                        <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">${escapeHtml(row.tip)}</div>
+                      </div>
+                    `
+                    )
+                    .join('')}
                 </div>
               `
-              )
-              .join('')}
-            ${
-              ch.matrix
-                ? `
-              <div class="handbook-section">
-                <h4>📋 Αναλυτικός Πίνακας: Κρατήσεις &amp; Χρόνος</h4>
-                ${ch.matrix
-                  .map(
-                    (row) => `
-                    <div class="handbook-matrix-row">
-                      <div class="handbook-matrix-top">
-                        <strong style="font-size:13.5px;">${escapeHtml(row.item)}</strong>
-                        <span class="meta-badge" style="font-size:11.5px;padding:2px 7px;">⏱️ ${escapeHtml(row.duration)}</span>
-                      </div>
-                      <div style="font-size:12.5px;font-weight:700;color:var(--wine);margin-bottom:3px;">🎫 ${escapeHtml(row.needBooking)}</div>
-                      <div style="font-size:12.5px;color:var(--muted);line-height:1.45;">${escapeHtml(row.tip)}</div>
-                    </div>
-                  `
-                  )
-                  .join('')}
-              </div>
-            `
-                : ''
-            }
-            ${
-              ch.category === 'budapestgo'
-                ? `
-              <div class="handbook-section">
-                <a class="bkk-link-pill" style="width:100%;min-height:44px;border-radius:12px;" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO ↗</a>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
-                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.playStoreUrl)}" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
-                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.appStoreUrl)}" target="_blank" rel="noopener noreferrer">App Store ↗</a>
-                  <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.webUrl)}" target="_blank" rel="noopener noreferrer">Οδηγίες BKK ↗</a>
+                  : ''
+              }
+              ${
+                ch.category === 'budapestgo'
+                  ? `
+                <div class="handbook-section">
+                  <a class="bkk-link-pill" style="width:100%;min-height:44px;border-radius:12px;" href="${escapeHtml(getBudapestGoLaunchUrl())}" target="_blank" rel="noopener noreferrer">🚇 Άνοιγμα BudapestGO ↗</a>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
+                    <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.playStoreUrl)}" target="_blank" rel="noopener noreferrer">Google Play ↗</a>
+                    <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.appStoreUrl)}" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+                    <a class="map-link-pill" href="${escapeHtml(BUDAPESTGO_INFO.webUrl)}" target="_blank" rel="noopener noreferrer">Οδηγίες BKK ↗</a>
+                  </div>
                 </div>
-              </div>
-            `
-                : ''
-            }
+              `
+                  : ''
+              }
+            </details>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
+  };
 
   let contentHtml = '';
 
@@ -1195,8 +1214,9 @@ function renderGuideTab() {
       matchesQuery([
         ch.title,
         ch.subtitle,
+        ch.matrixTitle,
         ...(ch.sections || []).flatMap((sec) => [sec.heading, sec.callout, ...(sec.paragraphs || [])]),
-        ...(ch.matrix || []).flatMap((m) => [m.item, m.needBooking, m.duration, m.tip])
+        ...(ch.matrix || []).flatMap((m) => [m.item, m.needBooking, m.duration, m.badge, m.tag, m.tip])
       ])
     );
     const matchedFood = STREET_FOOD_LEXICON.filter((f) => matchesQuery([f.name, f.desc]));
@@ -1208,7 +1228,7 @@ function renderGuideTab() {
       matchedFood.length;
     contentHtml = `
       <div class="section-heading"><span>Αποτελέσματα για «${escapeHtml(state.guideQuery)}» (${totalCount})</span></div>
-      ${matchedHandbook.length ? renderHandbookCards(matchedHandbook) : ''}
+      ${matchedHandbook.length ? renderHandbookCards(matchedHandbook, { expandAll: true }) : ''}
       ${matchedSights.length ? renderSightCards(matchedSights) : ''}
       ${matchedPubs.length ? renderPubCards(matchedPubs) : ''}
       ${matchedVenues.length ? renderVenueCards(matchedVenues) : ''}
@@ -1221,12 +1241,12 @@ function renderGuideTab() {
               .join('')}</div>`
           : ''
       }
-      ${!totalCount ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. φιορίνι, Δούναβης, σνίτσελ, Paprika, BudapestGO, Rudas).</div>' : ''}
+      ${!totalCount ? '<div class="card">Δεν βρέθηκαν αποτελέσματα. Δοκιμάστε άλλο όρο (π.χ. Kolodko, κρασί, γέφυρες, φιορίνι, Δούναβης, σνίτσελ).</div>' : ''}
     `;
   } else if (state.guideSubtab === 'dinners') {
     contentHtml = `
       <div class="card-subtle" style="margin-bottom:12px;font-size:13px;">
-        ✅ <strong>100% Ζεστές Ουγγρικές Pub &amp; Παραδοσιακή Κουζίνα:</strong> Κρατημένα <strong>VígVarjú (Τετ 20:30 ✓)</strong> &amp; <strong>Pörc &amp; Prézli (Σαβ 20:30 αίτημα)</strong>, επιλεγμένη pub <strong>Lánchíd Söröző (Πεμ 20:30)</strong>, και γνήσιες ουγγρικές ταβέρνες/pub για Παρασκευή (χωρίς fine dining &amp; χωρίς εβραϊκή/μεσανατολίτικη κουζίνα).
+        ✅ <strong>3/4 Βραδινά Επιβεβαιωμένα!</strong> <strong>VígVarjú (Τετ 20:30 ✓)</strong>, <strong>Belvárosi Lugas (Παρ 20:00 ✓)</strong> &amp; <strong>Pörc &amp; Prézli (Σαβ 20:30 ✓)</strong> — απομένει μόνο κράτηση για την pub <strong>Lánchíd Söröző (Πεμ 20:30 · +36 1 214 3144)</strong>.
       </div>
       ${DINNERS.map((d) => {
         const defState = getDefaultDinnerState(d);
@@ -1323,19 +1343,22 @@ function renderGuideTab() {
     const hbFilters = [
       { id: 'all', label: `Όλα (${OFFLINE_HANDBOOK.length})` },
       { id: 'history', label: '📜 Ιστορία' },
+      { id: 'stories', label: '🌉 Γέφυρες & Μυστικά' },
+      { id: 'food', label: '🍲 Φαγητό & Κρασί' },
       { id: 'bookings', label: '🎫 Κρατήσεις' },
       { id: 'currency', label: '💱 HUF' },
-      { id: 'culture', label: '🤝 Κάτοικοι' },
+      { id: 'culture', label: '🎄 Έθιμα & Trivia' },
       { id: 'budapestgo', label: '🚇 BudapestGO' }
     ];
     const filteredChapters =
       state.handbookFilter === 'all'
         ? OFFLINE_HANDBOOK
         : OFFLINE_HANDBOOK.filter((ch) => ch.category === state.handbookFilter);
+    const readCount = OFFLINE_HANDBOOK.filter((c) => state.readChapters[c.id]).length;
 
     contentHtml = `
       <div class="card-subtle" style="margin-bottom:10px;font-size:13px;">
-        ✈️ <strong>100% Offline Ανάγνωσμα Αεροπλάνου:</strong> Όλα όσα θέλετε να ξέρετε για τη Βουδαπέστη (ιστορία, κρατήσεις, φιορίνια, νοοτροπία &amp; BudapestGO) αποθηκευμένα στο κινητό χωρίς ίντερνετ.
+        ✈️ <strong>100% Offline Βιβλίο Ταξιδιού (${readCount}/${OFFLINE_HANDBOOK.length} διαβασμένα · ~55′ ανάγνωση):</strong> Ιστορία, μενού, κρασιά, 6 γέφυρες, κυνήγι Kolodko, λουτρά, χριστουγεννιάτικα έθιμα, φιορίνια &amp; BudapestGO — χωρίς ίντερνετ!
       </div>
       <div class="pill-scroller" role="tablist" aria-label="Κεφάλαια οδηγού αεροπλάνου" style="margin-bottom:10px;">
         ${hbFilters
@@ -1344,7 +1367,7 @@ function renderGuideTab() {
           )
           .join('')}
       </div>
-      ${renderHandbookCards(filteredChapters)}
+      ${renderHandbookCards(filteredChapters, { expandAll: state.handbookFilter !== 'all' })}
     `;
   } else if (state.guideSubtab === 'coffee') {
     const list = Object.values(VENUES).filter((v) => v.category === 'coffee');
@@ -1393,7 +1416,7 @@ function renderGuideTab() {
 
   el.innerHTML = `
     <div class="search-box">
-      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου, ιστορίας (π.χ. φιορίνι, Δούναβης, σνίτσελ)..." value="${escapeHtml(state.guideQuery)}" />
+      <input type="search" class="search-input" id="guide-search" placeholder="Αναζήτηση μέρους, πιάτου, ιστορίας (π.χ. Kolodko, κρασί, γέφυρες, φιορίνι, Δούναβης)..." value="${escapeHtml(state.guideQuery)}" />
       ${state.guideQuery ? '<button type="button" class="search-clear" id="guide-search-clear" aria-label="Καθαρισμός">✕</button>' : ''}
     </div>
 
@@ -1450,6 +1473,18 @@ function renderGuideTab() {
     b.addEventListener('click', () => {
       state.handbookFilter = b.dataset.handbookFilter;
       renderGuideTab();
+    })
+  );
+
+  el.querySelectorAll('[data-chapter-read]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const id = b.dataset.chapterRead;
+      state.readChapters[id] = !state.readChapters[id];
+      writeJson(STORAGE.readChapters, state.readChapters);
+      const y = window.scrollY;
+      renderGuideTab();
+      window.scrollTo(0, y);
+      showToast(state.readChapters[id] ? 'Σημειώθηκε ως διαβασμένο ✓' : 'Αφαιρέθηκε η σήμανση ανάγνωσης');
     })
   );
 
@@ -1558,18 +1593,23 @@ function renderBookingsTab() {
         </div>
         <div style="padding-bottom:10px;border-bottom:1px solid var(--border);">
           <div style="font-weight:700;font-size:14px;">Πεμ 17/12 · 20:30 — Lánchíd Söröző</div>
-          <div style="font-size:13px;color:var(--muted);margin:3px 0 6px;">📌 Επιλεγμένη Pub Βούδας · απομένει κράτηση</div>
+          <div style="font-size:13px;color:var(--wine);font-weight:600;margin:3px 0 6px;">📌 Επιλεγμένη Pub Βούδας · απομένει κράτηση (Κουζίνα έως 22:00)</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="map-link-pill" href="tel:+3612143144">📞 +36 1 214 3144</a>
             <a class="map-link-pill" href="${escapeHtml(VENUES['lanchid-sorozo']?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
           </div>
         </div>
         <div style="padding-bottom:10px;border-bottom:1px solid var(--border);">
-          <div style="font-weight:700;font-size:14px;">Παρ 18/12 · 20:30 — Ουγγρική Ταβέρνα / Pub</div>
-          <div style="font-size:13px;color:var(--muted);margin:3px 0 0;">📌 Belvárosi Lugas / Paprika / Korhely / Stex Ház · απομένει κράτηση</div>
+          <div style="font-weight:700;font-size:14px;">Παρ 18/12 · 20:00 — Belvárosi Lugas Vendéglő</div>
+          <div style="font-size:13px;color:var(--ok);font-weight:600;margin:3px 0 6px;">✅ Επιβεβαιωμένη · 2 άτομα · Bajcsy-Zsilinszky út 15</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <a class="map-link-pill" href="tel:+3613025393">📞 +36 1 302 5393</a>
+            <a class="map-link-pill" href="${escapeHtml(VENUES['belvarosi-lugas']?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
+          </div>
         </div>
         <div>
           <div style="font-weight:700;font-size:14px;">Σαβ 19/12 · 20:30 — Pörc &amp; Prézli Étterem</div>
-          <div style="font-size:13px;color:var(--gold-strong);font-weight:600;margin:3px 0 6px;">⏳ Αίτημα εστάλη (DISH) · αναμονή επιβεβαίωσης</div>
+          <div style="font-size:13px;color:var(--ok);font-weight:600;margin:3px 0 6px;">✅ Επιβεβαιωμένη (DISH / Google) · 2 άτομα · Lázár u. 1</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;">
             <a class="map-link-pill" href="tel:+36707911961">📞 +36 70 791 1961</a>
             <a class="map-link-pill" href="${escapeHtml(VENUES['porc-es-prezli']?.mapsUrl || '#')}" target="_blank" rel="noopener noreferrer">📍 Maps ↗</a>
@@ -1691,6 +1731,13 @@ function renderBookingsTab() {
           <button type="button" class="btn-outline" style="min-height:40px;padding:6px 11px;" data-copy-vault="parkAroundCode">Αντιγραφή</button>
         </div>
       </div>
+      <div class="vault-field">
+        <label for="v-bkk">BudapestGO / BKK ID</label>
+        <div class="vault-input-row">
+          <input id="v-bkk" class="text-input" type="text" placeholder="Κωδικός BKK ID (προαιρετικό)..." value="${escapeHtml(state.vault.bkkId || '')}" />
+          <button type="button" class="btn-outline" style="min-height:40px;padding:6px 11px;" data-copy-vault="bkkId">Αντιγραφή</button>
+        </div>
+      </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
         <a class="btn-primary" style="flex:1;" href="https://drive.google.com/file/d/1DRm9MLZuYAaLoI6eSdzySxdFEL9lsPgl/view" target="_blank" rel="noopener noreferrer">📄 Άνοιγμα PDF Κρατήσεων στο Drive ↗</a>
         <button type="button" class="btn-outline" id="clear-vault">Καθαρισμός</button>
@@ -1745,7 +1792,8 @@ function renderBookingsTab() {
     'v-ryanair': 'ryanairPnr',
     'v-expedia': 'expediaId',
     'v-generali': 'generaliPolicy',
-    'v-parkaround': 'parkAroundCode'
+    'v-parkaround': 'parkAroundCode',
+    'v-bkk': 'bkkId'
   };
   Object.entries(vaultMap).forEach(([id, key]) => {
     const inp = document.getElementById(id);
@@ -1762,7 +1810,7 @@ function renderBookingsTab() {
   );
 
   document.getElementById('clear-vault').addEventListener('click', () => {
-    state.vault = { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '' };
+    state.vault = { aegeanPnr: '', ryanairPnr: '', expediaId: '', generaliPolicy: '', parkAroundCode: '', bkkId: '' };
     writeJson(STORAGE.vault, state.vault);
     renderBookingsTab();
     showToast('Τα τοπικά πεδία καθαρίστηκαν');
@@ -2049,7 +2097,7 @@ function syncInitialDinnerBookings() {
     const cur = next[d.nightId] || {};
     const opts = [d.primaryId, ...d.altIds];
     const hasValidChoice = opts.includes(cur.chosenId);
-    if (d.nightId === 'night1' || d.nightId === 'night4') {
+    if (d.nightId === 'night1' || d.nightId === 'night3' || d.nightId === 'night4') {
       next[d.nightId] = def;
     } else if (d.nightId === 'night2') {
       next[d.nightId] = {
@@ -2078,10 +2126,33 @@ function syncInitialDinnerBookings() {
   }
 }
 
+function syncInitialDeadlines() {
+  try {
+    if (localStorage.getItem(STORAGE.deadlinesSync)) return;
+  } catch {
+    return;
+  }
+  const next = { ...state.doneDeadlines };
+  if (next['dl-2']) {
+    next['dl-ryanair'] = true;
+  }
+  DEADLINES.forEach((d) => {
+    if (d.defaultDone) next[d.id] = true;
+  });
+  state.doneDeadlines = next;
+  writeJson(STORAGE.doneDeadlines, next);
+  try {
+    localStorage.setItem(STORAGE.deadlinesSync, '1');
+  } catch {
+    // ignore storage errors
+  }
+}
+
 // ---------- App Init & Global Listeners ----------
 function init() {
   applyTheme();
   syncInitialDinnerBookings();
+  syncInitialDeadlines();
   updateNetworkStatus();
 
   renderItineraryTab();
