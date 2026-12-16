@@ -272,10 +272,13 @@ function openVenueSheet(venueId) {
     'deak-100e',
     'buda-castle',
     'hadik-szatyor',
+    'rudas-baths',
     'andrassy',
     'heroes-square',
     'vajdahunyad',
     'house-of-music',
+    'decathlon-nyugati',
+    'westend-swimwear',
     'market-hall',
     'liberty-bridge'
   ].includes(v.id);

@@ -416,16 +416,16 @@ export const VENUES = {
   },
   'rudas-baths': {
     id: 'rudas-baths',
-    name: 'Ιαματικά Λουτρά Rudas (Μοναδικό Λουτρό)',
+    name: 'Ιαματικά Λουτρά Rudas (Μοναδικό Λουτρό · Σαβ)',
     shortName: 'Λουτρά Rudas',
     category: 'bath',
-    dayIds: ['day2'],
+    dayIds: ['day4'],
     rating: '4,4★',
     reviews: '18K+',
-    hours: 'Πεμ 06:00–20:00 (14 Δεκ–6 Ιαν ΜΙΚΤΟ όλη μέρα!)',
-    priceHint: '~26–32 € (tickets.rudasfurdo.hu)',
-    shortDesc: 'Το μοναδικό (προαιρετικό) λουτρό του ταξιδιού: οθωμανικό χαμάμ του 1550 & rooftop πισίνα 36°C πάνω από τον Δούναβη — δίπλα σε Plan B χωρίς μαγιό (Hadik / Várkert Bazár).',
-    insiderTip: '14 Δεκ–6 Ιαν το οθωμανικό λουτρό είναι ΜΙΚΤΟ όλη μέρα! Δεν έχετε μαγιό; Βρίσκετε εύκολα H&M / Calzedonia / Decathlon στη Váci utca (6′ από ξενοδοχείο) ή πάτε Plan B στο Hadik Kávéház (4′ με τραμ). Σαγιονάρες υποχρεωτικές (~4.200 HUF επί τόπου, πετσέτα ~6.900–9.900 HUF).',
+    hours: 'Σαβ 06:00–20:00 (14 Δεκ–6 Ιαν ΜΙΚΤΟ όλη μέρα · +Νυχτερινό 22:00–03:00)',
+    priceHint: '15.000–16.000 HUF (~38–41 €) · Καμπίνα +1.000 HUF',
+    shortDesc: 'Το μοναδικό (προαιρετικό) λουτρό του ταξιδιού — μεταφέρθηκε Σάββατο (8°–11°C, τελευταία γεμάτη μέρα για να μην ρισκάρετε κρύωμα!): οθωμανικό χαμάμ του 1550 & rooftop πισίνα 36°C πάνω από τον Δούναβη.',
+    insiderTip: '14 Δεκ–6 Ιαν είναι ΜΙΚΤΟ όλη μέρα! Αγοράστε μαγιό + υποχρεωτικές σαγιονάρες + πετσέτα την Παρ. σε Decathlon Nyugati / WestEnd (Arena, Oysho, Calzedonia). Anti-κρύωμα: καμπίνα (+1.000 HUF), εσωτερικός θόλος, σκούφος στην ταράτσα αν φυσάει, 100% στέγνωμα μαλλιών & 5′ Uber/λεωφ. 7/8E/110 για ξενοδοχείο!',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJvwc6eUjcQUcRevigwh1jDOM',
     lat: 47.48905,
     lng: 19.04785,
@@ -610,7 +610,7 @@ export const VENUES = {
     hours: '07:00–20:00',
     priceHint: '~30–35 € (+4 € καμπίνα)',
     shortDesc: 'Νεομπαρόκ παλάτι του 1913 στο Városliget (αφαιρέθηκε από το πρόγραμμα της Παρ. ώστε να κρατήσουμε ΜΟΝΟ 1 λουτρό το Rudas — στη θέση του μπήκε το Σπίτι Μουσικής).',
-    insiderTip: 'Στο πρόγραμμά μας κρατήσαμε μόνο 1 προαιρετικό λουτρό (Πεμ: Rudas). Την Παρασκευή στο Városliget βλέπετε αντ’ αυτού το Σπίτι Ουγγρικής Μουσικής.',
+    insiderTip: 'Στο πρόγραμμά μας κρατήσαμε μόνο 1 προαιρετικό λουτρό (Σαβ: Rudas). Την Παρασκευή στο Városliget βλέπετε αντ’ αυτού το Σπίτι Ουγγρικής Μουσικής.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Szechenyi+Thermal+Bath+Budapest',
     lat: 47.51865,
     lng: 19.08238,
@@ -1057,9 +1057,9 @@ export const VENUES = {
     rating: '4,5★',
     reviews: '2,8K',
     hours: 'Κυρ–Τετ 12:00–23:00 · Πεμ–Σαβ 12:00–00:00',
-    priceHint: '6–14 € · Χωρίς μαγιό!',
-    shortDesc: 'Ζεστό ιστορικό καφέ-μπαρ (1906) & καλλιτεχνικό Szatyor Bár στην Bartók Béla út 36, μόλις 4′ με τραμ από τα Λουτρά Rudas — ιδανικό Plan B αν δεν πάτε λουτρά.',
-    insiderTip: 'Χωρίς μαγιό & χωρίς άγχος: απολαύστε ζεστή σοκολάτα, καφέ, κρασί ή γκούλας στην πιο ζωντανή μποέμ λεωφόρο της Βούδας (Τραμ 47/49).',
+    priceHint: '6–14 € · Ζεστό Καφέ-Μπαρ',
+    shortDesc: 'Ζεστό ιστορικό καφέ-μπαρ (1906) & καλλιτεχνικό Szatyor Bár στην Bartók Béla út 36, μόλις 2′ από το KEG sörművház — ιδανική ζεστή στάση την ψυχρή Πέμπτη στη Βούδα.',
+    insiderTip: 'Απολαύστε ζεστή σοκολάτα, καφέ, κρασί ή γκούλας στην πιο ζωντανή μποέμ λεωφόρο της Βούδας (κι αν θέλετε μαγιό από νωρίς, το Allee Mall είναι 4′ πεζή!).',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hadik+Kavehaz+Bartok+Bela+ut+36+Budapest',
     lat: 47.47917,
     lng: 19.05111,
@@ -1224,6 +1224,40 @@ export const VENUES = {
     lat: 47.49980,
     lng: 19.06200,
     image: 'images/09-gozsdu-udvar.jpg'
+  },
+  'decathlon-nyugati': {
+    id: 'decathlon-nyugati',
+    name: 'Decathlon Nyugati Tér (Μαγιό & Σαγιονάρες)',
+    shortName: 'Decathlon Nyugati',
+    category: 'market',
+    dayIds: ['day3'],
+    rating: '4,3★',
+    reviews: '11,5K',
+    hours: 'Δευ–Σαβ 09:00–21:00 · Κυρ 10:00–18:00',
+    priceHint: 'Μαγιό 10–30 € · Σαγιονάρες 5–10 €',
+    shortDesc: 'Μεγάλο κεντρικό sport πολυκατάστημα (Nyugati tér 1–2, 2 στάσεις M3 από ξενοδοχείο / 7′ από Drop Shop) με ολόχρονο τμήμα κολύμβησης: τεράστια ποικιλία ανδρικών & γυναικείων μαγιό, σαγιονάρες & πετσέτες μικροϊνών!',
+    insiderTip: 'Τον Δεκέμβριο είναι η Νο1 σίγουρη επιλογή για μαγιό + υποχρεωτικές σαγιονάρες + ελαφριά πετσέτα σε 15′ (πολύ φθηνότερα από τις τιμές των λουτρών!).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Decathlon+Nyugati+ter+1-2+Budapest',
+    lat: 47.51065,
+    lng: 19.05625,
+    image: 'images/03-fashion-street.jpg'
+  },
+  'westend-swimwear': {
+    id: 'westend-swimwear',
+    name: 'WestEnd Mall (Arena · Oysho · Calzedonia · Sports Direct)',
+    shortName: 'WestEnd (Arena/Oysho)',
+    category: 'market',
+    dayIds: ['day3'],
+    rating: '4,2★',
+    reviews: '63K',
+    hours: 'Δευ–Σαβ 10:00–20:00/21:00 · Κυρ 10:00–18:00',
+    priceHint: '400 καταστήματα · Μεγάλη ποικιλία',
+    shortDesc: 'Ακριβώς δίπλα στο Decathlon Nyugati (Váci út 1–3, 1′ πεζή!): κατάστημα Arena (0. szint, ολόχρονη ποικιλία μαγιό), Oysho, Calzedonia, Tezenis, Triumph & Sports Direct/Hervis όλα κάτω από την ίδια στέγη.',
+    insiderTip: 'Ιδανικό συμπλήρωμα αν θέλετε πιο μοδάτα/στυλάτα γυναικεία ή ανδρικά μαγιό (Arena, Oysho, Calzedonia, Triumph) — μετά επιστρέφετε στο ξενοδοχείο σε 4′ με Μετρό M3!',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Westend+Shopping+Center+Vaci+ut+1-3+Budapest',
+    lat: 47.51315,
+    lng: 19.05915,
+    image: 'images/03-fashion-street.jpg'
   }
 };
 
@@ -1387,7 +1421,7 @@ export const DAYS = [
         category: 'market',
         title: 'Check-in & Περίπατος Vörösmarty / Fashion St. / Váci',
         description: 'Παραλαβή δωματίου (15:00), ζεστό ντύσιμο σε στρώσεις & βόλτα στις πρώτες χριστουγεννιάτικες αγορές με μεζεδάκι στο χέρι (Kolbász, Kürtőskalács, Forralt bor).',
-        tip: 'Φώτα από τις 16:00! Σε όλους τους πάγκους πληρώνετε ανέπαφα επιλέγοντας πάντα HUF.',
+        tip: 'Φώτα από τις 16:00! Σε όλους τους πάγκους πληρώνετε ανέπαφα επιλέγοντας πάντα HUF. (Αν περνάτε Fashion St. / Váci, υπάρχει και το Oysho Bécsi u. 5 & Calzedonia έως 21:00 — η κύρια μεγάλη ποικιλία μαγιό σε Decathlon/WestEnd είναι την Παρασκευή!)',
         venues: ['vorosmarty', 'fashion-street', 'vaci-utca']
       },
       {
@@ -1437,13 +1471,13 @@ export const DAYS = [
     dateIso: '2026-12-17',
     shortLabel: 'Ημ. 2 · Πεμ 17/12',
     chipLabel: 'Η2 · Πεμ 17',
-    title: 'Κάστρο Βούδας, Gellért & Λουτρά (ή Bartók Béla)',
+    title: 'Κάστρο Βούδας, Gellért & Μποέμ Bartók Béla',
     subtitle: 'Η πλευρά της Βούδας · Craft Μπίρα · 2ο Αργό Δείπνο',
     distanceKm: '~9,5 χλμ.',
     stepsApprox: '~13.300 βήματα',
     weatherSummary: '❄️ 3°–4°C (Πιο ψυχρή)',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Artizan+Budapest%7CSzechenyi+Chain+Bridge+Budapest%7CBuda+Castle+Budapest%7CFisherman%27s+Bastion+Budapest%7CBuda+Retesvar+Budapest%7CGarden+of+Philosophers+Budapest%7CKEG+Sormuvhaz+Budapest%7CRudas+Baths+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Artizan+Budapest%7CSzechenyi+Chain+Bridge+Budapest%7CBuda+Castle+Budapest%7CFisherman%27s+Bastion+Budapest%7CBuda+Retesvar+Budapest%7CGarden+of+Philosophers+Budapest%7CKEG+Sormuvhaz+Budapest%7CHadik+Kavehaz+Budapest%7CVarkert+Bazar+Budapest&travelmode=walking',
     photos: [
       { src: 'images/01-chain-bridge.jpg', caption: 'Αλυσιδωτή Γέφυρα & Κάστρο της Βούδας' },
       { src: 'images/04-fishermans-bastion.jpg', caption: 'Προμαχώνας των Ψαράδων & Ναός Ματθία' },
@@ -1504,12 +1538,12 @@ export const DAYS = [
       {
         id: 'd2-s6',
         time: '16:00 – 18:30',
-        duration: 'Μοναδικό Λουτρό ή Plan B',
-        category: 'bath',
-        title: 'Επιλογή Α: Λουτρά Rudas (Μοναδικό Λουτρό) ♨️ ή Επιλογή Β: Hadik / Várkert Bazár',
-        description: 'Επιλογή Α (μόνο 1 φορά στο ταξίδι): Χαλάρωση στο οθωμανικό χαμάμ Rudas (1550) & την αχνιστή πισίνα ταράτσας 36°C πάνω από τον Δούναβη. Επιλογή Β (χωρίς μαγιό, δίπλα!): Ζεστό κλασικό καφέ-μπαρ Hadik & Szatyor Bár στην αρτιστική Bartók Béla út (4′ με τραμ 47/49) + φωταγωγημένοι κήποι Várkert Bazár (έως 24:00, δωρεάν).',
-        tip: '14 Δεκ–6 Ιαν το Rudas είναι ΜΙΚΤΟ όλη μέρα! Δεν φέρατε μαγιό; Βρίσκετε εύκολα σε H&M / Calzedonia / Decathlon στη Váci utca & Fashion St. (6′ από ξενοδοχείο) πριν περάσετε Βούδα. Στο Rudas απαιτούνται σαγιονάρες (~4.200 HUF επί τόπου, πετσέτα ~6.900–9.900 HUF).',
-        venues: ['rudas-baths', 'hadik-szatyor', 'varkert-bazar']
+        duration: 'Καφέ, Βούδα & Κήποι',
+        category: 'sight',
+        title: 'Μποέμ Bartók Béla (Hadik / Szatyor) & Φωταγωγημένο Várkert Bazár',
+        description: 'Μεταφέραμε το λουτρό στο Σάββατο (πιο ήπιος καιρός 11°C & τελευταία γεμάτη μέρα, για να μην ρισκάρετε κρύωμα!). Την ψυχρή Πέμπτη (3–4°C) ζεσταθείτε στο ιστορικό Hadik Kávéház & Szatyor Bár (Bartók Béla út 36, 2′ από KEG!) και μετά κάντε ρομαντική βόλτα στους φωταγωγημένους κήπους Várkert Bazár (δωρεάν έως 24:00) μέχρι το δείπνο.',
+        tip: 'Αν θέλετε να κοιτάξετε μαγιό από νωρίς: το Allee Mall (Intersport, Calzedonia, Women’secret, Triumph — έως 21:00) είναι 4′ πεζή από το Hadik! Αλλιώς η μεγάλη στάση για μαγιό (Decathlon + WestEnd Arena) είναι αύριο Παρασκευή 16:15.',
+        venues: ['hadik-szatyor', 'varkert-bazar']
       },
       {
         id: 'd2-s7',
@@ -1538,13 +1572,13 @@ export const DAYS = [
     dateIso: '2026-12-18',
     shortLabel: 'Ημ. 3 · Παρ 18/12',
     chipLabel: 'Η3 · Παρ 18',
-    title: 'Κοινοβούλιο, Andrássy, Πάρκο & 7ο Διαμ.',
-    subtitle: 'Κλασική Πέστη · Σπίτι Μουσικής · Παραδοσιακό Ουγγρικό',
+    title: 'Κοινοβούλιο, Πάρκο, Αγορά Μαγιό & 7ο Διαμ.',
+    subtitle: 'Κλασική Πέστη · Σπίτι Μουσικής · Decathlon/WestEnd · Δείπνο',
     distanceKm: '~11,0 χλμ.',
     stepsApprox: '~15.500 βήματα',
     weatherSummary: '🌤️ 7°–9°C / 2°–5°C',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Madal+Cafe+Alkotmany+Budapest%7CShoes+on+the+Danube+Bank+Budapest%7CHungarian+Parliament+Building+Budapest%7CHungarian+State+Opera+Budapest%7CHeroes%27+Square+Budapest%7CVajdahunyad+Castle+Budapest%7CHouse+of+Music+Hungary+Budapest%7CGozsdu+Udvar+Budapest%7CKandallo+Pub+Budapest%7CBelvarosi+Lugas+Restaurant+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Madal+Cafe+Alkotmany+Budapest%7CShoes+on+the+Danube+Bank+Budapest%7CHungarian+Parliament+Building+Budapest%7CHungarian+State+Opera+Budapest%7CHeroes%27+Square+Budapest%7CVajdahunyad+Castle+Budapest%7CHouse+of+Music+Hungary+Budapest%7CDecathlon+Nyugati+Ter+Budapest%7CGozsdu+Udvar+Budapest%7CKandallo+Pub+Budapest%7CBelvarosi+Lugas+Restaurant+Budapest&travelmode=walking',
     photos: [
       { src: 'images/06-parliament.jpg', caption: 'Ουγγρικό Κοινοβούλιο στον Δούναβη' },
       { src: 'images/14-heroes-square.jpg', caption: 'Πλατεία Ηρώων & Λεωφόρος Andrássy' },
@@ -1596,13 +1630,24 @@ export const DAYS = [
       },
       {
         id: 'd3-s5',
-        time: '14:00 – 16:30',
+        time: '14:00 – 16:00',
         duration: 'Μουσική & Κρασί',
         category: 'sight',
         title: 'Σπίτι Ουγγρικής Μουσικής (Városliget) → M1 & Drop Shop Wine Bar',
         description: 'Βόλτα στο βραβευμένο Σπίτι Ουγγρικής Μουσικής (Sou Fujimoto) μέσα στο πάρκο Városliget (ελεύθερη είσοδος σε αίθριο & καφέ ή 10€ η έκθεση) — χωρίς 2ο λουτρό! Μετά επιστροφή με ιστορικό μετρό M1 προς το κέντρο για χαλαρό ποτήρι κρασί & πλατό στο Drop Shop Wine Bar (4,5★).',
         tip: 'Παρ 10:00–20:00 · Δείτε το εντυπωσιακό τρυπητό στέγαστρο στο Városliget, ζεσταθείτε στο καφέ του και γυρίστε άνετα με M1 προς κέντρο.',
         venues: ['house-of-music', 'drop-shop']
+      },
+      {
+        id: 'd3-s5b',
+        time: '16:15 – 17:45',
+        duration: 'Αγορά Μαγιό (Ποικιλία!)',
+        category: 'market',
+        title: 'Αγορά Μαγιό & Σαγιονάρες: Decathlon Nyugati & WestEnd (Arena / Oysho / Calzedonia)',
+        description: 'Η μεγαλύτερη χειμωνιάτικη ποικιλία μαγιό στη Βουδαπέστη (7′ πεζή από Drop Shop ή M3 στάση Nyugati!): ξεκινήστε από Decathlon Nyugati Tér (09:00–21:00) για ολόχρονο τμήμα κολύμβησης με δεκάδες ανδρικά & γυναικεία μαγιό, υποχρεωτικές σαγιονάρες (5–10 €) & πετσέτες μικροϊνών, και 1′ δίπλα στο WestEnd Mall για Arena (0. szint), Oysho, Calzedonia, Tezenis, Triumph & Sports Direct!',
+        tip: 'Τέλειο timing παραμονή του Σαββατιάτικου λουτρού! Μετά παίρνετε Μετρό M3 (μόλις 2 στάσεις = 4′ μέχρι Deák Ferenc tér) για να αφήσετε τις σακούλες στο ξενοδοχείο πριν το 7ο Διαμέρισμα.',
+        venues: ['decathlon-nyugati', 'westend-swimwear'],
+        actionLinks: [{ label: '🚇 BudapestGO (Μετρό M3 · 2 στάσεις!) ↗', url: 'budapestgo://launch', variant: 'bkk' }]
       },
       {
         id: 'd3-s6',
@@ -1641,16 +1686,17 @@ export const DAYS = [
     dateIso: '2026-12-19',
     shortLabel: 'Ημ. 4 · Σαβ 19/12',
     chipLabel: 'Η4 · Σαβ 19',
-    title: 'Κεντρική Αγορά, Στοές & Τελευταίες Αγορές',
-    subtitle: 'Ήπιος Καιρός · Όρθια Μεζεδάκια · 4ο Αργό Δείπνο',
+    title: 'Κεντρική Αγορά, Párisi Passage & Λουτρά Rudas (ή Αγορές)',
+    subtitle: 'Ήπιος Καιρός (11°C) · Μοναδικό Λουτρό ♨️ · 4ο Αργό Δείπνο',
     distanceKm: '~9,0 χλμ.',
     stepsApprox: '~12.600 βήματα',
     weatherSummary: '⛅ 8°–11°C / 4°–6°C',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Norma+Bakery+Kecskemeti+Budapest%7CCentral+Market+Hall+Budapest%7CLiberty+Bridge+Budapest%7CBelvarosi+Disznotoros+Karolyi+Budapest%7CParisi+Passage+Budapest%7CKadarka+Wine+Bar+Budapest%7CPorc+es+Prezli+Etterem+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Norma+Bakery+Kecskemeti+Budapest%7CCentral+Market+Hall+Budapest%7CLiberty+Bridge+Budapest%7CBelvarosi+Disznotoros+Karolyi+Budapest%7CParisi+Passage+Budapest%7CRudas+Baths+Budapest%7CPorc+es+Prezli+Etterem+Budapest&travelmode=walking',
     photos: [
       { src: 'images/10-market-hall.jpg', caption: 'Μεγάλη Κεντρική Αγορά (Σαβ έως 16:00)' },
       { src: 'images/11-parisi-udvar.jpg', caption: 'Κρυστάλλινος θόλος Párisi Passage' },
+      { src: 'images/05-gellert-liberty.jpg', caption: 'Λουτρά Rudas (Σαβ · μοναδικό προαιρετικό λουτρό)' },
       { src: 'images/13-hungarian-bistro.jpg', caption: 'Ζεστά ουγγρικά μπιστρό & κρασιά' }
     ],
     stops: [
@@ -1697,22 +1743,23 @@ export const DAYS = [
       },
       {
         id: 'd4-s5',
-        time: '14:15 – 17:15',
-        duration: 'Last Call Αγορές',
-        category: 'market',
-        title: 'Βόλτα στο Κέντρο, Városháza Park & Αγορές',
-        description: 'Χαλαρό περπάτημα στο Városháza Park (παγοδρόμιο 1.200 τ.μ.) και τελευταίες γιορτινές στάσεις για δώρα & φωτογραφίες.',
-        tip: 'Κρατήστε μια μικρή ομπρέλα στην τσάντα για το απόγευμα.',
-        venues: ['varoshaza-park', 'advent-bazilika']
+        time: '14:30 – 17:15',
+        duration: 'Μοναδικό Λουτρό ή Plan B',
+        category: 'bath',
+        title: 'Επιλογή Α: Λουτρά Rudas (Μοναδικό Λουτρό) ♨️ ή Επιλογή Β: Városháza Park & Αγορές',
+        description: 'Επιλογή Α (Σάββατο · ο πιο ήπιος καιρός 8°–11°C & τελευταία γεμάτη μέρα, για να μην ρισκάρετε κρύωμα!): περάστε 10′ από ξενοδοχείο να αφήσετε ψώνια & να πάρετε τα μαγιό (ή κατευθείαν 10′ απέναντι από Párisi Passage από τη Γέφυρα Ελισάβετ). Χαλάρωση στο εσωτερικό οθωμανικό χαμάμ Rudas (1550) & την rooftop πισίνα 36°C (Σαβ 06:00–20:00, ΜΙΚΤΟ όλη μέρα). Επιλογή Β (χωρίς μαγιό): χαλαρή βόλτα σε Városháza Park (παγοδρόμιο 1.200 τ.μ.) & Advent Bazilika για τελευταία δώρα.',
+        tip: '🛡️ Anti-κρύωμα tips: 1) Πάρτε ιδιωτική καμπίνα (+1.000 HUF) για ζεστό ντύσιμο, 2) Μείνετε κυρίως στις εσωτερικές πισίνες & φορέστε σκούφο στην ταράτσα αν φυσάει, 3) Στεγνώστε 100% τα μαλλιά μέσα & πάρτε 5′ Uber ή λεωφ. 7/8E/110/112 για επιστροφή ξενοδοχείο! Εισιτήριο Σαβ: 15.000–16.000 HUF (tickets.rudasfurdo.hu).',
+        venues: ['rudas-baths', 'varoshaza-park', 'advent-bazilika'],
+        actionLinks: [{ label: '🚇 BudapestGO (Λεωφ. 7/8E/110 για Rudas) ↗', url: 'budapestgo://launch', variant: 'bkk' }]
       },
       {
         id: 'd4-s6',
-        time: '17:30 – 18:15',
-        duration: '30–40′ Κρασί/Μπίρα',
+        time: '17:30 – 19:00',
+        duration: 'Ξεκούραση ή Ποτό',
         category: 'drink',
-        title: 'Kadarka Wine Bar, Élesztőház ή High Note SkyBar',
-        description: 'Επιλέγετε: ουγγρικά κρασιά στο Kadarka (4,5★), 20+ craft κάνουλες στο Élesztőház (4,5★) ή rooftop κοκτέιλ στο High Note SkyBar (4,4★, κράτηση).',
-        tip: 'Μετά επιστροφή στο ξενοδοχείο για φρεσκάρισμα πριν το αποχαιρετιστήριο βράδυ.',
+        title: 'Επιστροφή στα Ζεστά (μετά τα Λουτρά) — ή Kadarka / Élesztőház / High Note',
+        description: 'Αν πήγατε Rudas: επιστροφή κατευθείαν στο Mamaison VIBE για ζεστή ξεκούραση (μηδέν ρίσκο κρυώματος πριν το δείπνο!). Αν κάνατε το Plan B χωρίς λουτρά: 1 ποτό σε Kadarka Wine Bar (4,5★), Élesztőház (4,5★) ή High Note SkyBar (4,4★).',
+        tip: 'Στις 20:15 φεύγετε ξεκούραστοι πεζή (8′) για το αποχαιρετιστήριο δείπνο στο Pörc & Prézli!',
         venues: ['kadarka', 'elesztohaz', 'high-note']
       },
       {
@@ -1934,17 +1981,17 @@ export const SIGHTS_HISTORY = [
     title: 'Ιαματικά Λουτρά Rudas (Το Μοναδικό Προαιρετικό Λουτρό)',
     badge: '14 Δεκ–6 Ιαν: Μικτό Όλη Μέρα!',
     visitTime: '2–2,5 ώρες χαλάρωσης',
-    bookingBadge: 'Προαιρετικά (online ~22–30 €) — ή Plan B δίπλα',
+    bookingBadge: 'Προαιρετικά Σαβ (15.000–16.000 HUF) — ή Plan B δίπλα',
     image: 'images/05-gellert-liberty.jpg',
     venueId: 'rudas-baths',
-    venueIds: ['rudas-baths', 'hadik-szatyor', 'varkert-bazar'],
-    summary: 'Κολύμπι κάτω από οθωμανικό θόλο 475 ετών με ηλιαχτίδες από βιτρό και 36°C στην πισίνα ταράτσας — ή δίπλα στον δρόμο για ζεστό ποτό & περίπατο χωρίς μαγιό.',
+    venueIds: ['rudas-baths', 'decathlon-nyugati', 'westend-swimwear'],
+    summary: 'Κολύμπι Σάββατο απόγευμα (πιο ήπιος καιρός & τελευταία μέρα, χωρίς ρίσκο κρυώματος!) κάτω από οθωμανικό θόλο 475 ετών & 36°C στην ταράτσα — ή Plan B χωρίς μαγιό.',
     story: [
       'Ενώ τα διάσημα Λουτρά Gellért παραμένουν κλειστά για μεγάλη ανακαίνιση, τα Rudas (1550, επί πασά Σοκολού Μουσταφά) είναι η πιο αυθεντική οθωμανική εμπειρία της Ευρώπης. Πάνω σε 8 λίθινους κίονες στηρίζεται ο θόλος διαμέτρου 10 μέτρων με μικρούς χρωματιστούς φεγγίτες.',
-      'Δίπλα στο ιστορικό τμήμα των 6 ιαματικών πισινών (από 16°C παγωμένη μέχρι 42°C καυτή «Juventus»), η σύγχρονη πτέρυγα προσφέρει τη διάσημη θερμαινόμενη πισίνα ταράτσας στους 36°C με μπροστινό κάδρο τις γέφυρες. Κι αν τελικά δεν θέλετε λουτρό, 2′ δίπλα από το KEG σάς περιμένει η καλλιτεχνική λεωφόρος Bartók Béla (Hadik / Szatyor Bár) & οι φωτισμένοι Κήποι Várkert Bazár!'
+      'Δίπλα στο ιστορικό τμήμα των 6 ιαματικών πισινών (16°C–42°C, εσωτερικό χωρίς αέρα!), η σύγχρονη πτέρυγα προσφέρει τη διάσημη θερμαινόμενη πισίνα ταράτσας 36°C με κάδρο τις γέφυρες. Το βάλαμε Σάββατο (8°–11°C) και τελευταία γεμάτη μέρα ώστε να μην ρισκάρετε κρύωμα μέση-βδομάδας — κι αν δεν θέλετε λουτρό, απολαμβάνετε Városháza Park & τελευταίες αγορές.'
     ],
-    highlights: 'Την εορταστική περίοδο 14 Δεκεμβρίου–6 Ιανουαρίου ο ιστορικός οθωμανικός θόλος είναι ΜΙΚΤΟΣ όλη μέρα κάθε μέρα (ιδανική ώρα 16:00 για το σούρουπο στην ταράτσα!).',
-    bookingDetail: 'Προαιρετική κράτηση online στο tickets.rudasfurdo.hu. Δεν έχετε μαγιό μαζί; Μην αγοράσετε στα λουτρά (οι σαγιονάρες/πετσέτες εκεί κοστίζουν ακριβά) — βρείτε οικονομικά σε H&M / Calzedonia / Tezenis στη Váci utca / Fashion St. (4′ από το ξενοδοχείο!).'
+    highlights: '14 Δεκ–6 Ιαν το Rudas είναι ΜΙΚΤΟ όλη μέρα (Σαβ 06:00–20:00). Anti-κρύωμα: καμπίνα (+1.000 HUF), σκούφος στην ταράτσα αν φυσάει, καλό στέγνωμα μαλλιών μέσα & 5′ Uber/λεωφ. για το ξενοδοχείο!',
+    bookingDetail: 'Κλείστε All-in + Cabin (+1.000 HUF) στο tickets.rudasfurdo.hu. Για μεγάλη ποικιλία μαγιό, υποχρεωτικές σαγιονάρες & πετσέτες μικροϊνών (πολύ φθηνότερα από τα λουτρά), πηγαίνετε Παρασκευή 16:15 στο Decathlon Nyugati Tér & δίπλα στο WestEnd (Arena, Oysho, Calzedonia, Sports Direct)!'
   },
   {
     id: 'sh-parliament',
@@ -2105,7 +2152,7 @@ export const OFFLINE_HANDBOOK = [
         heading: '2. Οθωμανοί & Ιαματικά Νερά',
         paragraphs: [
           'Κάτω από το κέντρο της Βουδαπέστης τρέχουν πάνω από 120 ιαματικές πηγές πλούσιες σε ασβέστιο, μαγνήσιο και θείο. Οι Ρωμαίοι έχτισαν τα πρώτα λουτρά (Aquincum), αλλά οι Οθωμανοί (1541–1686) απογείωσαν την κουλτούρα του χαμάμ.',
-          'Το λουτρό Rudas που θα επισκεφτείτε την Πέμπτη στέκεται ακριβώς από το 1550: μπαίνετε σε θόλο του 16ου αιώνα και 20 μέτρα δίπλα χαλαρώνετε σε μοντέρνα πισίνα 36°C πάνω από τον Δούναβη.'
+          'Το λουτρό Rudas (προαιρετικά το Σάββατο) στέκεται ακριβώς από το 1550: μπαίνετε σε θόλο του 16ου αιώνα και 20 μέτρα δίπλα χαλαρώνετε σε μοντέρνα πισίνα 36°C πάνω από τον Δούναβη.'
         ]
       },
       {
@@ -2154,10 +2201,10 @@ export const OFFLINE_HANDBOOK = [
         tip: 'Τα εισιτήρια ~17 € (με ευρωπαϊκή ταυτότητα/διαβατήριο) τελειώνουν μέρες πριν. Απέξω + Παπούτσια Δούναβη είναι 100% δωρεάν.'
       },
       {
-        item: '♨️ Ιαματικά Λουτρά Rudas (Πέμπτη 16:00–18:30 — ή Plan B)',
-        needBooking: 'Προαιρετικά (1 λουτρό στο ταξίδι · 14 Δεκ–6 Ιαν ΜΙΚΤΟ όλη μέρα)',
+        item: '♨️ Ιαματικά Λουτρά Rudas (Σάββατο 14:30–17:15 — ή Plan B)',
+        needBooking: 'Προαιρετικά (1 λουτρό στο ταξίδι · 15.000–16.000 HUF · ΜΙΚΤΟ όλη μέρα)',
         duration: '2–2,5 ώρες',
-        tip: 'Πάρτε All-in Zone (tickets.rudasfurdo.hu). Δεν έχετε μαγιό; Αγοράστε οικονομικά σε H&M / Calzedonia (Váci utca, 4′ από ξενοδοχείο) — ή Επιλογή Β χωρίς μαγιό: Hadik/Szatyor στην Bartók Béla (2′ από KEG) + Várkert Bazár!'
+        tip: 'All-in + ιδιωτική καμπίνα (+1.000 HUF, tickets.rudasfurdo.hu). Αγορά μαγιό & σαγιονάρας την Παρ. σε Decathlon Nyugati + WestEnd (Arena/Oysho/Calzedonia) — ή Plan B χωρίς μαγιό: Városháza Park & Advent Bazilika!'
       },
       {
         item: '🎵 Σπίτι Ουγγρικής Μουσικής (Παρασκευή 14:00, Városliget)',
@@ -2500,7 +2547,7 @@ export const OFFLINE_HANDBOOK = [
       },
       {
         item: '🐀 Ο Αρουραίος-Σεφ «Lecsó»',
-        badge: 'Ημέρα 2 · Έξω από τα Λουτρά Rudas',
+        badge: 'Ημέρα 4 · Έξω από τα Λουτρά Rudas',
         tag: 'Πλατεία Döbrentei (βράχος/πεζούλι παράκαμψης)',
         tip: 'Ο Ρεμί από τον «Ρατατούη» με σπρέι γκράφιτι γράφει «Lecsó» (το παραδοσιακό ουγγρικό μπριάμ!).'
       },
@@ -2585,13 +2632,13 @@ export const OFFLINE_HANDBOOK = [
         heading: '1. Γιατί Η Πόλη Αχνίζει; Η Γεωλογία & Εθιμοτυπία των Λουτρών',
         paragraphs: [
           'Ακριβώς κάτω από την κοίτη του Δούναβη περνά ένα τεράστιο γεωλογικό ρήγμα που χωρίζει τους ασβεστολιθικούς λόφους της Βούδας από την πεδιάδα της Πέστης. Από εκεί αναβλύζουν καθημερινά ~70 εκατομμύρια λίτρα θερμού νερού (21°C έως 78°C) πλούσιου σε ασβέστιο, μαγνήσιο, θείο και μεταλλικά ιχνοστοιχεία.',
-          'Τι να ξέρετε αν επιλέξετε το μοναδικό (προαιρετικό) λουτρό του ταξιδιού (Rudas, Πέμπτη):'
+          'Τι να ξέρετε αν επιλέξετε το μοναδικό (προαιρετικό) λουτρό του ταξιδιού (Rudas, Σάββατο 14:30–17:15 — πιο ήπιος καιρός & τελευταία γεμάτη μέρα):'
         ]
       },
       {
         heading: '2. Οι 5 Κανόνες Εθιμοτυπίας για Άνετη Εμπειρία',
         paragraphs: [
-          '• Locker vs. Cabin: Το εισιτήριο με «Cabin» σάς δίνει δικό σας μικρό δωμάτιο-αποδυτήριο για να αλλάξετε ιδιωτικά και να αφήσετε παλτά — αξίζει τη μικρή διαφορά (περίπου +3–5 €) ειδικά τον χειμώνα!\n• Ηλεκτρονικό Βραχιολάκι (Karszalag): Αυτό είναι το «κλειδί» σας για την είσοδο και για το ντουλάπι/καμπίνα. Προσοχή μην το χάσετε μέσα στο νερό.\n• Σαγιονάρες ΥΠΟΧΡΕΩΤΙΚΕΣ: Από το 2025–2026 δεν επιτρέπεται να περπατάτε ξυπόλυτοι στους διαδρόμους (για ασφάλεια σε βρεγμένα μάρμαρα).\n• Χαμηλή Φωνή & Ενυδάτωση: Ιδίως κάτω από τον ιστορικό οθωμανικό θόλο του Rudas, οι ντόπιοι κρατούν ήσυχο, σχεδόν ιεροτελεστικό τόνο. Μην μένετε πάνω από 15–20′ συνεχόμενα στις πολύ καυτές πισίνες (40°C–42°C) — βγείτε για δροσερό νερό και ποτήρι νερό!\n• Μαγιό & Εναλλακτική: Δεν φέρατε μαγιό; Βρίσκετε εύκολα & οικονομικά σε H&M / Calzedonia / Decathlon στη Váci utca (4′–6′ από ξενοδοχείο) — αλλιώς πηγαίνετε δίπλα στο Plan B χωρίς μαγιό (Hadik / Szatyor Bár & Várkert Bazár). Το Rudas είναι ήρεμο ενήλικο σπα (14+ ετών) και 14 Δεκ–6 Ιαν είναι ΜΙΚΤΟ όλη μέρα!'
+          '• Locker vs. Cabin: Το εισιτήριο με «Cabin» σάς δίνει δικό σας μικρό δωμάτιο-αποδυτήριο για να αλλάξετε ιδιωτικά και να αφήσετε παλτά — αξίζει τη μικρή διαφορά (περίπου +3–5 €) ειδικά τον χειμώνα!\n• Ηλεκτρονικό Βραχιολάκι (Karszalag): Αυτό είναι το «κλειδί» σας για την είσοδο και για το ντουλάπι/καμπίνα. Προσοχή μην το χάσετε μέσα στο νερό.\n• Σαγιονάρες ΥΠΟΧΡΕΩΤΙΚΕΣ: Από το 2025–2026 δεν επιτρέπεται να περπατάτε ξυπόλυτοι στους διαδρόμους (για ασφάλεια σε βρεγμένα μάρμαρα).\n• Χαμηλή Φωνή & Ενυδάτωση: Ιδίως κάτω από τον ιστορικό οθωμανικό θόλο του Rudas, οι ντόπιοι κρατούν ήσυχο, σχεδόν ιεροτελεστικό τόνο. Μην μένετε πάνω από 15–20′ συνεχόμενα στις πολύ καυτές πισίνες (40°C–42°C) — βγείτε για δροσερό νερό και ποτήρι νερό!\n• Μαγιό, Anti-Κρύωμα & Εναλλακτική: Μεγάλη χειμωνιάτικη ποικιλία σε Decathlon Nyugati Tér + WestEnd (Arena, Oysho, Calzedonia, Sports Direct — Παρ 16:15, 2 στάσεις M3!) για μαγιό, υποχρεωτικές σαγιονάρες & πετσέτα μικροϊνών. Για να μην κρυώσετε: πάρτε ιδιωτική καμπίνα (+1.000 HUF), μείνετε κυρίως στον εσωτερικό οθωμανικό θόλο, φορέστε σκούφο στην ταράτσα αν φυσάει, στεγνώστε 100% μαλλιά μέσα & γυρίστε με 5′ Uber/λεωφορείο στο ξενοδοχείο! Χωρίς λουτρό → Plan B Városháza Park & Αγορές. Το Rudas (14+) είναι ΜΙΚΤΟ όλη μέρα 14 Δεκ–6 Ιαν!'
         ]
       },
       {
@@ -2684,7 +2731,7 @@ export const HUNGARIAN_PUBS_CATALOG = [
     tags: ['pub', 'late', 'near'],
     dishes: ['🍖 Κότσι (Csülök)', '🍲 Γκούλας', '🥩 Σνίτσελ', '🌭 Λουκάνικα', '🍺 Βαρελίσια Μπίρα', '🍷 Ουγγρικό Κρασί'],
     desc: 'Αυθεντική, ζεστή ξύλινη ουγγρική μπυραρία-pub στη βάση της Γέφυρας Αλυσίδων με τεράστιες μερίδες, τραγανό κότσι, σνίτσελ, σούπα γκούλας & παγωμένη βαρελίσια μπίρα.',
-    tip: 'Η κλειδωμένη επιλογή σας για Πέμπτη βράδυ (20:30) μετά τα Λουτρά Rudas (ή τη βόλτα σε Hadik / Várkert Bazár) — επιστροφή σε 5′ πεζή πάνω από τη γέφυρα.',
+    tip: 'Η κλειδωμένη επιλογή σας για Πέμπτη βράδυ (20:30) μετά τη βόλτα στη Βούδα (Hadik / Várkert Bazár) — επιστροφή σε 5′ πεζή πάνω από τη γέφυρα.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lanchid+Sorozo+Fo+utca+4+Budapest'
   },
   {
@@ -2984,7 +3031,7 @@ export const DEADLINES = [
     id: 'dl-dinners',
     when: 'Τρίτη 15/12 (Απόψε)',
     title: 'Τελευταία Κράτηση Βραδινού: Lánchíd Söröző (3/4 ✓!)',
-    detail: '✓ Επιβεβαιωμένα: VígVarjú (Τετ 20:30), Belvárosi Lugas (Παρ 20:00) & Pörc & Prézli (Σαβ 20:30). Απομένει μόνο το Lánchíd Söröző (Πεμ 20:30 · +36 1 214 3144 · κουζίνα έως 22:00), συν προαιρετικά Κρουαζιέρα Τετάρτης & Λουτρά Rudas (Πεμ).',
+    detail: '✓ Επιβεβαιωμένα: VígVarjú (Τετ 20:30), Belvárosi Lugas (Παρ 20:00) & Pörc & Prézli (Σαβ 20:30). Απομένει μόνο το Lánchíd Söröző (Πεμ 20:30 · +36 1 214 3144 · κουζίνα έως 22:00), συν προαιρετικά Κρουαζιέρα Τετάρτης & Λουτρά Rudas (Σαβ).',
     urgent: true
   },
   {
@@ -3068,7 +3115,7 @@ export const PACKING_LIST = [
   { id: 'pk-2', text: 'Ζεστό μπουφάν, κασκόλ, σκούφος & γάντια' },
   { id: 'pk-3', text: 'Αδιάβροχα & άνετα παπούτσια περπατήματος (~40 χλμ.)' },
   { id: 'pk-4', text: 'Μικρή ομπρέλα / αδιάβροχο (για Σάββατο & Κυριακή)' },
-  { id: 'pk-5', text: 'Αν αποφασίσετε Λουτρά Rudas (Πεμ, προαιρετικά): μαγιό & σαγιονάρες — ή αγορά οικονομικά σε H&M / Calzedonia στη Váci utca (4′ από ξενοδοχείο)' },
+  { id: 'pk-5', text: 'Αν αποφασίσετε Λουτρά Rudas (Σάββατο, προαιρετικά): αγορά μαγιό, σαγιονάρας & πετσέτας μικροϊνών την Παρ. σε Decathlon Nyugati & WestEnd (Arena/Oysho/Calzedonia) — σκούφος για την ταράτσα!' },
   { id: 'pk-6', text: 'Power banks (έως 2 τεμ., ≤100Wh — μόνο κάτω από το κάθισμα στη Ryanair)' },
   { id: 'pk-7', text: 'Ταυτότητα / Διαβατήριο, κάρτα Revolut/Apple Pay & Ευρωπαϊκή Κάρτα Ασφάλισης' },
   { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Uber (με συνδεδεμένη κάρτα), Ryanair App, ParkAround, BudapestGO, Google Maps (+ Bolt ως backup)' }
