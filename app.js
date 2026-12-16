@@ -62,6 +62,7 @@ const state = {
   guideQuery: '',
   pubFilter: 'all',
   handbookFilter: 'all',
+  drinkFilter: 'all',
   theme: localStorage.getItem(STORAGE.theme) || 'light',
   doneStops: readJson(STORAGE.doneStops, {}),
   doneDeadlines: readJson(STORAGE.doneDeadlines, {}),
@@ -270,10 +271,11 @@ function openVenueSheet(venueId) {
   const showBkkBtn = [
     'deak-100e',
     'buda-castle',
+    'hadik-szatyor',
     'andrassy',
     'heroes-square',
     'vajdahunyad',
-    'szechenyi-baths',
+    'house-of-music',
     'market-hall',
     'liberty-bridge'
   ].includes(v.id);
@@ -1014,7 +1016,7 @@ function renderGuideTab() {
     { id: 'handbook', label: '📖 Οδηγός Αεροπλάνου' },
     { id: 'sights', label: '🏛️ Αξιοθέατα & Ιστορία' },
     { id: 'coffee', label: '☕ Καφέ & Φούρνοι' },
-    { id: 'drinks', label: '🍺 Μπίρα & Μεζέδες' },
+    { id: 'drinks', label: '🍸 Μπαράκια (01:00+) & Κρασί' },
     { id: 'markets', label: '🎄 Αγορές & Φαγητό' }
   ];
 
@@ -1378,10 +1380,16 @@ function renderGuideTab() {
       ${renderVenueCards(list)}
     `;
   } else if (state.guideSubtab === 'drinks') {
-    const list = Object.values(VENUES).filter((v) => v.category === 'drink');
+    const allDrinks = Object.values(VENUES).filter((v) => v.category === 'drink' || v.lateNight);
+    const lateCount = allDrinks.filter((v) => v.lateNight).length;
+    const list = state.drinkFilter === 'late' ? allDrinks.filter((v) => v.lateNight) : allDrinks;
     contentHtml = `
-      <div class="card-subtle" style="margin-bottom:12px;font-size:13px;">
-        🍺 Στάσεις 30–40′ μέσα στη μέρα ή νωρίς το βράδυ για craft μπίρα, ουγγρικά κρασιά &amp; αυθεντικά μεζεδάκια.
+      <div class="card-subtle" style="margin-bottom:10px;font-size:13px;">
+        🍸 <strong>Μπαράκια, Κοκτέιλ, Κρασί &amp; Μετά το Δείπνο (Έως 01:00–04:00!):</strong> Επαληθευμένα στέκια 5–15′ από το ξενοδοχείο — πατήστε το φίλτρο «🌙 01:00+» για ποτό αργά μετά το φαγητό.
+      </div>
+      <div class="pill-scroller" role="tablist" aria-label="Φίλτρο ωραρίου μπαρ" style="margin-bottom:10px;">
+        <button type="button" class="pill-btn ${state.drinkFilter === 'all' ? 'active' : ''}" data-drink-filter="all">Όλα (${allDrinks.length})</button>
+        <button type="button" class="pill-btn ${state.drinkFilter === 'late' ? 'active' : ''}" data-drink-filter="late">🌙 Μετά το Δείπνο · Έως 01:00+ (${lateCount})</button>
       </div>
       ${renderVenueCards(list)}
     `;
@@ -1465,6 +1473,13 @@ function renderGuideTab() {
   el.querySelectorAll('[data-pub-filter]').forEach((b) =>
     b.addEventListener('click', () => {
       state.pubFilter = b.dataset.pubFilter;
+      renderGuideTab();
+    })
+  );
+
+  el.querySelectorAll('[data-drink-filter]').forEach((b) =>
+    b.addEventListener('click', () => {
+      state.drinkFilter = b.dataset.drinkFilter;
       renderGuideTab();
     })
   );

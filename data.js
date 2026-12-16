@@ -416,16 +416,16 @@ export const VENUES = {
   },
   'rudas-baths': {
     id: 'rudas-baths',
-    name: 'Ιαματικά Λουτρά Rudas',
+    name: 'Ιαματικά Λουτρά Rudas (Μοναδικό Λουτρό)',
     shortName: 'Λουτρά Rudas',
     category: 'bath',
     dayIds: ['day2'],
     rating: '4,4★',
     reviews: '18K+',
-    hours: 'Πεμ 06:00–20:00 (μικτό 11:00–20:00)',
+    hours: 'Πεμ 06:00–20:00 (14 Δεκ–6 Ιαν ΜΙΚΤΟ όλη μέρα!)',
     priceHint: '~26–32 € (tickets.rudasfurdo.hu)',
-    shortDesc: 'Οθωμανικό χαμάμ του 1550 με οκταγωνική πισίνα και πανοραμική rooftop πισίνα στους 36°C πάνω από τον Δούναβη.',
-    insiderTip: 'Την Πέμπτη το ιστορικό τουρκικό τμήμα είναι μικτό για ζευγάρια 11:00–20:00! Πάρτε μαγιό, σαγιονάρες & πετσέτα.',
+    shortDesc: 'Το μοναδικό (προαιρετικό) λουτρό του ταξιδιού: οθωμανικό χαμάμ του 1550 & rooftop πισίνα 36°C πάνω από τον Δούναβη — δίπλα σε Plan B χωρίς μαγιό (Hadik / Várkert Bazár).',
+    insiderTip: '14 Δεκ–6 Ιαν το οθωμανικό λουτρό είναι ΜΙΚΤΟ όλη μέρα! Δεν έχετε μαγιό; Βρίσκετε εύκολα H&M / Calzedonia / Decathlon στη Váci utca (6′ από ξενοδοχείο) ή πάτε Plan B στο Hadik Kávéház (4′ με τραμ). Σαγιονάρες υποχρεωτικές (~4.200 HUF επί τόπου, πετσέτα ~6.900–9.900 HUF).',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJvwc6eUjcQUcRevigwh1jDOM',
     lat: 47.48905,
     lng: 19.04785,
@@ -604,13 +604,13 @@ export const VENUES = {
     name: 'Ιαματικά Λουτρά Széchenyi',
     shortName: 'Λουτρά Széchenyi',
     category: 'bath',
-    dayIds: ['day3'],
+    dayIds: [],
     rating: '4,4★',
     reviews: '65K+',
     hours: '07:00–20:00',
     priceHint: '~30–35 € (+4 € καμπίνα)',
-    shortDesc: 'Νεομπαρόκ παλάτι του 1913 με 3 εξωτερικές πισίνες (30–38°C) στον ατμό του δειλινού και 15 εσωτερικές.',
-    insiderTip: 'Κλείστε online για γρήγορη είσοδο με cabin. Αν προτιμάτε να μην κάνετε 2ο λουτρό, επιστρέψτε κέντρο για κρασί στο Drop Shop.',
+    shortDesc: 'Νεομπαρόκ παλάτι του 1913 στο Városliget (αφαιρέθηκε από το πρόγραμμα της Παρ. ώστε να κρατήσουμε ΜΟΝΟ 1 λουτρό το Rudas — στη θέση του μπήκε το Σπίτι Μουσικής).',
+    insiderTip: 'Στο πρόγραμμά μας κρατήσαμε μόνο 1 προαιρετικό λουτρό (Πεμ: Rudas). Την Παρασκευή στο Városliget βλέπετε αντ’ αυτού το Σπίτι Ουγγρικής Μουσικής.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Szechenyi+Thermal+Bath+Budapest',
     lat: 47.51865,
     lng: 19.08238,
@@ -627,7 +627,7 @@ export const VENUES = {
     hours: '11:00–23:00',
     priceHint: 'Ποτήρι & πλατό ~10–18 €',
     shortDesc: 'Κομψό, ποιοτικό wine bar ντόπιων κοντά στο Κοινοβούλιο με σπάνιες ετικέτες σε ποτήρι και πλατό τυριών/αλλαντικών.',
-    insiderTip: 'Ιδανική 30′ στάση την Παρασκευή απόγευμα αν παραλείψετε τα Λουτρά Széchenyi.',
+    insiderTip: 'Ιδανική 30′ στάση την Παρασκευή απόγευμα μετά το Σπίτι Ουγγρικής Μουσικής & τη διαδρομή με το ιστορικό μετρό M1.',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJz-aCnw_cQUcRGdbbMrkn8VI',
     lat: 47.51120,
     lng: 19.04845
@@ -686,13 +686,14 @@ export const VENUES = {
     name: 'Szimpla Kert',
     shortName: 'Szimpla Kert',
     category: 'drink',
+    lateNight: true,
     dayIds: ['day3'],
     rating: '4,6★',
     reviews: '48K+',
-    hours: '15:00–04:00',
+    hours: 'Δευ–Παρ 15:00–04:00 · Σαβ 12:00–04:00',
     priceHint: 'Ποτό / μπίρα 4–7 €',
     shortDesc: 'Το πρώτο και πιο εμβληματικό ruin bar της Ευρώπης — τουριστικό μεν, αλλά μοναδικό θέαμα για 1 ποτό.',
-    insiderTip: 'Ιδανικό για 1 γρήγορη μπίρα (30′) στις 19:45 πριν το ουγγρικό βραδινό της Παρασκευής.',
+    insiderTip: 'Ιδανικό είτε για 1 γρήγορη μπίρα στις 19:45 είτε αργά το βράδυ της Παρασκευής μετά το Belvárosi Lugas (ανοιχτό έως 04:00!).',
     mapsUrl: 'https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ5Q3SoELcQUcRpB0x-9NCdyY',
     lat: 47.49695,
     lng: 19.06335
@@ -984,13 +985,14 @@ export const VENUES = {
     name: 'Spíler BistroPub (Gozsdu)',
     shortName: 'Spíler BistroPub',
     category: 'dinner-alt',
-    dayIds: ['day4'],
+    lateNight: true,
+    dayIds: ['day3', 'day4'],
     rating: '4,5★',
     reviews: '14K',
-    hours: 'Σαβ 11:30–01:00',
-    priceHint: 'Ζωηρό Gastropub (έως 01:00)',
+    hours: 'Καθημερινά 11:30–01:30',
+    priceHint: 'Ζωηρό Gastropub (έως 01:30)',
     shortDesc: 'Ζεστό, ζωηρό gastropub στην είσοδο της Gozsdu Udvar με craft μπίρες, ουγγρικά κρασιά, BBQ ribs, burgers & pub πιάτα.',
-    insiderTip: 'Εξαιρετικό αν το Σάββατο θέλετε pub ατμόσφαιρα και αργό ωράριο (έως 01:00).',
+    insiderTip: 'Εξαιρετικό Παρασκευή ή Σάββατο βράδυ για ποτό, craft μπίρα ή φαγητό αργά (έως 01:30, 8′ από ξενοδοχείο).',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Spiler+BistroPub+Kiraly+utca+13+Budapest',
     lat: 47.49875,
     lng: 19.05865,
@@ -1045,6 +1047,183 @@ export const VENUES = {
     lat: 47.50230,
     lng: 19.05545,
     image: 'images/15-kurtos-forralt.jpg'
+  },
+  'hadik-szatyor': {
+    id: 'hadik-szatyor',
+    name: 'Hadik Kávéház & Szatyor Bár',
+    shortName: 'Hadik / Szatyor',
+    category: 'coffee',
+    dayIds: ['day2'],
+    rating: '4,5★',
+    reviews: '2,8K',
+    hours: 'Κυρ–Τετ 12:00–23:00 · Πεμ–Σαβ 12:00–00:00',
+    priceHint: '6–14 € · Χωρίς μαγιό!',
+    shortDesc: 'Ζεστό ιστορικό καφέ-μπαρ (1906) & καλλιτεχνικό Szatyor Bár στην Bartók Béla út 36, μόλις 4′ με τραμ από τα Λουτρά Rudas — ιδανικό Plan B αν δεν πάτε λουτρά.',
+    insiderTip: 'Χωρίς μαγιό & χωρίς άγχος: απολαύστε ζεστή σοκολάτα, καφέ, κρασί ή γκούλας στην πιο ζωντανή μποέμ λεωφόρο της Βούδας (Τραμ 47/49).',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hadik+Kavehaz+Bartok+Bela+ut+36+Budapest',
+    lat: 47.47917,
+    lng: 19.05111,
+    image: 'images/12-new-york-cafe.jpg'
+  },
+  'varkert-bazar': {
+    id: 'varkert-bazar',
+    name: 'Várkert Bazár (Κήποι Κάστρου)',
+    shortName: 'Várkert Bazár',
+    category: 'sight',
+    dayIds: ['day2'],
+    rating: '4,6★',
+    reviews: '10K',
+    hours: 'Καθημερινά 06:00–24:00 (Δωρεάν)',
+    priceHint: 'Δωρεάν περίπατος',
+    shortDesc: 'Νεοαναγεννησιακές στοές, πανοραμικές βεράντες και φωταγωγημένοι κήποι κάτω από το Κάστρο Βούδας, 5′ πεζή βόρεια από το Rudas.',
+    insiderTip: 'Μπαίνετε ελεύθερα έως τα μεσάνυχτα — πανέμορφη ρομαντική περατζάδα δίπλα στον Δούναβη πριν πάτε για δείπνο στο Lánchíd Söröző.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Varkert+Bazar+Ybl+Miklos+ter+2-6+Budapest',
+    lat: 47.49333,
+    lng: 19.04333,
+    image: 'images/05-gellert-liberty.jpg'
+  },
+  'house-of-music': {
+    id: 'house-of-music',
+    name: 'Σπίτι Ουγγρικής Μουσικής (House of Music)',
+    shortName: 'Σπίτι Μουσικής',
+    category: 'sight',
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '12K',
+    hours: 'Παρ–Σαβ 10:00–20:00 · Τρι–Πεμ/Κυρ 10:00–18:00',
+    priceHint: 'Αίθριο/Καφέ Δωρεάν · Έκθεση ~10 €',
+    shortDesc: 'Βραβευμένο αρχιτεκτονικό στολίδι του Sou Fujimoto μέσα στα δέντρα του Városliget, ακριβώς δίπλα στη λίμνη & το Κάστρο Vajdahunyad (αντί για 2ο λουτρό!).',
+    insiderTip: 'Μπορείτε να μπείτε ελεύθερα για καφέ κάτω από το τρυπητό στέγαστρο με τις 100 φωτεινές τρύπες ή να δείτε τη διαδραστική έκθεση ήχου με ακουστικά.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=House+of+Music+Hungary+Olof+Palme+setany+3+Budapest',
+    lat: 47.51264,
+    lng: 19.08186,
+    image: 'images/07-vajdahunyad.jpg'
+  },
+  'blue-fox': {
+    id: 'blue-fox',
+    name: 'Blue Fox The Bar (Kempinski)',
+    shortName: 'Blue Fox Bar',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day1', 'day2', 'day4'],
+    rating: '4,6★',
+    reviews: '579',
+    hours: 'Καθημερινά 17:30–01:00',
+    priceHint: '14–19 € / κοκτέιλ',
+    shortDesc: 'Κομψό, χαλαρό μπαρ στο Kempinski (Erzsébet tér 7–8), μόλις 4′–5′ πεζή από το Mamaison VIBE — ανοιχτό κάθε βράδυ έως 01:00 με DJ/live μουσική.',
+    insiderTip: 'Το πιο εύκολο «τελευταίο ποτό» δίπλα στο ξενοδοχείο χωρίς περπάτημα. Παρ DJ & Σαβ λάτιν λάιβ μπάντα · άνετο smart-casual.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Blue+Fox+The+Bar+Erzsebet+ter+7-8+Budapest',
+    lat: 47.49713,
+    lng: 19.05227,
+    image: 'images/16-modern-restaurant.jpg'
+  },
+  'boutiq-bar': {
+    id: 'boutiq-bar',
+    name: "Boutiq'Bar (World's Best Bars)",
+    shortName: "Boutiq'Bar",
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day2', 'day3'],
+    rating: '4,7★',
+    reviews: '1,5K',
+    hours: 'Τετ έως 00:00 · Πεμ 18:00–01:00 · Παρ–Σαβ 18:00–02:00',
+    priceHint: '11–14 € / κοκτέιλ',
+    shortDesc: 'Θρυλικό craft κοκτέιλ μπαρ (Paulay Ede u. 5, Top 50 World Bars) μόλις 3′ από το Belvárosi Lugas & 8′ από το ξενοδοχείο.',
+    insiderTip: 'Πέμπτη ανοιχτό έως 01:00, Παρασκευή–Σάββατο έως 02:00! Προσφέρουν ζεστό ποπκόρν & κορυφαία κλασικά/signature κοκτέιλ.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Boutiq+Bar+Paulay+Ede+utca+5+Budapest',
+    lat: 47.49965,
+    lng: 19.05585,
+    image: 'images/09-gozsdu-udvar.jpg'
+  },
+  'warm-up-bar': {
+    id: 'warm-up-bar',
+    name: 'Warm Up Cocktail Bar',
+    shortName: 'Warm Up Bar',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day1', 'day4'],
+    rating: '4,8★',
+    reviews: '2,6K',
+    hours: 'Κυρ–Τετ 18:00–01:00 · Πεμ–Σαβ 18:00–02:00',
+    priceHint: '10–13 € / κοκτέιλ',
+    shortDesc: 'Ατμοσφαιρικό κοκτέιλ μπαρ χωρίς μενού (Nagy Diófa u. 26, 14′ από ξενοδοχείο) — λες τι ποτό & γεύσεις αγαπάς και σου φτιάχνουν bespoke κοκτέιλ.',
+    insiderTip: 'Ανοιχτό ΚΑΙ την Τετάρτη έως 01:00 & Παρ–Σαβ έως 02:00! Πολύ φιλικοί bartenders χωρίς στημένο dress code.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Warm+Up+Cocktail+Bar+Nagy+Diofa+utca+26+Budapest',
+    lat: 47.49806,
+    lng: 19.06472,
+    image: 'images/09-gozsdu-udvar.jpg'
+  },
+  'hotsy-totsy': {
+    id: 'hotsy-totsy',
+    name: 'Hotsy Totsy Budapest (Speakeasy)',
+    shortName: 'Hotsy Totsy',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day2', 'day4'],
+    rating: '4,7★',
+    reviews: '2,1K',
+    hours: 'Κυρ–Τετ έως 00:00 · Πεμ–Σαβ 18:00–02:00',
+    priceHint: '11–14 € / κοκτέιλ',
+    shortDesc: 'Ζεστό speakeasy 1920s σε τούβλινο υπόγειο (Síp u. 24, 12′ από ξενοδοχείο) κάτω από κουρείο — μόνο καθιστοί επισκέπτες, χαλαρή τζαζ/vintage διάθεση.',
+    insiderTip: 'Πέμπτη–Σάββατο ανοιχτό έως 02:00! Τέλεια barrel-aged Negroni, Old Fashioned & ουίσκι.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotsy+Totsy+Budapest+Sip+utca+24',
+    lat: 47.49790,
+    lng: 19.06160,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  'goodspirit-bar': {
+    id: 'goodspirit-bar',
+    name: 'GoodSpirit Whisky & Cocktail Bar',
+    shortName: 'GoodSpirit Bar',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day3'],
+    rating: '4,8★',
+    reviews: '2,6K',
+    hours: 'Δευ–Πεμ έως 00:00 · Παρ–Σαβ 17:00–01:00',
+    priceHint: '11–16 € / ποτό',
+    shortDesc: 'Κορυφαίο whisky & cocktail lounge (Veres Pálné u. 7, 11′ από ξενοδοχείο) με 500+ ετικέτες ουίσκι, ρούμι, τζιν & κλασικά κοκτέιλ σε ήρεμη, ζεστή σάλα.',
+    insiderTip: 'Παρασκευή & Σάββατο ανοιχτό έως 01:00 — ιδανικό αν θέλετε εξαιρετικό ουίσκι ή κοκτέιλ χωρίς δυνατή μουσική.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=GoodSpirit+Whisky+Cocktail+Bar+Veres+Palne+utca+7+Budapest',
+    lat: 47.49220,
+    lng: 19.05480,
+    image: 'images/13-hungarian-bistro.jpg'
+  },
+  'bar-360': {
+    id: 'bar-360',
+    name: '360 Bar (Heated Igloos)',
+    shortName: '360 Bar',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day4'],
+    rating: '4,4★',
+    reviews: '8,6K',
+    hours: 'Κυρ–Τετ έως 00:00 · Πεμ–Σαβ 14:00–02:00',
+    priceHint: '12–15 € / ποτό',
+    shortDesc: 'Πανοραμικό rooftop μπαρ στην κορυφή του Párisi Nagy Áruház (Andrássy út 39, 5′ από Pörc & Prézli / 14′ από ξενοδοχείο) με θερμαινόμενα γυάλινα ιγκλού τον χειμώνα!',
+    insiderTip: 'Πέμπτη–Σάββατο ανοιχτό έως 02:00! Είσοδος rooftop ~1.000 HUF (Πεμ–Κυρ) · υπέροχη νυχτερινή θέα Basilica & Βουδαπέστη.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=360+Bar+Andrassy+ut+39+Budapest',
+    lat: 47.50361,
+    lng: 19.06139,
+    image: 'images/14-heroes-square.jpg'
+  },
+  kisuzem: {
+    id: 'kisuzem',
+    name: 'Kisüzem (Artistic Pub & Wine)',
+    shortName: 'Kisüzem',
+    category: 'drink',
+    lateNight: true,
+    dayIds: ['day1'],
+    rating: '4,4★',
+    reviews: '2,3K',
+    hours: 'Κυρ–Τετ 12:00–01:00 · Πεμ–Σαβ 12:00–02:00',
+    priceHint: '4–9 € / μπίρα-ποτό',
+    shortDesc: 'Αγαπημένο στέκι ντόπιων (Kis Diófa u. 2, 14′ από ξενοδοχείο) με χαλαρή μποέμ ατμόσφαιρα, καλές τιμές σε μπίρες, ουγγρικά κρασιά & ουίσκι.',
+    insiderTip: 'Ανοιχτό ΚΑΘΕ βράδυ (ακόμα και Τετάρτη) έως 01:00 & Παρ–Σαβ έως 02:00, χωρίς υπερβολές τουριστών.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kisuzem+Kis+Diofa+utca+2+Budapest',
+    lat: 47.49980,
+    lng: 19.06200,
+    image: 'images/09-gozsdu-udvar.jpg'
   }
 };
 
@@ -1240,6 +1419,16 @@ export const DAYS = [
         description: 'Κρατημένο τραπέζι 2 ατόμων στις 20:30 ακριβώς στο Vigadó tér μετά την κρουαζιέρα — ζεστό ουγγρικό εστιατόριο (4,7★) για γκούλας, πάπια, σνίτσελ, καλό κρασί & βαρελίσια μπίρα.',
         tip: '✓ Κράτηση 20:30 (2 άτομα). Επιστροφή πεζή στο Mamaison VIBE σε 4–5′.',
         venues: ['vigvarju']
+      },
+      {
+        id: 'd1-s7',
+        time: '23:00 – 01:00',
+        duration: 'Προαιρετικό Ποτό',
+        category: 'drink',
+        title: 'Προαιρετικό Ποτό μετά το Δείπνο (Έως 01:00!)',
+        description: 'Αν έχετε ακόμη ενέργεια μετά το VígVarjú & την πτήση: 1 τελευταίο ποτό στο Blue Fox The Bar (Kempinski, Erzsébet tér, 3′–5′ από ξενοδοχείο, έως 01:00), στο bespoke Warm Up Cocktail Bar (έως 01:00) ή στο χαλαρό Kisüzem (έως 01:00).',
+        tip: 'Προαιρετικό! Το Blue Fox είναι στα 3′–5′ πεζή δίπλα στο Mamaison VIBE — ιδανικό για το 1ο βράδυ.',
+        venues: ['blue-fox', 'warm-up-bar', 'kisuzem']
       }
     ]
   },
@@ -1248,7 +1437,7 @@ export const DAYS = [
     dateIso: '2026-12-17',
     shortLabel: 'Ημ. 2 · Πεμ 17/12',
     chipLabel: 'Η2 · Πεμ 17',
-    title: 'Κάστρο Βούδας, Gellért & Λουτρά Rudas',
+    title: 'Κάστρο Βούδας, Gellért & Λουτρά (ή Bartók Béla)',
     subtitle: 'Η πλευρά της Βούδας · Craft Μπίρα · 2ο Αργό Δείπνο',
     distanceKm: '~9,5 χλμ.',
     stepsApprox: '~13.300 βήματα',
@@ -1315,12 +1504,12 @@ export const DAYS = [
       {
         id: 'd2-s6',
         time: '16:00 – 18:30',
-        duration: 'Ιαματικά Λουτρά',
+        duration: 'Μοναδικό Λουτρό ή Plan B',
         category: 'bath',
-        title: 'Λουτρά Rudas (Rooftop 36°C πάνω από τον Δούναβη)',
-        description: 'Χαλάρωση στο οθωμανικό χαμάμ (1550) & την αχνιστή πισίνα ταράτσας με θέα τη φωτισμένη Γέφυρα Ελισάβετ. Επιστροφή ξενοδοχείο (πεζή ή Τραμ 2).',
-        tip: 'Πέμπτη 11:00–20:00 το ιστορικό λουτρό είναι ΜΙΚΤΟ για ζευγάρια! Πάρτε μαγιό, σαγιονάρες & πετσέτα.',
-        venues: ['rudas-baths']
+        title: 'Επιλογή Α: Λουτρά Rudas (Μοναδικό Λουτρό) ♨️ ή Επιλογή Β: Hadik / Várkert Bazár',
+        description: 'Επιλογή Α (μόνο 1 φορά στο ταξίδι): Χαλάρωση στο οθωμανικό χαμάμ Rudas (1550) & την αχνιστή πισίνα ταράτσας 36°C πάνω από τον Δούναβη. Επιλογή Β (χωρίς μαγιό, δίπλα!): Ζεστό κλασικό καφέ-μπαρ Hadik & Szatyor Bár στην αρτιστική Bartók Béla út (4′ με τραμ 47/49) + φωταγωγημένοι κήποι Várkert Bazár (έως 24:00, δωρεάν).',
+        tip: '14 Δεκ–6 Ιαν το Rudas είναι ΜΙΚΤΟ όλη μέρα! Δεν φέρατε μαγιό; Βρίσκετε εύκολα σε H&M / Calzedonia / Decathlon στη Váci utca & Fashion St. (6′ από ξενοδοχείο) πριν περάσετε Βούδα. Στο Rudas απαιτούνται σαγιονάρες (~4.200 HUF επί τόπου, πετσέτα ~6.900–9.900 HUF).',
+        venues: ['rudas-baths', 'hadik-szatyor', 'varkert-bazar']
       },
       {
         id: 'd2-s7',
@@ -1331,6 +1520,16 @@ export const DAYS = [
         description: 'Η αυθεντική, ζεστή ξύλινη ουγγρική μπυραρία-pub στη βάση της Γέφυρας Αλυσίδων (4,7★) για χορταστικό γκούλας, τραγανό κότσι, σνίτσελ, λουκάνικα & βαρελίσια μπίρα (εναλλακτικά VakVarjú VarjúVár).',
         tip: 'Κρατήστε για τις 20:30 (Τηλ. +36 1 214 3144 · η κουζίνα κλείνει 22:00 — μην αργήσετε!). Μετά επιστροφή πεζή 5′ πάνω από τη φωτισμένη Γέφυρα Αλυσίδων!',
         venues: ['lanchid-sorozo', 'varjuvar']
+      },
+      {
+        id: 'd2-s8',
+        time: '23:00 – 01:00+',
+        duration: 'Προαιρετικό Ποτό',
+        category: 'drink',
+        title: 'Προαιρετικό Ποτό Πέμπτης (Έως 01:00–02:00!)',
+        description: 'Επιστρέφοντας από τη Γέφυρα Αλυσίδων: χαλαρό ποτό 5′–12′ πεζή από το ξενοδοχείο στο κομψό Blue Fox The Bar (Kempinski, έως 01:00), στο βραβευμένο Boutiq’Bar (έως 01:00 Πέμπτη) ή στο underground Hotsy Totsy (έως 02:00!).',
+        tip: 'Όλα προαιρετικά — αν δεν θέλετε, περνάτε τη Γέφυρα Αλυσίδων σε 5′ κατευθείαν για ύπνο στο Mamaison VIBE.',
+        venues: ['boutiq-bar', 'hotsy-totsy', 'blue-fox']
       }
     ]
   },
@@ -1340,17 +1539,17 @@ export const DAYS = [
     shortLabel: 'Ημ. 3 · Παρ 18/12',
     chipLabel: 'Η3 · Παρ 18',
     title: 'Κοινοβούλιο, Andrássy, Πάρκο & 7ο Διαμ.',
-    subtitle: 'Κλασική Πέστη · Széchenyi · Παραδοσιακό Ουγγρικό',
+    subtitle: 'Κλασική Πέστη · Σπίτι Μουσικής · Παραδοσιακό Ουγγρικό',
     distanceKm: '~11,0 χλμ.',
     stepsApprox: '~15.500 βήματα',
     weatherSummary: '🌤️ 7°–9°C / 2°–5°C',
     routeUrl:
-      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Madal+Cafe+Alkotmany+Budapest%7CShoes+on+the+Danube+Bank+Budapest%7CHungarian+Parliament+Building+Budapest%7CHungarian+State+Opera+Budapest%7CHeroes%27+Square+Budapest%7CVajdahunyad+Castle+Budapest%7CSzechenyi+Thermal+Bath+Budapest%7CGozsdu+Udvar+Budapest%7CKandallo+Pub+Budapest%7CBelvarosi+Lugas+Restaurant+Budapest&travelmode=walking',
+      'https://www.google.com/maps/dir/?api=1&origin=Mamaison+Vibe+Hotel+Downtown+Budapest&destination=Mamaison+Vibe+Hotel+Downtown+Budapest&waypoints=Madal+Cafe+Alkotmany+Budapest%7CShoes+on+the+Danube+Bank+Budapest%7CHungarian+Parliament+Building+Budapest%7CHungarian+State+Opera+Budapest%7CHeroes%27+Square+Budapest%7CVajdahunyad+Castle+Budapest%7CHouse+of+Music+Hungary+Budapest%7CGozsdu+Udvar+Budapest%7CKandallo+Pub+Budapest%7CBelvarosi+Lugas+Restaurant+Budapest&travelmode=walking',
     photos: [
       { src: 'images/06-parliament.jpg', caption: 'Ουγγρικό Κοινοβούλιο στον Δούναβη' },
       { src: 'images/14-heroes-square.jpg', caption: 'Πλατεία Ηρώων & Λεωφόρος Andrássy' },
       { src: 'images/07-vajdahunyad.jpg', caption: 'Κάστρο Vajdahunyad & Παγοδρόμιο Városliget' },
-      { src: 'images/08-szechenyi.jpg', caption: 'Λουτρά Széchenyi στους 38°C τον Δεκέμβριο' },
+      { src: 'images/13-hungarian-bistro.jpg', caption: 'Belvárosi Lugas — επιβεβαιωμένο δείπνο 20:00 ✓' },
       { src: 'images/09-gozsdu-udvar.jpg', caption: 'Φωταγωγημένη στοά Gozsdu Udvar (7ο Διαμ.)' }
     ],
     stops: [
@@ -1398,12 +1597,12 @@ export const DAYS = [
       {
         id: 'd3-s5',
         time: '14:00 – 16:30',
-        duration: 'Λουτρά ή Κρασί',
-        category: 'bath',
-        title: 'Λουτρά Széchenyi (38°C) — ή Drop Shop Wine Bar',
-        description: 'Αχνιστές εξωτερικές πισίνες στα Λουτρά Széchenyi στο σούρουπο — ή επιστροφή κέντρο με M1 για 30′ κρασί & πλατό στο Drop Shop Wine Bar (4,5★).',
-        tip: 'Αν επιλέξετε Széchenyi, κλείστε εισιτήριο με ιδιωτική καμπίνα online.',
-        venues: ['szechenyi-baths', 'drop-shop']
+        duration: 'Μουσική & Κρασί',
+        category: 'sight',
+        title: 'Σπίτι Ουγγρικής Μουσικής (Városliget) → M1 & Drop Shop Wine Bar',
+        description: 'Βόλτα στο βραβευμένο Σπίτι Ουγγρικής Μουσικής (Sou Fujimoto) μέσα στο πάρκο Városliget (ελεύθερη είσοδος σε αίθριο & καφέ ή 10€ η έκθεση) — χωρίς 2ο λουτρό! Μετά επιστροφή με ιστορικό μετρό M1 προς το κέντρο για χαλαρό ποτήρι κρασί & πλατό στο Drop Shop Wine Bar (4,5★).',
+        tip: 'Παρ 10:00–20:00 · Δείτε το εντυπωσιακό τρυπητό στέγαστρο στο Városliget, ζεσταθείτε στο καφέ του και γυρίστε άνετα με M1 προς κέντρο.',
+        venues: ['house-of-music', 'drop-shop']
       },
       {
         id: 'd3-s6',
@@ -1424,6 +1623,16 @@ export const DAYS = [
         description: 'Επιβεβαιωμένο τραπέζι 2 ατόμων στις 20:00 (Bajcsy-Zsilinszky út 15, 6′ από ξενοδοχείο) για αχνιστή σούπα γκούλας, πάπια με κόκκινο λάχανο, τραγανό σνίτσελ, λαχανοντολμάδες, βαρελίσια μπίρα & Somlói galuska.',
         tip: '✓ Επιβεβαιωμένη κράτηση 20:00 (2 άτομα · Τηλ. +36 1 302 5393). Επιστροφή πεζή στο Mamaison VIBE σε 6′!',
         venues: ['belvarosi-lugas', 'paprika-vendeglo', 'korhely', 'stex-haz']
+      },
+      {
+        id: 'd3-s8',
+        time: '22:30 – 01:30+',
+        duration: 'Προαιρετικό Ποτό',
+        category: 'drink',
+        title: 'Προαιρετικό Ποτό Παρασκευής (Έως 01:00–04:00!)',
+        description: 'Αν έχετε όρεξη μετά το Belvárosi Lugas, διαλέξτε κοκτέιλ μπαρ 3′–10′ πεζή: Boutiq’Bar (3′ από Lugas, έως 02:00), GoodSpirit Whisky & Cocktail Bar (έως 01:00), Spíler BistroPub (έως 01:30) ή Szimpla Kert (έως 04:00).',
+        tip: 'Όλα είναι προαιρετικά & ανοιχτά τουλάχιστον ως τις 01:00+ την Παρασκευή — επιστροφή ξενοδοχείο σε 5′–12′ πεζή.',
+        venues: ['boutiq-bar', 'goodspirit-bar', 'spiler', 'szimpla-kert']
       }
     ]
   },
@@ -1515,6 +1724,16 @@ export const DAYS = [
         description: 'Αποχαιρετιστήριο ζεστό ουγγρικό δείπνο δίπλα στην Όπερα (8′ από ξενοδοχείο) με τραγανό σνίτσελ, πανσέτα pörc, γκούλας, πάπια, craft μπίρες & ζωντανή μουσική (εναλλακτικά VakVarjú Pest, Spíler ή Két Szerecsen).',
         tip: '✓ Επιβεβαιωμένη κράτηση Σάββατο 20:30 (2 άτομα · Lázár u. 1 · Τηλ. +36 70 791 1961). Επιστροφή πεζή 8′ στο ξενοδοχείο!',
         venues: ['porc-es-prezli', 'vakvarju-pest', 'spiler', 'ket-szerecsen']
+      },
+      {
+        id: 'd4-s8',
+        time: '23:00 – 02:00',
+        duration: 'Τελευταίο Ποτό',
+        category: 'drink',
+        title: 'Προαιρετικό Αποχαιρετιστήριο Ποτό Σαββάτου (Έως 01:00–02:00!)',
+        description: 'Μόλις 5′ από το Pörc & Prézli: θερμαινόμενα γυάλινα igloos με 360° θέα στο 360 Bar (Σαβ έως 02:00) · ή 5′ από ξενοδοχείο στο Blue Fox The Bar με live μπάντα Σαββάτου (έως 01:00) · ή custom cocktails στο Warm Up Bar (έως 02:00) & speakeasy Hotsy Totsy (έως 02:00).',
+        tip: 'Εξαιρετικός επίλογος τελευταίου βραδιού — όλα σε 5–14′ περπάτημα από το Mamaison VIBE!',
+        venues: ['bar-360', 'blue-fox', 'warm-up-bar', 'hotsy-totsy']
       }
     ]
   },
@@ -1712,20 +1931,20 @@ export const SIGHTS_HISTORY = [
   },
   {
     id: 'sh-rudas',
-    title: 'Ιαματικά Λουτρά Rudas (Οθωμανικό 1550)',
-    badge: 'Πεμ 11:00–20:00 Μικτό',
-    visitTime: '2,5–3 ώρες χαλάρωσης',
-    bookingBadge: 'Κλείστε 2–3 μέρες πριν (~25–35 €)',
+    title: 'Ιαματικά Λουτρά Rudas (Το Μοναδικό Προαιρετικό Λουτρό)',
+    badge: '14 Δεκ–6 Ιαν: Μικτό Όλη Μέρα!',
+    visitTime: '2–2,5 ώρες χαλάρωσης',
+    bookingBadge: 'Προαιρετικά (online ~22–30 €) — ή Plan B δίπλα',
     image: 'images/05-gellert-liberty.jpg',
     venueId: 'rudas-baths',
-    venueIds: ['rudas-baths'],
-    summary: 'Κολύμπι κάτω από οθωμανικό θόλο 475 ετών με ηλιαχτίδες από βιτρό — και έπειτα 36°C στην πισίνα ταράτσας πάνω από τον φωτισμένο Δούναβη.',
+    venueIds: ['rudas-baths', 'hadik-szatyor', 'varkert-bazar'],
+    summary: 'Κολύμπι κάτω από οθωμανικό θόλο 475 ετών με ηλιαχτίδες από βιτρό και 36°C στην πισίνα ταράτσας — ή δίπλα στον δρόμο για ζεστό ποτό & περίπατο χωρίς μαγιό.',
     story: [
       'Ενώ τα διάσημα Λουτρά Gellért παραμένουν κλειστά για μεγάλη ανακαίνιση, τα Rudas (1550, επί πασά Σοκολού Μουσταφά) είναι η πιο αυθεντική οθωμανική εμπειρία της Ευρώπης. Πάνω σε 8 λίθινους κίονες στηρίζεται ο θόλος διαμέτρου 10 μέτρων με μικρούς χρωματιστούς φεγγίτες.',
-      'Δίπλα στο ιστορικό τμήμα των 6 ιαματικών πισινών (από 16°C παγωμένη μέχρι 42°C καυτή «Juventus»), η σύγχρονη πτέρυγα προσφέρει τη διάσημη θερμαινόμενη πισίνα ταράτσας στους 36°C με μπροστινό κάδρο τις γέφυρες.'
+      'Δίπλα στο ιστορικό τμήμα των 6 ιαματικών πισινών (από 16°C παγωμένη μέχρι 42°C καυτή «Juventus»), η σύγχρονη πτέρυγα προσφέρει τη διάσημη θερμαινόμενη πισίνα ταράτσας στους 36°C με μπροστινό κάδρο τις γέφυρες. Κι αν τελικά δεν θέλετε λουτρό, 2′ δίπλα από το KEG σάς περιμένει η καλλιτεχνική λεωφόρος Bartók Béla (Hadik / Szatyor Bár) & οι φωτισμένοι Κήποι Várkert Bazár!'
     ],
-    highlights: 'Την Πέμπτη 11:00–20:00 το οθωμανικό λουτρό είναι ΜΙΚΤΟ (άλλες μέρες χωρίζεται άνδρες/γυναίκες), οπότε μπαίνετε μαζί! Ιδανική ώρα 16:00: βλέπετε το σούρουπο και τα φώτα από την ταράτσα.',
-    bookingDetail: 'Απαραίτητη προκράτηση online στο tickets.rudasfurdo.hu (All-in Zone ticket για Οθωμανικό + Wellness + Rooftop). Πάρτε μαγιό, σαγιονάρες (υποχρεωτικές!) και πετσέτα/μπουρνούζι ή νοικιάστε εκεί.'
+    highlights: 'Την εορταστική περίοδο 14 Δεκεμβρίου–6 Ιανουαρίου ο ιστορικός οθωμανικός θόλος είναι ΜΙΚΤΟΣ όλη μέρα κάθε μέρα (ιδανική ώρα 16:00 για το σούρουπο στην ταράτσα!).',
+    bookingDetail: 'Προαιρετική κράτηση online στο tickets.rudasfurdo.hu. Δεν έχετε μαγιό μαζί; Μην αγοράσετε στα λουτρά (οι σαγιονάρες/πετσέτες εκεί κοστίζουν ακριβά) — βρείτε οικονομικά σε H&M / Calzedonia / Tezenis στη Váci utca / Fashion St. (4′ από το ξενοδοχείο!).'
   },
   {
     id: 'sh-parliament',
@@ -1763,20 +1982,20 @@ export const SIGHTS_HISTORY = [
   },
   {
     id: 'sh-vajdahunyad',
-    title: 'Κάστρο Vajdahunyad, Παγοδρόμιο & Λουτρά Széchenyi',
+    title: 'Κάστρο Vajdahunyad, Παγοδρόμιο & Σπίτι Μουσικής (Városliget)',
     badge: 'Πάρκο Πόλης (Városliget)',
-    visitTime: '45′ πάρκο · +2,5ω λουτρά',
-    bookingBadge: 'Κάστρο δωρεάν · Λουτρά online (~28–36 €)',
+    visitTime: '60–90′ βόλτα & μουσείο',
+    bookingBadge: 'Κάστρο/Φουαγιέ Δωρεάν · Έκθεση ~10 €',
     image: 'images/07-vajdahunyad.jpg',
-    venueId: 'szechenyi-baths',
-    venueIds: ['vajdahunyad', 'szechenyi-baths'],
-    summary: 'Ένα παραμυθένιο κάστρο που χτίστηκε αρχικά από χαρτόνι και ξύλο, το ιστορικό παγοδρόμιο του 1870 και οι θρυλικές αχνιστές πισίνες των 38°C μέσα στο κρύο.',
+    venueId: 'vajdahunyad',
+    venueIds: ['vajdahunyad', 'house-of-music'],
+    summary: 'Ένα παραμυθένιο κάστρο που χτίστηκε αρχικά από χαρτόνι και ξύλο, το ιστορικό παγοδρόμιο του 1870 και δίπλα του το υπερσύγχρονο Σπίτι της Ουγγρικής Μουσικής.',
     story: [
       'Το 1896, για τους εορτασμούς της Χιλιετίας, ο αρχιτέκτονας Ignác Alpár έχτισε στο Πάρκο Πόλης ένα «δείγμα» 21 ιστορικών κτιρίων από ολόκληρη την Ουγγαρία (ρομανικό, γοτθικό, αναγεννησιακό και μπαρόκ σε ένα!). Το αγάπησαν τόσο πολύ οι κάτοικοι που το ξαναέχτισαν μόνιμα σε πέτρα.',
-      'Δίπλα του, τα νεομπαρόκ Λουτρά Széchenyi (1913) αντλούν ιαματικό νερό από βάθος 1.246 μέτρων. Να βλέπετε ντόπιους παππούδες να παίζουν σκάκι μέσα στον ατμό των 38°C ενώ έξω κάνει 2°C είναι εικόνα-σύμβολο της πόλης.'
+      'Μόλις 4′ πεζή μέσα στα δέντρα του πάρκου υψώνεται το νέο στολίδι της Βουδαπέστης: το Σπίτι της Ουγγρικής Μουσικής (Sou Fujimoto), με μια εντυπωσιακή χρυσή διάτρητη στέγη απ’ όπου περνούν κανονικά δέντρα (ενώ πιο δίπλα βρίσκονται και τα ιστορικά Λουτρά Széchenyi, που αφήνουμε εκτός προγράμματος για να μην κάνετε 2ο λουτρό).'
     ],
-    highlights: 'Στην αυλή του Vajdahunyad αγγίξτε την μπρούτζινη πένα του κουκουλοφόρου «Anonymus» (λένε πως φέρνει έμπνευση και τύχη!). Δίπλα στρίβουν οι χριστουγεννιάτικοι πάγκοι μπροστά στη λίμνη-παγοδρόμιο.',
-    bookingDetail: 'Η βόλτα στο Πάρκο και την αυλή του Κάστρου Vajdahunyad είναι δωρεάν. Αν επιλέξετε μπάνιο στο Széchenyi (Παρ 14:00–16:30), κλείστε online στο szechenyibath.hu επιλέγοντας καμπίνα (Cabin) για άνετο άλλαγμα.'
+    highlights: 'Στην αυλή του Vajdahunyad αγγίξτε την μπρούτζινη πένα του κουκουλοφόρου «Anonymus» (λένε πως φέρνει έμπνευση και τύχη!). Στο House of Music μπείτε στο φωτεινό γυάλινο φουαγιέ-καφέ ή ανεβείτε στη διαδραστική έκθεση ήχου (Παρ έως 20:00).',
+    bookingDetail: 'Η βόλτα στο Πάρκο, την αυλή του Κάστρου Vajdahunyad και το ισόγειο του House of Music είναι δωρεάν (είσοδος στην έκθεση/Sound Dome επί τόπου ή online στο zenehaza.hu).'
   },
   {
     id: 'sh-market',
@@ -1935,16 +2154,16 @@ export const OFFLINE_HANDBOOK = [
         tip: 'Τα εισιτήρια ~17 € (με ευρωπαϊκή ταυτότητα/διαβατήριο) τελειώνουν μέρες πριν. Απέξω + Παπούτσια Δούναβη είναι 100% δωρεάν.'
       },
       {
-        item: '♨️ Ιαματικά Λουτρά Rudas (Πέμπτη 16:00–18:30)',
-        needBooking: 'ΝΑΙ (2–3 μέρες πριν · tickets.rudasfurdo.hu)',
-        duration: '2,5–3 ώρες',
-        tip: 'Πάρτε το All-in Zone (Οθωμανικό + Rooftop). Πέμπτη είναι μικτό. Μην ξεχάσετε μαγιό, σαγιονάρες & πετσέτα!'
+        item: '♨️ Ιαματικά Λουτρά Rudas (Πέμπτη 16:00–18:30 — ή Plan B)',
+        needBooking: 'Προαιρετικά (1 λουτρό στο ταξίδι · 14 Δεκ–6 Ιαν ΜΙΚΤΟ όλη μέρα)',
+        duration: '2–2,5 ώρες',
+        tip: 'Πάρτε All-in Zone (tickets.rudasfurdo.hu). Δεν έχετε μαγιό; Αγοράστε οικονομικά σε H&M / Calzedonia (Váci utca, 4′ από ξενοδοχείο) — ή Επιλογή Β χωρίς μαγιό: Hadik/Szatyor στην Bartók Béla (2′ από KEG) + Várkert Bazár!'
       },
       {
-        item: '♨️ Λουτρά Széchenyi (Παρασκευή 14:00)',
-        needBooking: 'Προαιρετικά (online γλιτώνετε ουρά · ~28–36 €)',
-        duration: '2,5–3 ώρες',
-        tip: 'Πάρτε εισιτήριο με ιδιωτική Cabin (αντί απλού locker). Εναλλακτικά, το παραλείπετε αν προτιμάτε 100% πόλη & wine bar.'
+        item: '🎵 Σπίτι Ουγγρικής Μουσικής (Παρασκευή 14:00, Városliget)',
+        needBooking: 'Κτίριο/Καφέ: Δωρεάν · Έκθεση ~10 €',
+        duration: '45–60′',
+        tip: 'Την Παρασκευή μένει ανοιχτό έως 20:00 (4′ από Κάστρο Vajdahunyad)! Μοντέρνα αρχιτεκτονική Sou Fujimoto μέσα στο πάρκο, αντί 2ου λουτρού.'
       },
       {
         item: '🏰 Κάστρο Βούδας, Ματθίας & Προμαχώνας Ψαράδων',
@@ -2366,13 +2585,13 @@ export const OFFLINE_HANDBOOK = [
         heading: '1. Γιατί Η Πόλη Αχνίζει; Η Γεωλογία & Εθιμοτυπία των Λουτρών',
         paragraphs: [
           'Ακριβώς κάτω από την κοίτη του Δούναβη περνά ένα τεράστιο γεωλογικό ρήγμα που χωρίζει τους ασβεστολιθικούς λόφους της Βούδας από την πεδιάδα της Πέστης. Από εκεί αναβλύζουν καθημερινά ~70 εκατομμύρια λίτρα θερμού νερού (21°C έως 78°C) πλούσιου σε ασβέστιο, μαγνήσιο, θείο και μεταλλικά ιχνοστοιχεία.',
-          'Τι να ξέρετε μέσα στα Rudas (Πεμ) & Széchenyi (Παρ):'
+          'Τι να ξέρετε αν επιλέξετε το μοναδικό (προαιρετικό) λουτρό του ταξιδιού (Rudas, Πέμπτη):'
         ]
       },
       {
         heading: '2. Οι 5 Κανόνες Εθιμοτυπίας για Άνετη Εμπειρία',
         paragraphs: [
-          '• Locker vs. Cabin: Το εισιτήριο με «Cabin» σάς δίνει δικό σας μικρό δωμάτιο-αποδυτήριο για να αλλάξετε ιδιωτικά και να αφήσετε παλτά — αξίζει τη μικρή διαφορά (περίπου +3–5 €) ειδικά τον χειμώνα!\n• Ηλεκτρονικό Βραχιολάκι (Karszalag): Αυτό είναι το «κλειδί» σας για την είσοδο και για το ντουλάπι/καμπίνα. Προσοχή μην το χάσετε μέσα στο νερό.\n• Σαγιονάρες ΥΠΟΧΡΕΩΤΙΚΕΣ: Από το 2025–2026 δεν επιτρέπεται να περπατάτε ξυπόλυτοι στους διαδρόμους (για ασφάλεια σε βρεγμένα μάρμαρα).\n• Χαμηλή Φωνή & Ενυδάτωση: Ιδίως κάτω από τον ιστορικό οθωμανικό θόλο του Rudas, οι ντόπιοι κρατούν ήσυχο, σχεδόν ιεροτελεστικό τόνο. Μην μένετε πάνω από 15–20′ συνεχόμενα στις πολύ καυτές πισίνες (40°C–42°C) — βγείτε για δροσερό νερό και ποτήρι νερό!\n• Όριο Ηλικίας 14+: Τα Rudas και Széchenyi είναι ήρεμα ενήλικα σπα (14+ ετών), ενώ στον υπαίθριο θερμό ατμό των 38°C του Széchenyi θα δείτε θρυλικές παρτίδες σκάκι μέσα στο νερό.'
+          '• Locker vs. Cabin: Το εισιτήριο με «Cabin» σάς δίνει δικό σας μικρό δωμάτιο-αποδυτήριο για να αλλάξετε ιδιωτικά και να αφήσετε παλτά — αξίζει τη μικρή διαφορά (περίπου +3–5 €) ειδικά τον χειμώνα!\n• Ηλεκτρονικό Βραχιολάκι (Karszalag): Αυτό είναι το «κλειδί» σας για την είσοδο και για το ντουλάπι/καμπίνα. Προσοχή μην το χάσετε μέσα στο νερό.\n• Σαγιονάρες ΥΠΟΧΡΕΩΤΙΚΕΣ: Από το 2025–2026 δεν επιτρέπεται να περπατάτε ξυπόλυτοι στους διαδρόμους (για ασφάλεια σε βρεγμένα μάρμαρα).\n• Χαμηλή Φωνή & Ενυδάτωση: Ιδίως κάτω από τον ιστορικό οθωμανικό θόλο του Rudas, οι ντόπιοι κρατούν ήσυχο, σχεδόν ιεροτελεστικό τόνο. Μην μένετε πάνω από 15–20′ συνεχόμενα στις πολύ καυτές πισίνες (40°C–42°C) — βγείτε για δροσερό νερό και ποτήρι νερό!\n• Μαγιό & Εναλλακτική: Δεν φέρατε μαγιό; Βρίσκετε εύκολα & οικονομικά σε H&M / Calzedonia / Decathlon στη Váci utca (4′–6′ από ξενοδοχείο) — αλλιώς πηγαίνετε δίπλα στο Plan B χωρίς μαγιό (Hadik / Szatyor Bár & Várkert Bazár). Το Rudas είναι ήρεμο ενήλικο σπα (14+ ετών) και 14 Δεκ–6 Ιαν είναι ΜΙΚΤΟ όλη μέρα!'
         ]
       },
       {
@@ -2465,7 +2684,7 @@ export const HUNGARIAN_PUBS_CATALOG = [
     tags: ['pub', 'late', 'near'],
     dishes: ['🍖 Κότσι (Csülök)', '🍲 Γκούλας', '🥩 Σνίτσελ', '🌭 Λουκάνικα', '🍺 Βαρελίσια Μπίρα', '🍷 Ουγγρικό Κρασί'],
     desc: 'Αυθεντική, ζεστή ξύλινη ουγγρική μπυραρία-pub στη βάση της Γέφυρας Αλυσίδων με τεράστιες μερίδες, τραγανό κότσι, σνίτσελ, σούπα γκούλας & παγωμένη βαρελίσια μπίρα.',
-    tip: 'Η κλειδωμένη επιλογή σας για Πέμπτη βράδυ (20:30) μετά τα Λουτρά Rudas — επιστροφή σε 5′ πεζή πάνω από τη γέφυρα.',
+    tip: 'Η κλειδωμένη επιλογή σας για Πέμπτη βράδυ (20:30) μετά τα Λουτρά Rudas (ή τη βόλτα σε Hadik / Várkert Bazár) — επιστροφή σε 5′ πεζή πάνω από τη γέφυρα.',
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Lanchid+Sorozo+Fo+utca+4+Budapest'
   },
   {
@@ -2849,7 +3068,7 @@ export const PACKING_LIST = [
   { id: 'pk-2', text: 'Ζεστό μπουφάν, κασκόλ, σκούφος & γάντια' },
   { id: 'pk-3', text: 'Αδιάβροχα & άνετα παπούτσια περπατήματος (~40 χλμ.)' },
   { id: 'pk-4', text: 'Μικρή ομπρέλα / αδιάβροχο (για Σάββατο & Κυριακή)' },
-  { id: 'pk-5', text: 'Μαγιό, σαγιονάρες & πετσέτα (για Λουτρά Rudas & Széchenyi)' },
+  { id: 'pk-5', text: 'Αν αποφασίσετε Λουτρά Rudas (Πεμ, προαιρετικά): μαγιό & σαγιονάρες — ή αγορά οικονομικά σε H&M / Calzedonia στη Váci utca (4′ από ξενοδοχείο)' },
   { id: 'pk-6', text: 'Power banks (έως 2 τεμ., ≤100Wh — μόνο κάτω από το κάθισμα στη Ryanair)' },
   { id: 'pk-7', text: 'Ταυτότητα / Διαβατήριο, κάρτα Revolut/Apple Pay & Ευρωπαϊκή Κάρτα Ασφάλισης' },
   { id: 'pk-8', text: 'Εφαρμογές στο κινητό: Uber (με συνδεδεμένη κάρτα), Ryanair App, ParkAround, BudapestGO, Google Maps (+ Bolt ως backup)' }
